@@ -7,23 +7,6 @@
 - le **modèle fine-tuné** `smartcampus-derja-qwen3-4b` (Qwen3-4B, QLoRA) et son pipeline d'entraînement Google Colab (`notebooks/colab_training/`) ;
 - le **frontend Next.js** (`frontend/`).
 
----
-
-## 0. État d'avancement (novembre 2026)
-
-| Volet | État |
-|---|---|
-| Backend API (catalogue, sessions, auth, candidatures, entretiens, équivalences, tableau de bord) | ✅ Opérationnel |
-| Frontend Next.js 16 / React 19 (visiteur, candidat, personnel) | ✅ Intégré ; le chat n'utilise pas encore les routes de streaming |
-| Datasets de fine-tuning v1 → v2.3 (FR, derja, Arabizi, mixte) | ✅ v2.2 utilisé pour l'entraînement ; v2.3 (+104 exemples de clarification / hors sujet) prêt |
-| Fine-tuning QLoRA de Qwen3-4B (Colab) + export GGUF Q4_K_M | ✅ Modèle `smartcampus-derja-qwen3-4b` installé dans Ollama |
-| Benchmark comparatif (247 questions × 3 modèles) | ✅ Le fine-tuné est 1er (voir § 8) |
-| Backend relié au modèle fine-tuné (`LLM_MODEL_CHOICE=finetuned`) | ✅ Avec repli automatique sur `OLLAMA_MODEL` |
-| Améliorations sans réentraînement (ambiguïté + historique, grounding, sigles IIT/ISB, derja/Arabizi, prompt compact) | ✅ 13/13 questions de contrôle (6/13 avant) |
-| Relecture native (derja / Arabizi) des réponses et des ajouts v2.3 | ⏳ À faire (`notebooks/colab_training/reports/benchmark_smartcampus_v1/revue_native/`) |
-| Réentraînement sur v2.3 | ⏳ À faire sur Colab |
-| Streaming côté frontend | ⏳ À brancher sur `/conversations/{id}/messages/stream` |
-
 > L'orchestration LLM est écrite directement en Python (pas de LangChain / LangGraph) : `app/services_llm.py` et `app/llm_nlu.py`.
 
 ---
