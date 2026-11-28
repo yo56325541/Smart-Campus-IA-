@@ -1,0 +1,16 @@
+﻿code,langues,gravité,catégorie,motif,explication,suggestion
+FR-CONTRACTION,"fr,mixed",moyenne,grammaire française,\b(de|à) (le|les)\b,"Article non contracté issu des gabarits (« de le cycle », « à le cycle »).","du / au / des / aux (« les frais du cycle ingénieur », « l'accès au cycle »)"
+AZ-TODHOM,"arabizi,mixed",haute,erreur d'écriture Arabizi,\btodhom\b,« تدوم » (durer) ne s'écrit pas « todhom » : ce mot n'existe pas en Arabizi.,w 9adech men 3am tdoum ?
+MX-HAD,"mixed,arabizi",haute,dialecte non tunisien,\bhad\b,« had » est marocain/algérien ; en tunisien : « hedha / hedhi ».,"Désolé, el question hedhi hors de mon périmètre."
+AR-GENRE-HIA,ar_tn,moyenne,accord de genre,(شنو(ّ)?[ةا] هي),"« هي » (féminin) avec une formation masculine (cycle, master, mastère).",شنوّة هو {fb} …؟
+AZ-GENRE-HIYA,arabizi,moyenne,accord de genre,\bchnowa hiya\b,« hiya » (féminin) avec une formation masculine.,chnowa houwa {fb} … ?
+GENRE-SUIVI,"ar_tn,arabizi,mixed",moyenne,accord de genre,(\bfiha\b|\bmte3ha\b|\bnodkholha\b|\bba3dha\b|متاعها|ندخلها|بعدها|فيها),"Pronom féminin (« -ha ») pour une formation masculine : acceptable si l'on pense « el formation », maladroit avec « cycle » / « master ».","-ou / -h (mte3ou, fih, ba3dou) pour cycle / master"
+AR-REGISTRE,ar_tn,moyenne,registre littéraire (arabe standard),(إجراءات|المسبق|تذكر|اتّصل|مباشرة|القبول),"Tournure d'arabe standard, peu naturelle à l'oral tunisien.",ex. « كيفاش يصير الادميسيون » ; « كلّم الإدارة »
+AZ-REGISTRE,"arabizi,mixed",moyenne,registre littéraire transcrit,\b(yodhkor|ikhtisas|so2el)\b,"Mot d'arabe standard transcrit en latin, peu naturel en Arabizi.",« elli fih bac … » ; « mech men ikhtisasi » -> « ma na3rafch nja3wbek 3la hedha »
+AZ-T9OLI,"arabizi,mixed",basse,orthographe Arabizi,\bt9oli\b,« تقلّي » s'écrit plutôt « t9olli » (l doublé).,t9olli
+MX-KIFECH-NOM,mixed,moyenne,question incomplète / artificielle,\bkifech (les|la|le|l')\b,« kifech les bourses ? » = « comment les bourses ? » : la question n'a pas de verbe.,« kifech nekhou bourse ? » / « chnouma les bourses ? »
+MX-REDONDANT,mixed,basse,formulation artificielle,"comment faire, kifech",Redondance français/derja traduite mot à mot.,« kifech na3mel ? »
+AR-FOYER,ar_tn,moyenne,transcription inhabituelle,فواييه,Transcription peu courante de « foyer ».,« فمّا مبيت ؟ » / « فمّا فوايي ؟ »
+AR-LITTERAL,ar_tn,moyenne,traduction littérale,وين توصّل في الخدمة,"Calque du français, sens flou (« où arrive-t-elle dans le travail ? »).",« شنوّة الخدمة اللي فيها بعد {fb}؟ »
+AZ-SNA,"arabizi,mixed",basse,variante lexicale,\bmen sna\b,"« sna » existe, mais « 3am » est plus courant pour une durée d'études.",9adech men 3am …
+Q-PROGRAMME,"mixed,arabizi,fr",moyenne,réponse décalée,\bprogramme\b,Question sur « le programme » associée à la réponse « présentation » (pas aux modules) : le modèle peut apprendre une réponse partielle.,Réserver « programme » à l'intention modules.

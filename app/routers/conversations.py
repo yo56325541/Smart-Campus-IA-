@@ -1,16 +1,17 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..database import get_db
+from ..database import SessionLocal, get_db
 from ..deps import get_optional_session, get_optional_user, get_session
 from ..models import Conversation, Message, MessageRole, Role, User, VisitorSession
 from ..schemas import (ChatResponse, ConversationIn, ConversationOut,
                        MessageIn, MessageOut)
 from ..services import link_session_to_user
-from ..services_llm import LLMConnectionError, LLMTimeoutError, llm_connector
+from ..services_llm import SSE_HEADERS, LLMConnectionError, LLMTimeoutError, llm_connector, to_sse
 
 router = APIRouter(prefix="/conversations", tags=["Conversations"])
 
@@ -195,6 +196,56 @@ def send_message(
     db.refresh(assistant_msg)
 
     return ChatResponse(user_message=user_msg, assistant_message=assistant_msg)
+
+
+@router.post("/{conversation_id}/messages/stream", response_class=StreamingResponse)
+def send_message_stream(
+    conversation_id: uuid.UUID,
+    body: MessageIn,
+    vs: VisitorSession | None = Depends(get_optional_session),
+    user: User | None = Depends(get_optional_user),
+    db: Session = Depends(get_db)
+):
+    """Comme POST /{id}/messages, avec affichage progressif (Server-Sent Events) :
+    `event: user_message` (message enregistré), `event: token` ({"content"}) au fil de la génération,
+    puis `event: done` ({"response", "assistant_message_id", ...}) une fois la réponse enregistrée,
+    ou `event: error`. Le texte de `done` est la version finale à afficher.
+    """
+    _check_consistent(vs, user)
+    conv = db.get(Conversation, conversation_id)
+    if not conv:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation introuvable")
+    is_owner = bool(user and conv.user_id == user.id) or bool(
+        not user and vs and conv.session_id == vs.id and conv.user_id is None and vs.user_id is None)
+    if not is_owner:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation introuvable")
+
+    user_msg = Message(conversation_id=conv.id, role=MessageRole.user, content=body.content)
+    db.add(user_msg)
+    if not conv.title or conv.title.strip() == "":
+        conv.title = body.content[:50].strip()
+    db.commit()
+    db.refresh(user_msg)
+    user_out = MessageOut.model_validate(user_msg).model_dump(mode="json")
+    conv_id = conv.id
+
+    # Contexte (mémoire + RAG) préparé maintenant, avec la session de la requête
+    events = llm_connector.stream_reply(db, conv, body.content)
+
+    def run():
+        yield {"type": "user_message", **user_out}
+        for ev in events:
+            if ev["type"] == "done":
+                # Session dédiée : celle de la requête peut être fermée pendant la diffusion du flux
+                with SessionLocal() as sdb:
+                    msg = Message(conversation_id=conv_id, role=MessageRole.assistant, content=ev["response"])
+                    sdb.add(msg)
+                    sdb.commit()
+                    sdb.refresh(msg)
+                    ev = {**ev, "assistant_message": MessageOut.model_validate(msg).model_dump(mode="json")}
+            yield ev
+
+    return StreamingResponse(to_sse(run()), media_type="text/event-stream", headers=SSE_HEADERS)
 
 
 @router.get("/{conversation_id}/messages", response_model=list[MessageOut])

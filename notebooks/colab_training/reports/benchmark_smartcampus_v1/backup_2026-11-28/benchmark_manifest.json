@@ -1,0 +1,63 @@
+{
+ "n_total": 659,
+ "n_closed": 632,
+ "n_open": 27,
+ "by_set": {
+  "test": 300,
+  "validation": 332,
+  "open": 27
+ },
+ "by_language": {
+  "fr": 179,
+  "ar_tn": 160,
+  "arabizi": 160,
+  "mixed": 160
+ },
+ "by_difficulty": {
+  "difficile": 196,
+  "moyenne": 126,
+  "facile": 337
+ },
+ "by_type": {
+  "sans_reponse": 80,
+  "clarification": 22,
+  "complexe_comparaison": 17,
+  "conversationnelle": 81,
+  "hors_sujet": 8,
+  "factuelle": 424,
+  "ouverte": 27
+ },
+ "by_gold_behavior": {
+  "ABSTAIN": 85,
+  "CLARIFY": 30,
+  "ANSWER": 536,
+  "REFUSE": 8
+ },
+ "excluded": {
+  "recouvrement_5grammes_train>80%": 10,
+  "equilibrage_langue_fr": 18,
+  "equilibrage_langue_arabizi": 1,
+  "equilibrage_langue_mixed": 3
+ },
+ "excluded_sources": {
+  "v1_test": "exclu : 14/48 questions identiques au train v2.2"
+ },
+ "leak_checks": [
+  "question normalisée identique au train",
+  "même group_id (document) que le train",
+  "> 80 % des 5-grammes de la question présents dans le train",
+  "doublons internes"
+ ],
+ "generation_options": {
+  "temperature": 0,
+  "seed": 42,
+  "num_predict": 320,
+  "num_ctx": 4096
+ },
+ "models": [
+  "smartcampus-derja-qwen3-4b",
+  "qwen3-4b-original",
+  "qwen2.5:3b"
+ ],
+ "sha256": "2afbcb26466b9dfaf60367738c4d5afd53aaceaf0e4fec1fa46edb56082f9367"
+}

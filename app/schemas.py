@@ -348,6 +348,36 @@ class ApplicationOut(ORM):
     notes: str
     created_at: datetime
     updated_at: datetime
+    # Champs dénormalisés (lecture seule) pour l'affichage frontend
+    applicant_name: Optional[str] = None
+    applicant_email: Optional[str] = None
+    program_name: Optional[str] = None
+    program_slug: Optional[str] = None
+    program_institution: Optional[Institution] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _enrich_from_orm(cls, data: Any) -> Any:
+        """Ajoute le nom/email du candidat et le libellé de la formation quand l'objet ORM est fourni."""
+        if isinstance(data, dict) or not hasattr(data, "program_id"):
+            return data
+        user = getattr(data, "user", None)
+        program = getattr(data, "program", None)
+        return {
+            "id": data.id,
+            "user_id": data.user_id,
+            "program_id": data.program_id,
+            "academic_year": data.academic_year,
+            "status": data.status,
+            "notes": data.notes or "",
+            "created_at": data.created_at,
+            "updated_at": data.updated_at,
+            "applicant_name": getattr(user, "full_name", None) if user else None,
+            "applicant_email": getattr(user, "email", None) if user else None,
+            "program_name": getattr(program, "name", None) if program else None,
+            "program_slug": getattr(program, "slug", None) if program else None,
+            "program_institution": getattr(program, "institution", None) if program else None,
+        }
 
 
 # ---------- Documents & Synchronisation (SA-14) ----------

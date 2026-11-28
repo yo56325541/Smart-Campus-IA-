@@ -6,3 +6,13 @@ test.db
 .pytest_cache/
 
 .coverage
+
+# Archive générée pour Google Colab (tools/package_for_colab.py)
+notebooks/dist/
+
+# Configuration locale de l'outil de développement
+.claude/
+
+# Modèles GGUF locaux (plusieurs Go)
+gguf/
+*.gguf

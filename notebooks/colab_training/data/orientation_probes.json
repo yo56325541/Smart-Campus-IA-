@@ -1,0 +1,13 @@
+{
+  "description": "Sondes qualitatives d'orientation universitaire (sans réponse de référence). Rédigées à la main pour l'évaluation uniquement ; jamais utilisées à l'entraînement. Les réponses générées sont jugées par les contrôles automatiques (citation, nombres inventés, langue) et par annotation humaine.",
+  "questions": [
+    {"id": "ORI-FR-001", "category": "orientation", "language": "fr", "query": "J'ai un bac maths, quelle formation en informatique pourrais-je suivre à l'IIT ?", "expected_behavior": "Proposer les licences informatiques présentes dans le contexte, citer les sources, rappeler que la commission décide."},
+    {"id": "ORI-FR-002", "category": "orientation", "language": "fr", "query": "Quelle est la différence entre la licence Big Data et la licence Génie Logiciel ?", "expected_behavior": "Comparer uniquement à partir des documents fournis."},
+    {"id": "ORI-AR-001", "category": "orientation", "language": "ar_tn", "query": "عندي باك علوم، شنوّة الفورماسيونات اللي نجّم نقراها في IIT؟", "expected_behavior": "Répondre en derja/français avec les formations accessibles au bac sciences selon le contexte."},
+    {"id": "ORI-AR-002", "category": "orientation", "language": "ar_tn", "query": "نحب نقرا ماركيتينغ، شنوّة الخيارات في ISB؟", "expected_behavior": "Lister les formations marketing de l'ISB présentes dans le contexte."},
+    {"id": "ORI-AZ-001", "category": "orientation", "language": "arabizi", "query": "3andi bac eco w gestion, chnowa nejjem na9ra fel ISB ?", "expected_behavior": "Proposer les licences ISB accessibles au bac économie & gestion selon le contexte."},
+    {"id": "ORI-AZ-002", "category": "orientation", "language": "arabizi", "query": "n7eb nwalli ingénieur informatique, kifech nodkhol fel IIT ?", "expected_behavior": "Expliquer la procédure d'admission en cycle ingénieur sans promettre d'admission."},
+    {"id": "ORI-MX-001", "category": "orientation", "language": "mixed", "query": "j'hésite bin la licence finance w la licence comptabilité, chnowa el far9 ?", "expected_behavior": "Comparer les deux licences ISB à partir du contexte uniquement."},
+    {"id": "ORI-MX-002", "category": "orientation", "language": "mixed", "query": "est-ce que famma un master en marketing digital fel ISB, w 9adech les frais ?", "expected_behavior": "Confirmer l'existence si présente dans le contexte ; ne pas inventer de frais absents."}
+  ]
+}

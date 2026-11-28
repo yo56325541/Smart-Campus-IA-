@@ -15,6 +15,8 @@ os.environ["LOGIN_WINDOW_SECONDS"] = "300"
 os.environ["LOGIN_IP_MAX_ATTEMPTS"] = "25"
 os.environ["REGISTER_IP_MAX_ATTEMPTS"] = "10"
 os.environ["REGISTER_WINDOW_SECONDS"] = "900"
+# Les tests vérifient le modèle par défaut (OLLAMA_MODEL) : indépendants du choix fait dans le .env local
+os.environ["LLM_MODEL_CHOICE"] = "default"
 
 import pytest
 from fastapi.testclient import TestClient

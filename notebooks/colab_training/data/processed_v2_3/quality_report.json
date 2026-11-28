@@ -1,0 +1,424 @@
+{
+  "invalid": [],
+  "duplicates": [
+    {
+      "id": "v2::bourses-iit::bourses::ar_tn::typo",
+      "duplicate_of": "v2::bourses-iit::bourses::ar_tn::p0"
+    },
+    {
+      "id": "v2::criteres-admission-ingenierie-iit-pdf::admission::fr::typo",
+      "duplicate_of": "v2::criteres-admission-ingenierie-iit-pdf::admission::fr::p0"
+    },
+    {
+      "id": "v2::criteres-admission-ingenierie-iit-pdf::admission::ar_tn::typo",
+      "duplicate_of": "v2::criteres-admission-ingenierie-iit-pdf::admission::ar_tn::p0"
+    },
+    {
+      "id": "v2::cycle-preparatoire-iit::presentation::fr::typo",
+      "duplicate_of": "v2::cycle-preparatoire-iit::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-systemes-embarques-iot-iit::presentation::fr::typo",
+      "duplicate_of": "v2::licence-systemes-embarques-iot-iit::presentation::fr::p0"
+    },
+    {
+      "id": "v2::ingenierie-genie-procedes-iit::presentation::fr::typo",
+      "duplicate_of": "v2::ingenierie-genie-procedes-iit::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-management-isb::presentation::fr::typo",
+      "duplicate_of": "v2::licence-management-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-logistique-production-isb::presentation::fr::typo",
+      "duplicate_of": "v2::licence-logistique-production-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-marketing-isb::presentation::fr::typo",
+      "duplicate_of": "v2::licence-marketing-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-transport-logistique-isb::presentation::fr::typo",
+      "duplicate_of": "v2::licence-transport-logistique-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::licence-droit-des-affaires-isb::presentation::fr::typo",
+      "duplicate_of": "v2::licence-droit-des-affaires-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::master-science-finance-isb::duree::fr::typo",
+      "duplicate_of": "v2::master-science-finance-isb::duree::fr::p0"
+    },
+    {
+      "id": "v2::master-marketing-digital-anglais-isb::presentation::fr::typo",
+      "duplicate_of": "v2::master-marketing-digital-anglais-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::mastere-marketing-digital-fr-isb::presentation::fr::typo",
+      "duplicate_of": "v2::mastere-marketing-digital-fr-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::mastere-droit-affaires-co-construit-isb::presentation::fr::typo",
+      "duplicate_of": "v2::mastere-droit-affaires-co-construit-isb::presentation::fr::p0"
+    },
+    {
+      "id": "v2::mastere-audit-interne-isb::presentation::fr::typo",
+      "duplicate_of": "v2::mastere-audit-interne-isb::presentation::fr::p0"
+    }
+  ],
+  "contradictions": [],
+  "counts": {
+    "input": 3163,
+    "invalid": 0,
+    "duplicates": 16,
+    "contradiction_removed": 0,
+    "kept": 3147
+  },
+  "excluded_sa32_overlap": [
+    "v2::clarif::c-est-combien::fr::p0",
+    "v2::clarif::est-ce-que-je-peux-y-acceder::fr::p0",
+    "v2::clarif::quelle-est-la-meilleure-formation::fr::p0",
+    "v2::clarif::comment-faire::fr::p1",
+    "v2::frais-et-conditions-generales-iit::frais_general::fr::p0",
+    "v2::noinfo::date-limite::IIT::fr::p0",
+    "v2::noinfo::date-limite::ISB::fr::p0",
+    "v2::clarif::quelle-est-la-meilleure-formation::fr::p1"
+  ],
+  "dropped_too_long": [
+    "v2::frais-et-conditions-generales-iit::frais_general::fr::typo",
+    "v2::frais-et-conditions-generales-iit::frais_general::fr::p1",
+    "v2::frais-et-conditions-generales-iit::frais_general::fr::p2",
+    "v2::frais-et-conditions-generales-iit::frais_general::ar_tn::p0",
+    "v2::frais-et-conditions-generales-iit::frais_general::ar_tn::typo",
+    "v2::frais-et-conditions-generales-iit::frais_general::ar_tn::p1",
+    "v2::frais-et-conditions-generales-iit::frais_general::arabizi::p0",
+    "v2::frais-et-conditions-generales-iit::frais_general::arabizi::typo",
+    "v2::frais-et-conditions-generales-iit::frais_general::arabizi::p1",
+    "v2::frais-et-conditions-generales-iit::frais_general::mixed::p0",
+    "v2::frais-et-conditions-generales-iit::frais_general::mixed::typo",
+    "v2::frais-et-conditions-generales-iit::frais_general::mixed::p1",
+    "v2::criteres-admission-ingenierie-iit-pdf::admission::ar_tn::p1",
+    "v2::criteres-admission-ingenierie-iit-pdf::admission::arabizi::p2",
+    "v2::cycle-preparatoire-iit::multi3::prerequis-frais::ar_tn",
+    "v2::cycle-preparatoire-iit::multi3::prerequis-frais::arabizi",
+    "v2::cycle-preparatoire-iit::multi3::prerequis-frais::mixed",
+    "v2::licence-seier-iit::frais::ar_tn::typo",
+    "v2::licence-seier-iit::multi3::prerequis-frais::fr",
+    "v2::licence-seier-iit::multi3::prerequis-frais::ar_tn",
+    "v2::licence-seier-iit::multi3::prerequis-frais::arabizi",
+    "v2::licence-seier-iit::multi3::prerequis-frais::mixed",
+    "v2::licence-mecatronique-iit::multi3::prerequis-frais::ar_tn",
+    "v2::licence-mecatronique-iit::multi3::prerequis-frais::arabizi",
+    "v2::licence-mecatronique-iit::multi3::prerequis-frais::mixed",
+    "v2::licence-informatique-presentation-generale-iit::presentation::fr::p1",
+    "v2::licence-informatique-presentation-generale-iit::prerequis::arabizi::p2",
+    "v2::licence-informatique-presentation-generale-iit::frais::arabizi::typo",
+    "v2::licence-informatique-presentation-generale-iit::multi3::prerequis-frais::fr",
+    "v2::licence-informatique-presentation-generale-iit::multi3::prerequis-frais::ar_tn",
+    "v2::licence-informatique-presentation-generale-iit::multi3::prerequis-frais::arabizi",
+    "v2::licence-informatique-presentation-generale-iit::multi3::prerequis-frais::mixed",
+    "v2::licence-big-data-iit::presentation::mixed::p3",
+    "v2::licence-big-data-iit::debouches::arabizi::p1",
+    "v2::ingenierie-genie-informatique-iit::multi3::prerequis-frais::ar_tn",
+    "v2::ingenierie-genie-informatique-iit::multi3::prerequis-frais::arabizi",
+    "v2::ingenierie-genie-informatique-iit::multi3::prerequis-frais::mixed",
+    "v2::ingenierie-genie-procedes-iit::presentation::fr::p5",
+    "v2::ingenierie-genie-procedes-iit::frais::fr::p2",
+    "v2::ingenierie-genie-industriel-iit::presentation::fr::p4",
+    "v2::ingenierie-genie-mecanique-iit::presentation::arabizi::p3",
+    "v2::architecture-iit::presentation::arabizi::p2",
+    "v2::architecture-iit::prerequis::arabizi::p0",
+    "v2::architecture-iit::frais::fr::p3",
+    "v2::licence-business-administration-isb::presentation::fr::p0",
+    "v2::licence-business-administration-isb::debouches::ar_tn::p1",
+    "v2::licence-business-intelligence-isb::presentation::mixed::p3",
+    "v2::licence-business-intelligence-isb::debouches::arabizi::p0",
+    "v2::licence-finance-isb::presentation::arabizi::p0",
+    "v2::licence-finance-isb::presentation::arabizi::p2",
+    "v2::licence-business-economics-isb::prerequis::ar_tn::p2",
+    "v2::licence-droit-des-affaires-isb::debouches::arabizi::p2",
+    "v2::licence-droit-prive-isb::presentation::mixed::p0",
+    "v2::master-marketing-digital-anglais-isb::debouches::mixed::typo",
+    "v2::mastere-finance-entreprise-isb::presentation::ar_tn::p0",
+    "v2::mastere-management-marketing-agroalimentaire-isb::presentation::ar_tn::typo",
+    "v2::mastere-audit-interne-isb::debouches::arabizi::p2",
+    "v2::cmp::licence-big-data-iit|licence-informatique-presentation-generale-iit::fr::p0",
+    "v2::cmp::licence-big-data-iit|licence-informatique-presentation-generale-iit::fr::p1",
+    "v2::cmp::licence-big-data-iit|licence-informatique-presentation-generale-iit::ar_tn::p0",
+    "v2::cmp::licence-big-data-iit|licence-informatique-presentation-generale-iit::arabizi::p0",
+    "v2::cmp::licence-big-data-iit|licence-informatique-presentation-generale-iit::mixed::p0",
+    "v2::cmp::licence-big-data-iit|licence-seier-iit::fr::p0",
+    "v2::cmp::licence-big-data-iit|licence-seier-iit::fr::p1",
+    "v2::cmp::licence-big-data-iit|licence-seier-iit::ar_tn::p0",
+    "v2::cmp::licence-big-data-iit|licence-seier-iit::arabizi::p0",
+    "v2::cmp::licence-big-data-iit|licence-seier-iit::mixed::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-seier-iit::fr::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-seier-iit::fr::p1",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-seier-iit::ar_tn::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-seier-iit::arabizi::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-seier-iit::mixed::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-systemes-embarques-iot-iit::fr::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-systemes-embarques-iot-iit::fr::p1",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-systemes-embarques-iot-iit::ar_tn::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-systemes-embarques-iot-iit::arabizi::p0",
+    "v2::cmp::licence-informatique-presentation-generale-iit|licence-systemes-embarques-iot-iit::mixed::p0",
+    "v2::cmp::licence-seier-iit|licence-systemes-embarques-iot-iit::fr::p0",
+    "v2::cmp::licence-seier-iit|licence-systemes-embarques-iot-iit::fr::p1",
+    "v2::cmp::licence-seier-iit|licence-systemes-embarques-iot-iit::ar_tn::p0",
+    "v2::cmp::licence-seier-iit|licence-systemes-embarques-iot-iit::arabizi::p0",
+    "v2::cmp::licence-seier-iit|licence-systemes-embarques-iot-iit::mixed::p0",
+    "v2::cmp::licence-mecatronique-iit|licence-reseaux-cybersecurite-iit::ar_tn::p0",
+    "v2::cmp::licence-mecatronique-iit|licence-reseaux-cybersecurite-iit::arabizi::p0",
+    "v2::cmp::licence-mecatronique-iit|licence-reseaux-cybersecurite-iit::mixed::p0",
+    "v2::ori::informatique::IIT::fr::p0",
+    "v2::ori::informatique::IIT::fr::p1",
+    "v2::ori::informatique::IIT::ar_tn::p0",
+    "v2::ori::informatique::IIT::arabizi::p0",
+    "v2::ori::informatique::IIT::mixed::p0",
+    "v2::ori::sciences expérimentales::IIT::fr::p0",
+    "v2::ori::sciences expérimentales::IIT::fr::p1",
+    "v2::ori::sciences expérimentales::IIT::ar_tn::p0",
+    "v2::ori::sciences expérimentales::IIT::arabizi::p0",
+    "v2::ori::sciences expérimentales::IIT::mixed::p0",
+    "v2::ori::mathématiques::ISB::fr::p0",
+    "v2::ori::mathématiques::ISB::fr::p1",
+    "v2::ori::mathématiques::ISB::ar_tn::p0",
+    "v2::ori::mathématiques::ISB::arabizi::p0",
+    "v2::ori::mathématiques::ISB::mixed::p0",
+    "v2::ori::technique::IIT::fr::p0",
+    "v2::ori::technique::IIT::fr::p1",
+    "v2::ori::technique::IIT::ar_tn::p0",
+    "v2::ori::technique::IIT::arabizi::p0",
+    "v2::ori::technique::IIT::mixed::p0",
+    "v2::ori::mathématiques::IIT::fr::p0",
+    "v2::ori::mathématiques::IIT::fr::p1",
+    "v2::ori::mathématiques::IIT::ar_tn::p0",
+    "v2::ori::mathématiques::IIT::arabizi::p0",
+    "v2::ori::mathématiques::IIT::mixed::p0"
+  ],
+  "warnings": [
+    "inter-documents ignoré (licence-genie-logiciel-iit, prerequis) : licence-informatique-presentation-generale-iit est dans un autre split",
+    "inter-documents ignoré (licence-reseaux-cybersecurite-iit, prerequis) : licence-informatique-presentation-generale-iit est dans un autre split"
+  ],
+  "leakage": {
+    "group_overlap": [],
+    "question_overlap": [],
+    "eval_doc_in_train_context": []
+  },
+  "unhandled_documents": [],
+  "analysis": {
+    "coverage": {
+      "programme_docs": 36,
+      "missing_by_doc": {
+        "cycle-preparatoire-iit": [
+          "debouches",
+          "modules"
+        ],
+        "licence-informatique-presentation-generale-iit": [
+          "debouches",
+          "modules"
+        ],
+        "licence-reseaux-cybersecurite-iit": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-systemes-embarques-iot-iit": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-big-data-iit": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-genie-logiciel-iit": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "ingenierie-genie-informatique-iit": [
+          "debouches",
+          "modules"
+        ],
+        "ingenierie-genie-procedes-iit": [
+          "modules"
+        ],
+        "ingenierie-genie-industriel-iit": [
+          "modules"
+        ],
+        "ingenierie-genie-mecanique-iit": [
+          "frais",
+          "debouches",
+          "modules"
+        ],
+        "ingenierie-genie-civil-iit": [
+          "frais",
+          "debouches",
+          "modules"
+        ],
+        "architecture-iit": [
+          "debouches",
+          "modules"
+        ],
+        "licence-business-administration-isb": [
+          "frais",
+          "modules"
+        ],
+        "licence-business-intelligence-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-management-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-comptabilite-isb": [
+          "prerequis",
+          "frais",
+          "debouches",
+          "modules"
+        ],
+        "licence-finance-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-logistique-production-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-marketing-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-ressources-humaines-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-business-economics-isb": [
+          "frais",
+          "modules"
+        ],
+        "licence-transport-logistique-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-droit-des-affaires-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "licence-droit-prive-isb": [
+          "frais",
+          "modules"
+        ],
+        "master-mba-isb": [
+          "frais",
+          "modules"
+        ],
+        "master-science-finance-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "master-marketing-digital-anglais-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-marketing-digital-fr-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-comptabilite-isb": [
+          "frais",
+          "modules"
+        ],
+        "mastere-finance-entreprise-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-droit-affaires-co-construit-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-marketing-distribution-relation-client-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-management-marketing-agroalimentaire-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ],
+        "mastere-audit-interne-isb": [
+          "prerequis",
+          "frais",
+          "modules"
+        ]
+      },
+      "missing_counts": {
+        "debouches": 7,
+        "modules": 34,
+        "prerequis": 21,
+        "frais": 28
+      },
+      "unverified_docs": 41
+    },
+    "split_of_doc": {
+      "procedure-admission-ingenierie-iit": "test",
+      "mastere-comptabilite-isb": "validation",
+      "licence-ressources-humaines-isb": "train",
+      "bourses-iit": "train",
+      "licence-management-isb": "train",
+      "mastere-management-marketing-agroalimentaire-isb": "train",
+      "licence-reseaux-cybersecurite-iit": "test",
+      "cycle-preparatoire-iit": "train",
+      "master-marketing-digital-anglais-isb": "train",
+      "mastere-finance-entreprise-isb": "train",
+      "licence-transport-logistique-isb": "train",
+      "mastere-audit-interne-isb": "train",
+      "licence-comptabilite-isb": "train",
+      "licence-informatique-presentation-generale-iit": "train",
+      "master-mba-isb": "test",
+      "architecture-iit": "train",
+      "licence-marketing-isb": "train",
+      "admission-et-preinscription-isb": "train",
+      "ingenierie-genie-procedes-iit": "train",
+      "mastere-droit-affaires-co-construit-isb": "validation",
+      "frais-et-conditions-generales-iit": "train",
+      "licence-logistique-production-isb": "train",
+      "mastere-marketing-distribution-relation-client-isb": "train",
+      "licence-droit-prive-isb": "train",
+      "licence-seier-iit": "train",
+      "ingenierie-genie-mecanique-iit": "train",
+      "ingenierie-genie-informatique-iit": "train",
+      "licence-big-data-iit": "train",
+      "licence-mecatronique-iit": "test",
+      "licence-systemes-embarques-iot-iit": "train",
+      "mastere-marketing-digital-fr-isb": "validation",
+      "licence-finance-isb": "train",
+      "licence-droit-des-affaires-isb": "train",
+      "licence-business-economics-isb": "train",
+      "ingenierie-genie-civil-iit": "train",
+      "criteres-admission-ingenierie-iit-pdf": "train",
+      "master-science-finance-isb": "train",
+      "ingenierie-genie-industriel-iit": "train",
+      "licence-business-intelligence-isb": "train",
+      "licence-business-administration-isb": "train",
+      "licence-genie-logiciel-iit": "validation"
+    }
+  }
+}
