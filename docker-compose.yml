@@ -19,12 +19,29 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - JWT_SECRET=${JWT_SECRET}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
-      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:3000"]}
+      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
       redis:
         condition: service_healthy
+
+  # ============================================================================
+  # SmartCampus AI - Frontend Next.js (tous les rôles + sessions visiteurs)
+  # Le navigateur appelle l'API sur http://localhost:8000 (NEXT_PUBLIC_API_URL).
+  # ============================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: smartcampus_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
 
   # Redis (Optionnel / Recommandé en multi-workers pour le rate limiting distribué)
   redis:

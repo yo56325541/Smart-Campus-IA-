@@ -1,0 +1,1696 @@
+<!doctype html><html lang='fr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Audit dataset v2</title><style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--muted:#66655f;--card:#fff;--line:#e3e1da;--accent:#2a5bd7;--bad:#b42318;--warn:#a15c07;--ok:#17703b}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--muted:#a3a29b;--card:#1f1f1d;--line:#34332f;--accent:#7aa2ff;--bad:#ff8a80;--warn:#ffc46b;--ok:#6fd49a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px}h2{margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}.verdict{padding:12px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid var(--line);margin-right:4px}
+.haute{color:var(--bad)}.moyenne{color:var(--warn)}.basse,.info{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
+.q{margin:8px 0 2px;font-weight:600}.a{white-space:pre-wrap;margin:0 0 8px;padding:8px;border-left:3px solid var(--accent);background:var(--bg)}
+[dir=auto]{unicode-bidi:plaintext}.muted{color:var(--muted)}nav a{margin-right:12px;color:var(--accent)}
+</style></head><body><main>
+<h1>Audit du dataset v2 — SmartCampus AI</h1>
+<p class='muted'>3043 exemples. Corpus : 41/41 documents au statut <code>non_verifie</code> — aucune réponse n'est officiellement vérifiée. Contrôle linguistique automatique : aucune validation par un locuteur natif n'a été réalisée.</p>
+<div class='verdict'>Verdict : VALIDÉ TECHNIQUEMENT — VALIDATION LINGUISTIQUE HUMAINE REQUISE<ul><li>1994 formulations derja/Arabizi/mixtes jamais relues par un locuteur natif</li></ul></div>
+<nav><a href='#rep'>Répartition</a><a href='#fuites'>Fuites</a><a href='#ling'>Linguistique</a><a href='#fr'>Français</a><a href='#ar_tn'>Arabe tunisien (graphie arabe)</a><a href='#arabizi'>Arabizi (derja en lettres latines)</a><a href='#mixed'>Mélange français / tunisien</a></nav>
+<h2 id='rep'>Répartition</h2><table><tr><th>Langue</th><th>train</th><th>validation</th><th>test</th></tr>
+<tr><td>Français</td><td>670</td><td>96</td><td>86</td></tr>
+<tr><td>Arabe tunisien (graphie arabe)</td><td>569</td><td>85</td><td>76</td></tr>
+<tr><td>Arabizi (derja en lettres latines)</td><td>567</td><td>84</td><td>76</td></tr>
+<tr><td>Mélange français / tunisien</td><td>573</td><td>85</td><td>76</td></tr>
+</table><table><tr><th>Gravité</th><th>Occurrences</th></tr><tr><td class='basse'>basse</td><td>25</td></tr><tr><td class='info'>info</td><td>868</td></tr><tr><td class='moyenne'>moyenne</td><td>10</td></tr></table>
+<h2 id='fuites'>Fuites</h2><p>Groupes partagés : 0 · conversations identiques : 0 · documents d'évaluation en contexte train : 0 · SA-32 en train : 0 · paires très similaires entre splits (même gabarit, autre document) : 0</p>
+<h2 id='ling'>Contrôle linguistique</h2><table><tr><th>Règle</th><th>Gravité</th><th>Catégorie</th><th>Exemples</th><th>Repéré</th><th>Explication</th><th>Suggestion</th></tr>
+<tr><td>AR-REGISTRE</td><td class='moyenne'>moyenne</td><td>registre littéraire (arabe standard)</td><td>10</td><td dir='auto'>القبول</td><td>Tournure d&#x27;arabe standard, peu naturelle à l&#x27;oral tunisien.</td><td dir='auto'>ex. « كيفاش يصير الادميسيون » ; « كلّم الإدارة »</td></tr>
+</table><p>1994 formulations à valider par un locuteur natif : <code>human_validation_required.csv</code>.</p>
+<h2 id='fr'>Français — 30 exemples</h2>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>la licence Management dure combien de temps ?</span></summary>
+<div class='q' dir='auto'>Q : la licence Management dure combien de temps ?</div>
+<div class='a' dir='auto'>La fiche officielle `[licence-management-isb]` (ISB) sur **Management** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-management-isb]` — https://isb.tn/management/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/management/'>licence-management-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · validation <br><span class='muted' dir='auto'>Ça coûte combien ?</span></summary>
+<div class='q' dir='auto'>Q : Ça coûte combien ?</div>
+<div class='a' dir='auto'>Afin de vous donner une réponse exacte et officielle : Pourriez-vous préciser de quelle formation vous souhaitez connaître les frais de scolarité ou d&#x27;inscription (IIT ou ISB) ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>Quelle est la différence entre la licence Business Economics et la licence Business Intelligence (bilingue) ?</span></summary>
+<div class='q' dir='auto'>Q : Quelle est la différence entre la licence Business Economics et la licence Business Intelligence (bilingue) ?</div>
+<div class='a' dir='auto'>Voici ce qu&#x27;indiquent les documents officiels pour chacune des deux formations :
+
+**Business Economics** (`[licence-business-economics-isb]`, ISB) :
+- Débouchés : Chargé d&#x27;études économiques, analyste en intelligence économique.
+
+**Business Intelligence (bilingue)** (`[licence-business-intelligence-isb]`, ISB) :
+- Débouchés : BI Analyst, Data Analyst, BI Consultant, AI &amp; BI Specialist.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>Salut</span></summary>
+<div class='q' dir='auto'>Q : Salut</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · frais · train <br><span class='muted' dir='auto'>Et quels sont ses frais ?</span></summary>
+<div class='q' dir='auto'>Q : Pouvez-vous me présenter la formation Architecture (International School of Architecture - ISA) à l&#x27;IIT ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[architecture-iit]` (IIT) sur **Architecture (International School of Architecture - ISA)** :
+
+- Cursus de 6 ans menant au Diplôme National d&#x27;Architecte.
+- Ateliers pratiques, cours intégrés, workshops.
+
+**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/</div>
+<div class='q' dir='auto'>Q : Et quelles sont les conditions d&#x27;accès ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[architecture-iit]` (IIT) sur **Architecture (International School of Architecture - ISA)** :
+
+- Admission : Préinscription, entretien avec un responsable, dossier (bac, relevé de notes, CIN/passeport).
+
+**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/</div>
+<div class='q' dir='auto'>Q : Et quels sont ses frais ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[architecture-iit]` (IIT) sur **Architecture (International School of Architecture - ISA)** :
+
+- Frais : 776 DT / 9 mois (soit 6984 DT de scolarité) + droit d&#x27;inscription 800 DT.
+
+&gt; ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l&#x27;administration avant tout engagement financier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/architecture-2/'>architecture-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>Y a-t-il un internat ou une résidence étudiante à l&#x27;IIT ?</span></summary>
+<div class='q' dir='auto'>Q : Y a-t-il un internat ou une résidence étudiante à l&#x27;IIT ?</div>
+<div class='a' dir='auto'>Cette information n&#x27;est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · test <br><span class='muted' dir='auto'>Qui a gagné le match de foot hier soir ?</span></summary>
+<div class='q' dir='auto'>Q : Qui a gagné le match de foot hier soir ?</div>
+<div class='a' dir='auto'>Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>Avec un bac technique, qu&#x27;est-ce que je peux étudier à l&#x27;ISB ?</span></summary>
+<div class='q' dir='auto'>Q : Avec un bac technique, qu&#x27;est-ce que je peux étudier à l&#x27;ISB ?</div>
+<div class='a' dir='auto'>Parmi les extraits officiels fournis, voici les formations dont le prérequis mentionne un bac technique :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · prerequis · train <br><span class='muted' dir='auto'>Quels sont les prérequis pour le cycle ingénieur Génie Informatique ?</span></summary>
+<div class='q' dir='auto'>Q : Quels sont les prérequis pour le cycle ingénieur Génie Informatique ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[ingenierie-genie-informatique-iit]` (IIT) sur **Génie Informatique** :
+
+- Prérequis : Préparatoire (MP/PC/PT) ou Licence scientifique.
+
+&gt; Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d&#x27;admission de l&#x27;établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-informatique-2/'>ingenierie-genie-informatique-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · duree · validation · faute volontaire <br><span class='muted' dir='auto'>quelle est la duree du Mastère Professionnel Co-construit en Droit des Affaires (ISL)</span></summary>
+<div class='q' dir='auto'>Q : quelle est la duree du Mastère Professionnel Co-construit en Droit des Affaires (ISL)</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) sur **Mastère Professionnel Co-construit en Droit des Affaires (ISL)** :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/master-in-business-law-english/'>mastere-droit-affaires-co-construit-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>la licence Business Intelligence (bilingue) dure combien de temps ?</span></summary>
+<div class='q' dir='auto'>Q : la licence Business Intelligence (bilingue) dure combien de temps ?</div>
+<div class='a' dir='auto'>La fiche officielle `[licence-business-intelligence-isb]` (ISB) sur **Business Intelligence (bilingue)** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>Tu me conseilles quoi comme formation ?</span></summary>
+<div class='q' dir='auto'>Q : Tu me conseilles quoi comme formation ?</div>
+<div class='a' dir='auto'>Afin de vous donner une réponse exacte et officielle : Il n&#x27;y a pas de formation unique meilleure dans l&#x27;absolu. Quelles sont vos matières préférées, vos compétences et votre projet professionnel (informatique, ingénierie, gestion, finance) ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>Pouvez-vous comparer le Mastère Audit Interne et le Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière ?</span></summary>
+<div class='q' dir='auto'>Q : Pouvez-vous comparer le Mastère Audit Interne et le Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière ?</div>
+<div class='a' dir='auto'>Voici ce qu&#x27;indiquent les documents officiels pour chacune des deux formations :
+
+**Mastère Audit Interne** (`[mastere-audit-interne-isb]`, ISB) :
+- Débouchés : Auditeur interne, auditeur des SI, Risk Consultant.
+
+**Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière** (`[mastere-finance-entreprise-isb]`, ISB) :
+- Débouchés : Chargé d&#x27;affaires en ingénierie financière, Risk Manager, DAF.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[mastere-audit-interne-isb]` — https://isb.tn/audit-interne/
+- `[mastere-finance-entreprise-isb]` — https://isb.tn/program-minf/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/audit-interne/'>mastere-audit-interne-isb</a> (non_verifie), <a href='https://isb.tn/program-minf/'>mastere-finance-entreprise-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>Bonjour</span></summary>
+<div class='q' dir='auto'>Q : Bonjour</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · duree · train <br><span class='muted' dir='auto'>Et elle dure combien d&#x27;années ?</span></summary>
+<div class='q' dir='auto'>Q : Pouvez-vous me présenter le Master of Science in Finance (option Finance Digitale) à l&#x27;ISB ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[master-science-finance-isb]` (ISB) sur **Master of Science in Finance (option Finance Digitale)** :
+
+- Trading Room simulation FX, modélisation financière Python/VBA, FinTech (IA, Blockchain, Big Data), finance islamique.
+- Mobilité internationale : ESC Clermont, Montpellier Business School, Collège de Paris.
+
+**Source :** `[master-science-finance-isb]` — https://isb.tn/program-msf/</div>
+<div class='q' dir='auto'>Q : Et après, quels sont les débouchés ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[master-science-finance-isb]` (ISB) sur **Master of Science in Finance (option Finance Digitale)** :
+
+- Débouchés : Ingénieur financier, auditeur financier, Risk Manager, analyste crédit.
+
+**Source :** `[master-science-finance-isb]` — https://isb.tn/program-msf/</div>
+<div class='q' dir='auto'>Q : Et elle dure combien d&#x27;années ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[master-science-finance-isb]` (ISB) sur **Master of Science in Finance (option Finance Digitale)** :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-science-finance-isb]` — https://isb.tn/program-msf/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/program-msf/'>master-science-finance-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · not_offered · train <br><span class='muted' dir='auto'>Est-ce que je peux étudier la médecine chez vous ?</span></summary>
+<div class='q' dir='auto'>Q : Est-ce que je peux étudier la médecine chez vous ?</div>
+<div class='a' dir='auto'>Cette formation n&#x27;est pas proposée par l&#x27;IIT ni par l&#x27;ISB. Les formations couvertes concernent l&#x27;ingénierie, l&#x27;informatique et l&#x27;architecture (IIT) ainsi que la gestion, la finance, le marketing, la logistique et le droit des affaires (ISB).
+
+Pour toute question, vous pouvez contacter :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>Traduis-moi ce paragraphe en anglais.</span></summary>
+<div class='q' dir='auto'>Q : Traduis-moi ce paragraphe en anglais.</div>
+<div class='a' dir='auto'>Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>J&#x27;ai un bac informatique, quelles formations puis-je suivre à l&#x27;ISB ?</span></summary>
+<div class='q' dir='auto'>Q : J&#x27;ai un bac informatique, quelles formations puis-je suivre à l&#x27;ISB ?</div>
+<div class='a' dir='auto'>Parmi les extraits officiels fournis, voici les formations dont le prérequis mentionne un bac informatique :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · debouches · train <br><span class='muted' dir='auto'>Après la licence Marketing, on peut travailler où ?</span></summary>
+<div class='q' dir='auto'>Q : Après la licence Marketing, on peut travailler où ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[licence-marketing-isb]` (ISB) sur **Marketing** :
+
+- Débouchés : Social Media Manager, CRM Manager, Chef de projet marketing, E-merchandiser.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-marketing-isb]` — https://isb.tn/marketing/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/marketing/'>licence-marketing-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train · faute volontaire <br><span class='muted' dir='auto'>pouvez vous me presenter la licence Comptabilité à l ISB</span></summary>
+<div class='q' dir='auto'>Q : pouvez vous me presenter la licence Comptabilité à l ISB</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[licence-comptabilite-isb]` (ISB) sur **Comptabilité** :
+
+- Expertise comptable, juridique, fiscale et financière des entreprises.
+- Première étape vers le concours national de Révision Comptable (CES).
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-comptabilite-isb]` — https://isb.tn/comptabilite/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/comptabilite/'>licence-comptabilite-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>la licence Ressources Humaines dure combien de temps ?</span></summary>
+<div class='q' dir='auto'>Q : la licence Ressources Humaines dure combien de temps ?</div>
+<div class='a' dir='auto'>La fiche officielle `[licence-ressources-humaines-isb]` (ISB) sur **Ressources Humaines** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/ressources-humaines/'>licence-ressources-humaines-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>Est-ce que je serai admis ?</span></summary>
+<div class='q' dir='auto'>Q : Est-ce que je serai admis ?</div>
+<div class='a' dir='auto'>Afin de vous donner une réponse exacte et officielle : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>Pouvez-vous comparer la licence Droit des Affaires et la licence Finance ?</span></summary>
+<div class='q' dir='auto'>Q : Pouvez-vous comparer la licence Droit des Affaires et la licence Finance ?</div>
+<div class='a' dir='auto'>Voici ce qu&#x27;indiquent les documents officiels pour chacune des deux formations :
+
+**Droit des Affaires** (`[licence-droit-des-affaires-isb]`, ISB) :
+- Débouchés : Juriste d&#x27;entreprise, fiscaliste, conseiller juridique, avocat d&#x27;affaires.
+
+**Finance** (`[licence-finance-isb]`, ISB) :
+- Débouchés : Analyste financier, gestionnaire de risques, chef d&#x27;agence bancaire.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-des-affaires-isb]` — https://isb.tn/droit-des-affaires-2/
+- `[licence-finance-isb]` — https://isb.tn/finance/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-des-affaires-2/'>licence-droit-des-affaires-isb</a> (non_verifie), <a href='https://isb.tn/finance/'>licence-finance-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>multi_turn</b> · debouches · train <br><span class='muted' dir='auto'>Et après, quels sont les débouchés ?</span></summary>
+<div class='q' dir='auto'>Q : Pouvez-vous me présenter le cycle ingénieur Génie Industriel à l&#x27;IIT ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[ingenierie-genie-industriel-iit]` (IIT) sur **Génie Industriel** :
+
+- Optimisation des processus industriels, supply chain, qualité Lean Six Sigma, gestion de projet, ingénierie des systèmes.
+
+**Source :** `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/</div>
+<div class='q' dir='auto'>Q : Et après, quels sont les débouchés ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[ingenierie-genie-industriel-iit]` (IIT) sur **Génie Industriel** :
+
+- Débouchés : Industrie manufacturière, logistique, santé, consulting.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-industriel-2/'>ingenierie-genie-industriel-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>Est-ce que l&#x27;IIT propose un logement ou un foyer pour les étudiants ?</span></summary>
+<div class='q' dir='auto'>Q : Est-ce que l&#x27;IIT propose un logement ou un foyer pour les étudiants ?</div>
+<div class='a' dir='auto'>Cette information n&#x27;est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>Mon ordinateur est très lent, que faire ?</span></summary>
+<div class='q' dir='auto'>Q : Mon ordinateur est très lent, que faire ?</div>
+<div class='a' dir='auto'>Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>J&#x27;ai un bac économie et gestion, quelles formations puis-je suivre à l&#x27;IIT ?</span></summary>
+<div class='q' dir='auto'>Q : J&#x27;ai un bac économie et gestion, quelles formations puis-je suivre à l&#x27;IIT ?</div>
+<div class='a' dir='auto'>Parmi les extraits officiels fournis, voici les formations dont le prérequis mentionne un bac économie et gestion :
+
+- **Licence en Informatique (4 parcours de spécialisation)** (`[licence-informatique-presentation-generale-iit]`) — Prérequis : Bac Math, Sciences, Info, Économie &amp; Gestion, Technique.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-informatique-presentation-generale-iit]` — https://iit.tn/licences/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/licences/'>licence-informatique-presentation-generale-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · frais · train <br><span class='muted' dir='auto'>Quels sont les frais de scolarité de la Licence en Informatique (4 parcours de spécialisation) ?</span></summary>
+<div class='q' dir='auto'>Q : Quels sont les frais de scolarité de la Licence en Informatique (4 parcours de spécialisation) ?</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[licence-informatique-presentation-generale-iit]` (IIT) sur **Licence en Informatique (4 parcours de spécialisation)** :
+
+- Frais : 667 DT / 9 mois (soit 6003 DT de scolarité) + 800 DT droit d&#x27;inscription.
+
+&gt; ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l&#x27;administration avant tout engagement financier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-informatique-presentation-generale-iit]` — https://iit.tn/licences/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/licences/'>licence-informatique-presentation-generale-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train · faute volontaire <br><span class='muted' dir='auto'>pouvez vous me presenter la licence Finance à l ISB</span></summary>
+<div class='q' dir='auto'>Q : pouvez vous me presenter la licence Finance à l ISB</div>
+<div class='a' dir='auto'>D&#x27;après le document officiel `[licence-finance-isb]` (ISB) sur **Finance** :
+
+- Marchés financiers, techniques financières internationales, gestion de portefeuille, produits dérivés, ingénierie financière.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-finance-isb]` — https://isb.tn/finance/</div>
+<p class='muted'>Sources : <a href='https://isb.tn/finance/'>licence-finance-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · modules_absent · train <br><span class='muted' dir='auto'>Qu&#x27;est-ce qu&#x27;on étudie en cycle ingénieur Génie Civil ?</span></summary>
+<div class='q' dir='auto'>Q : Qu&#x27;est-ce qu&#x27;on étudie en cycle ingénieur Génie Civil ?</div>
+<div class='a' dir='auto'>La fiche officielle `[ingenierie-genie-civil-iit]` (IIT) sur **Génie Civil** ne précise pas la liste des modules : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+Voici ce que la fiche indique sur la formation :
+- Structures, ouvrages d&#x27;art, géotechnique et management des chantiers.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[ingenierie-genie-civil-iit]` — https://iit.tn/filieres-ingenieur/genie-civil/</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-civil/'>ingenierie-genie-civil-iit</a> (non_verifie)</p>
+</details>
+<h2 id='ar_tn'>Arabe tunisien (graphie arabe) — 30 exemples</h2>
+<details><summary><b>absence_in_doc</b> · duree_absent · validation <br><span class='muted' dir='auto'>قدّاش من عام تدوم licence Génie Logiciel &amp; Systèmes Intelligents؟</span></summary>
+<div class='q' dir='auto'>Q : قدّاش من عام تدوم licence Génie Logiciel &amp; Systèmes Intelligents؟</div>
+<div class='a' dir='auto'>الفيشة الرسمية `[licence-genie-logiciel-iit]` (IIT) على **Génie Logiciel &amp; Systèmes Intelligents** ما فيهاش المدّة متاع القراية (durée).
+
+La fiche officielle `[licence-genie-logiciel-iit]` (IIT) sur **Génie Logiciel &amp; Systèmes Intelligents** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[licence-genie-logiciel-iit]` — https://iit.tn/genie-logiciel-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/genie-logiciel-systemes-intelligents/'>licence-genie-logiciel-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>clarification</b> · ambiguous · test <br><span class='muted' dir='auto'>كيفاش نسجّل؟</span></summary>
+<div class='q' dir='auto'>Q : كيفاش نسجّل؟</div>
+<div class='a' dir='auto'>باش نعطيك جواب دقيق ورسمي : Les démarches dépendent de la formation choisie. Quelle filière de l&#x27;IIT ou de l&#x27;ISB vous intéresse pour que je vous détaille les étapes d&#x27;admission ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_presentation · train <br><span class='muted' dir='auto'>شنوّة الفرق بين licence Business Economics و licence Comptabilité؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة الفرق بين licence Business Economics و licence Comptabilité؟</div>
+<div class='a' dir='auto'>هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Business Economics** (`[licence-business-economics-isb]`, ISB) :
+- Analyse économique, mondialisation, économétrie, intelligence économique.
+
+**Comptabilité** (`[licence-comptabilite-isb]`, ISB) :
+- Expertise comptable, juridique, fiscale et financière des entreprises.
+- Première étape vers le concours national de Révision Comptable (CES).
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-comptabilite-isb]` — https://isb.tn/comptabilite/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/comptabilite/'>licence-comptabilite-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>عسلامة</span></summary>
+<div class='q' dir='auto'>Q : عسلامة</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · debouches · train <br><span class='muted' dir='auto'>و بعدها وين نجّم نخدم؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة هي licence Ressources Humaines في ISB؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-ressources-humaines-isb]` (ISB) على **Ressources Humaines**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Psychologie des organisations, droit du travail, pratique de GRH, audit social, gestion prévisionnelle des emplois et compétences.
+
+**Source :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/</div>
+<div class='q' dir='auto'>Q : و بعدها وين نجّم نخدم؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-ressources-humaines-isb]` (ISB) على **Ressources Humaines**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Responsable développement RH, gestionnaire paie, DRH.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/ressources-humaines/'>licence-ressources-humaines-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · not_offered · train <br><span class='muted' dir='auto'>نحب نولّي صيدلي، شنوّة نقرا عندكم؟</span></summary>
+<div class='q' dir='auto'>Q : نحب نولّي صيدلي، شنوّة نقرا عندكم؟</div>
+<div class='a' dir='auto'>الفورماسيون هاذي موش موجودة في IIT ولا في ISB.
+
+Cette formation n&#x27;est pas proposée par l&#x27;IIT ni par l&#x27;ISB. Les formations couvertes concernent l&#x27;ingénierie, l&#x27;informatique et l&#x27;architecture (IIT) ainsi que la gestion, la finance, le marketing, la logistique et le droit des affaires (ISB).
+
+Pour toute question, vous pouvez contacter :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>شنوّة أحسن أوتيل في جربة؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة أحسن أوتيل في جربة؟</div>
+<div class='a' dir='auto'>سامحني، ما نجّمش نجاوبك على هاذي.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>عندي باك آداب، شنوّة نجّم نقرا في ISB؟</span></summary>
+<div class='q' dir='auto'>Q : عندي باك آداب، شنوّة نجّم نقرا في ISB؟</div>
+<div class='a' dir='auto'>من بين الوثائق الرسمية المتوفّرة، هاذي الفورماسيونات اللي في الشروط متاعها باك آداب :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train <br><span class='muted' dir='auto'>نحب نعرف أكثر على cycle ingénieur Génie Civil.</span></summary>
+<div class='q' dir='auto'>Q : نحب نعرف أكثر على cycle ingénieur Génie Civil.</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[ingenierie-genie-civil-iit]` (IIT) على **Génie Civil**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Structures, ouvrages d&#x27;art, géotechnique et management des chantiers.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-civil-iit]` — https://iit.tn/filieres-ingenieur/genie-civil/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-civil/'>ingenierie-genie-civil-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : fr</li></ul>
+</details>
+<details><summary><b>qa_grounded</b> · duree · validation · faute volontaire <br><span class='muted' dir='auto'>قداه من عام يدوم Mastère Professionnel Co-construit en Droit des Affaires (ISL)</span></summary>
+<div class='q' dir='auto'>Q : قداه من عام يدوم Mastère Professionnel Co-construit en Droit des Affaires (ISL)</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[mastere-droit-affaires-co-construit-isb]` (ISB) على **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/master-in-business-law-english/'>mastere-droit-affaires-co-construit-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>absence_in_doc</b> · prerequis_absent · train <br><span class='muted' dir='auto'>كيفاش ندخل licence Ressources Humaines؟</span></summary>
+<div class='q' dir='auto'>Q : كيفاش ندخل licence Ressources Humaines؟</div>
+<div class='a' dir='auto'>الفيشة الرسمية `[licence-ressources-humaines-isb]` (ISB) على **Ressources Humaines** ما فيهاش الشروط باش تدخل (prérequis).
+
+La fiche officielle `[licence-ressources-humaines-isb]` (ISB) sur **Ressources Humaines** ne précise pas les conditions d&#x27;accès (prérequis) : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/ressources-humaines/'>licence-ressources-humaines-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>شنوّة الفورماسيون الباهية ليّا؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة الفورماسيون الباهية ليّا؟</div>
+<div class='a' dir='auto'>باش نعطيك جواب دقيق ورسمي : Il n&#x27;y a pas de formation unique meilleure dans l&#x27;absolu. Quelles sont vos matières préférées, vos compétences et votre projet professionnel (informatique, ingénierie, gestion, finance) ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>شنوّة الفرق بين licence Business Administration و licence Business Intelligence (bilingue)؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة الفرق بين licence Business Administration و licence Business Intelligence (bilingue)؟</div>
+<div class='a' dir='auto'>هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Business Administration** (`[licence-business-administration-isb]`, ISB) :
+- Débouchés : Chef d&#x27;entreprise, chef des opérations, consultant en gestion, poursuite en MBA.
+
+**Business Intelligence (bilingue)** (`[licence-business-intelligence-isb]`, ISB) :
+- Débouchés : BI Analyst, Data Analyst, BI Consultant, AI &amp; BI Specialist.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-administration-isb]` — https://isb.tn/program-lba/
+- `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/program-lba/'>licence-business-administration-isb</a> (non_verifie), <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>أهلا</span></summary>
+<div class='q' dir='auto'>Q : أهلا</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · duree · train <br><span class='muted' dir='auto'>و قدّاش من عام يدوم؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة هو Master Marketing Digital (en anglais) في ISB؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[master-marketing-digital-anglais-isb]` (ISB) على **Master Marketing Digital (en anglais)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- UX/UI, Marketing Automation, Data Mining, Mobile Marketing, Web Analytics, SEO/SEA, Google Ads.
+- Mobilité possible à Montpellier Business School.
+
+**Source :** `[master-marketing-digital-anglais-isb]` — https://isb.tn/mmd-en/</div>
+<div class='q' dir='auto'>Q : و بعدو وين نجّم نخدم؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[master-marketing-digital-anglais-isb]` (ISB) على **Master Marketing Digital (en anglais)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Responsable stratégie digitale, Marketing Automation Specialist, Growth Marketer.
+
+**Source :** `[master-marketing-digital-anglais-isb]` — https://isb.tn/mmd-en/</div>
+<div class='q' dir='auto'>Q : و قدّاش من عام يدوم؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[master-marketing-digital-anglais-isb]` (ISB) على **Master Marketing Digital (en anglais)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-marketing-digital-anglais-isb]` — https://isb.tn/mmd-en/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/mmd-en/'>master-marketing-digital-anglais-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · not_offered · train <br><span class='muted' dir='auto'>نجّم نقرا الطب عندكم؟</span></summary>
+<div class='q' dir='auto'>Q : نجّم نقرا الطب عندكم؟</div>
+<div class='a' dir='auto'>الفورماسيون هاذي موش موجودة في IIT ولا في ISB.
+
+Cette formation n&#x27;est pas proposée par l&#x27;IIT ni par l&#x27;ISB. Les formations couvertes concernent l&#x27;ingénierie, l&#x27;informatique et l&#x27;architecture (IIT) ainsi que la gestion, la finance, le marketing, la logistique et le droit des affaires (ISB).
+
+Pour toute question, vous pouvez contacter :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>ترجملي الفقرة هاذي للأنقليزية.</span></summary>
+<div class='q' dir='auto'>Q : ترجملي الفقرة هاذي للأنقليزية.</div>
+<div class='a' dir='auto'>سامحني، ما نجّمش نجاوبك على هاذي.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>عندي باك تقنية، شنوّة نجّم نقرا في ISB؟</span></summary>
+<div class='q' dir='auto'>Q : عندي باك تقنية، شنوّة نجّم نقرا في ISB؟</div>
+<div class='a' dir='auto'>من بين الوثائق الرسمية المتوفّرة، هاذي الفورماسيونات اللي في الشروط متاعها باك تقنية :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train <br><span class='muted' dir='auto'>عطيني معلومات على licence Transport et Logistique متاع ISB.</span></summary>
+<div class='q' dir='auto'>Q : عطيني معلومات على licence Transport et Logistique متاع ISB.</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-transport-logistique-isb]` (ISB) على **Transport et Logistique**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Économie des transports, banques et assurances, finance comportementale et réseaux de neurones appliqués à la finance.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-transport-logistique-isb]` — https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/'>licence-transport-logistique-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · validation · faute volontaire <br><span class='muted' dir='auto'>شنوا هي licence Génie Logiciel &amp; Systèmes Intelligents في IIT</span></summary>
+<div class='q' dir='auto'>Q : شنوا هي licence Génie Logiciel &amp; Systèmes Intelligents في IIT</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-genie-logiciel-iit]` (IIT) على **Génie Logiciel &amp; Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- POO, génie logiciel, développement web et mobile, bases relationnelles et NoSQL, tests logiciels, Cloud, DevOps, méthodes Agiles.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-genie-logiciel-iit]` — https://iit.tn/genie-logiciel-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/genie-logiciel-systemes-intelligents/'>licence-genie-logiciel-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>absence_in_doc</b> · modules_absent · train <br><span class='muted' dir='auto'>شنوّة البرنامج متاع licence Droit Privé؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة البرنامج متاع licence Droit Privé؟</div>
+<div class='a' dir='auto'>الفيشة الرسمية `[licence-droit-prive-isb]` (ISB) على **Droit Privé** ما فيهاش قائمة المواد (modules).
+
+La fiche officielle `[licence-droit-prive-isb]` (ISB) sur **Droit Privé** ne précise pas la liste des modules : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+Voici ce que la fiche indique sur la formation :
+- Droit civil, pénal, droit du travail, voies d&#x27;exécution, droit international privé.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · test <br><span class='muted' dir='auto'>كيفاش نعمل؟</span></summary>
+<div class='q' dir='auto'>Q : كيفاش نعمل؟</div>
+<div class='a' dir='auto'>باش نعطيك جواب دقيق ورسمي : Les démarches dépendent de la formation choisie. Quelle filière de l&#x27;IIT ou de l&#x27;ISB vous intéresse pour que je vous détaille les étapes d&#x27;admission ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_prerequis · train <br><span class='muted' dir='auto'>شنوّة الفرق بين cycle ingénieur Génie Civil و cycle ingénieur Génie Industriel؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة الفرق بين cycle ingénieur Génie Civil و cycle ingénieur Génie Industriel؟</div>
+<div class='a' dir='auto'>هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Génie Civil** (`[ingenierie-genie-civil-iit]`, IIT) :
+- Prérequis : Préparatoire ou Licence Génie Civil.
+
+**Génie Industriel** (`[ingenierie-genie-industriel-iit]`, IIT) :
+- Prérequis : Prépa ou Licence admise.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[ingenierie-genie-civil-iit]` — https://iit.tn/filieres-ingenieur/genie-civil/
+- `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-civil/'>ingenierie-genie-civil-iit</a> (non_verifie), <a href='https://iit.tn/filieres-ingenieur/genie-industriel-2/'>ingenierie-genie-industriel-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : fr</li></ul>
+</details>
+<details><summary><b>multi_turn</b> · debouches · train <br><span class='muted' dir='auto'>و بعدها وين نجّم نخدم؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة هي licence Business Economics في ISB؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-business-economics-isb]` (ISB) على **Business Economics**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Analyse économique, mondialisation, économétrie, intelligence économique.
+
+**Source :** `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/</div>
+<div class='q' dir='auto'>Q : و شنوّة الشروط باش ندخلها؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-business-economics-isb]` (ISB) على **Business Economics**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Prérequis : Bac Économie &amp; Gestion, Mathématiques ou Sciences Expérimentales.
+
+**Source :** `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/</div>
+<div class='q' dir='auto'>Q : و بعدها وين نجّم نخدم؟</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[licence-business-economics-isb]` (ISB) على **Business Economics**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Chargé d&#x27;études économiques, analyste en intelligence économique.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>شنوّة لازم نحطّ في الدوسي متاع التسجيل في ISB؟</span></summary>
+<div class='q' dir='auto'>Q : شنوّة لازم نحطّ في الدوسي متاع التسجيل في ISB؟</div>
+<div class='a' dir='auto'>للأسف، المعلومة هاذي موش موجودة في المصادر الرسمية المتوفّرة.
+
+La liste des pièces à fournir pour le dossier n&#x27;est pas précisée dans les documents officiels disponibles : je ne peux pas vous la donner sans risque d&#x27;erreur.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>تنجّم تحلّلي التمرين متاع الفيزياء؟</span></summary>
+<div class='q' dir='auto'>Q : تنجّم تحلّلي التمرين متاع الفيزياء؟</div>
+<div class='a' dir='auto'>سامحني، ما نجّمش نجاوبك على هاذي.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>عندي باك اقتصاد وتصرّف، شنوّة نجّم نقرا في ISB؟</span></summary>
+<div class='q' dir='auto'>Q : عندي باك اقتصاد وتصرّف، شنوّة نجّم نقرا في ISB؟</div>
+<div class='a' dir='auto'>من بين الوثائق الرسمية المتوفّرة، هاذي الفورماسيونات اللي في الشروط متاعها باك اقتصاد وتصرّف :
+
+- **Business Economics** (`[licence-business-economics-isb]`) — Prérequis : Bac Économie &amp; Gestion, Mathématiques ou Sciences Expérimentales.
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · bourses · train <br><span class='muted' dir='auto'>فسّرلي المنح (les bourses) اللي تعطيها IIT من فضلك.</span></summary>
+<div class='q' dir='auto'>Q : فسّرلي المنح (les bourses) اللي تعطيها IIT من فضلك.</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[bourses-iit]` (IIT) على **les bourses proposées par l&#x27;IIT**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- 4 types de bourses : Excellence, Performance, Notoriété, Aide sociale et besoins spéciaux.
+- Plafond : 10 % des nouveaux inscrits.
+- La demande de bourse doit être déposée au plus tard dans la semaine suivant l&#x27;inscription.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[bourses-iit]` — https://iit.tn/test/bourse/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/test/bourse/'>bourses-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train · faute volontaire <br><span class='muted' dir='auto'>شنوا هو cycle ingénieur Génie Informatique في IIT</span></summary>
+<div class='q' dir='auto'>Q : شنوا هو cycle ingénieur Génie Informatique في IIT</div>
+<div class='a' dir='auto'>حسب الوثيقة الرسمية `[ingenierie-genie-informatique-iit]` (IIT) على **Génie Informatique**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Diplôme d&#x27;ingénieur accrédité Euro-Inf Master (ASIIN).
+- 3 parcours : GLID (Génie Logiciel et Informatique Décisionnelle), ARSI (Administration Réseau et Sécurité Informatique), SDIA (Science des Données et Intelligence Artificielle).
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-informatique-2/'>ingenierie-genie-informatique-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : fr</li></ul>
+</details>
+<details><summary><b>absence_in_doc</b> · frais_absent · train <br><span class='muted' dir='auto'>قدّاش الفلوس متاع licence Logistique et Production؟</span></summary>
+<div class='q' dir='auto'>Q : قدّاش الفلوس متاع licence Logistique et Production؟</div>
+<div class='a' dir='auto'>الفيشة الرسمية `[licence-logistique-production-isb]` (ISB) على **Logistique et Production** ما فيهاش معلومات على الفلوس (frais).
+
+La fiche officielle `[licence-logistique-production-isb]` (ISB) sur **Logistique et Production** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-logistique-production-isb]` — https://isb.tn/logistique-et-production/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/logistique-et-production/'>licence-logistique-production-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<h2 id='arabizi'>Arabizi (derja en lettres latines) — 30 exemples</h2>
+<details><summary><b>absence_in_doc</b> · modules_absent · validation <br><span class='muted' dir='auto'>chnouma el modules elli na9raw fihom fi Mastère Marketing Digital (en français) ?</span></summary>
+<div class='q' dir='auto'>Q : chnouma el modules elli na9raw fihom fi Mastère Marketing Digital (en français) ?</div>
+<div class='a' dir='auto'>El fiche officielle `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)** ma fihech la liste mta3 el modules.
+
+La fiche officielle `[mastere-marketing-digital-fr-isb]` (ISB) sur **Mastère Marketing Digital (en français)** ne précise pas la liste des modules : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+Voici ce que la fiche indique sur la formation :
+- Approche CréaDataIA : 70 % d&#x27;enseignants experts du digital, 50 % d&#x27;intégration de l&#x27;IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/mmd/'>mastere-marketing-digital-fr-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · test <br><span class='muted' dir='auto'>n7eb netsajel, kifech ?</span></summary>
+<div class='q' dir='auto'>Q : n7eb netsajel, kifech ?</div>
+<div class='a' dir='auto'>Bech na3tik jaweb exact w officiel : Les démarches dépendent de la formation choisie. Quelle filière de l&#x27;IIT ou de l&#x27;ISB vous intéresse pour que je vous détaille les étapes d&#x27;admission ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>chnowa el far9 bin licence Finance w licence Management ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa el far9 bin licence Finance w licence Management ?</div>
+<div class='a' dir='auto'>Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Finance** (`[licence-finance-isb]`, ISB) :
+- Débouchés : Analyste financier, gestionnaire de risques, chef d&#x27;agence bancaire.
+
+**Management** (`[licence-management-isb]`, ISB) :
+- Débouchés : Chargé de projet, responsable d&#x27;agence commerciale, responsable PME/PMI.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-finance-isb]` — https://isb.tn/finance/
+- `[licence-management-isb]` — https://isb.tn/management/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/finance/'>licence-finance-isb</a> (non_verifie), <a href='https://isb.tn/management/'>licence-management-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>ahla, labes ?</span></summary>
+<div class='q' dir='auto'>Q : ahla, labes ?</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · duree · validation <br><span class='muted' dir='auto'>w 9adech men 3am ydoum ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa houwa Mastère Professionnel Co-construit en Droit des Affaires (ISL) fel ISB ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Co-construit avec magistrats et avocats.
+- Certifications : Compliance Management, DPO, LegalTech.
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/</div>
+<div class='q' dir='auto'>Q : w ba3dou win nejjem nekhdem ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Juriste d&#x27;entreprise, Compliance Officer, Contract Manager, DPO.
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/</div>
+<div class='q' dir='auto'>Q : w 9adech men 3am ydoum ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/master-in-business-law-english/'>mastere-droit-affaires-co-construit-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · validation <br><span class='muted' dir='auto'>9adech men talba ye5dhou fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : 9adech men talba ye5dhou fel ISB ?</div>
+<div class='a' dir='auto'>Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+Cette information n&#x27;est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>el pc mte3i th9il barcha, chnowa na3mel ?</span></summary>
+<div class='q' dir='auto'>Q : el pc mte3i th9il barcha, chnowa na3mel ?</div>
+<div class='a' dir='auto'>Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>3andi bac sciences, chnowa nejjem na9ra fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : 3andi bac sciences, chnowa nejjem na9ra fel ISB ?</div>
+<div class='a' dir='auto'>Men el documents officiels elli 3andi, hedhom el formations elli fel prérequis mte3hom bac sciences :
+
+- **Business Economics** (`[licence-business-economics-isb]`) — Prérequis : Bac Économie &amp; Gestion, Mathématiques ou Sciences Expérimentales.
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · frais · train <br><span class='muted' dir='auto'>9adech lezem nkhalles 3la Licence en Informatique (4 parcours de spécialisation) ?</span></summary>
+<div class='q' dir='auto'>Q : 9adech lezem nkhalles 3la Licence en Informatique (4 parcours de spécialisation) ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-informatique-presentation-generale-iit]` (IIT) 3la **Licence en Informatique (4 parcours de spécialisation)**, hedhom el ma3loumet elli mawjoudin :
+
+- Frais : 667 DT / 9 mois (soit 6003 DT de scolarité) + 800 DT droit d&#x27;inscription.
+
+&gt; ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l&#x27;administration avant tout engagement financier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-informatique-presentation-generale-iit]` — https://iit.tn/licences/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/licences/'>licence-informatique-presentation-generale-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>qa_grounded</b> · frais · train · faute volontaire <br><span class='muted' dir='auto'>kadech l flous mtaa licence Systèmes Électriques Intelligents &amp; Énergies Renouvelables (SEIER)</span></summary>
+<div class='q' dir='auto'>Q : kadech l flous mtaa licence Systèmes Électriques Intelligents &amp; Énergies Renouvelables (SEIER)</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-seier-iit]` (IIT) 3la **Systèmes Électriques Intelligents &amp; Énergies Renouvelables (SEIER)**, hedhom el ma3loumet elli mawjoudin :
+
+- Frais : 567 DT / 9 mois (soit 5103 DT de scolarité) + droit d&#x27;inscription 800 DT.
+
+&gt; ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l&#x27;administration avant tout engagement financier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-seier-iit]` — https://iit.tn/licence-en-systemes-electriques-intelligents-energies-renouvelables/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/licence-en-systemes-electriques-intelligents-energies-renouvelables/'>licence-seier-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · prerequis_absent · train <br><span class='muted' dir='auto'>chnouma el chourout bech na9ra licence Business Intelligence (bilingue) ?</span></summary>
+<div class='q' dir='auto'>Q : chnouma el chourout bech na9ra licence Business Intelligence (bilingue) ?</div>
+<div class='a' dir='auto'>El fiche officielle `[licence-business-intelligence-isb]` (ISB) 3la **Business Intelligence (bilingue)** ma fihech el chourout (prérequis).
+
+La fiche officielle `[licence-business-intelligence-isb]` (ISB) sur **Business Intelligence (bilingue)** ne précise pas les conditions d&#x27;accès (prérequis) : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>chnowa a7sen formation lia ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa a7sen formation lia ?</div>
+<div class='a' dir='auto'>Bech na3tik jaweb exact w officiel : Il n&#x27;y a pas de formation unique meilleure dans l&#x27;absolu. Quelles sont vos matières préférées, vos compétences et votre projet professionnel (informatique, ingénierie, gestion, finance) ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>chnowa el far9 bin licence Management w licence Marketing ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa el far9 bin licence Management w licence Marketing ?</div>
+<div class='a' dir='auto'>Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Management** (`[licence-management-isb]`, ISB) :
+- Débouchés : Chargé de projet, responsable d&#x27;agence commerciale, responsable PME/PMI.
+
+**Marketing** (`[licence-marketing-isb]`, ISB) :
+- Débouchés : Social Media Manager, CRM Manager, Chef de projet marketing, E-merchandiser.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-management-isb]` — https://isb.tn/management/
+- `[licence-marketing-isb]` — https://isb.tn/marketing/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/management/'>licence-management-isb</a> (non_verifie), <a href='https://isb.tn/marketing/'>licence-marketing-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>aslema</span></summary>
+<div class='q' dir='auto'>Q : aslema</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+</details>
+<details><summary><b>multi_turn</b> · duree · validation <br><span class='muted' dir='auto'>w 9adech men 3am ydoum ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa houwa Mastère Marketing Digital (en français) fel ISB ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)**, hedhom el ma3loumet elli mawjoudin :
+
+- Approche CréaDataIA : 70 % d&#x27;enseignants experts du digital, 50 % d&#x27;intégration de l&#x27;IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/</div>
+<div class='q' dir='auto'>Q : w 9adech men 3am ydoum ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/mmd/'>mastere-marketing-digital-fr-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>chnowa lezem n7ott fel dossier mta3 el inscription fel IIT ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa lezem n7ott fel dossier mta3 el inscription fel IIT ?</div>
+<div class='a' dir='auto'>Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+La liste des pièces à fournir pour le dossier n&#x27;est pas précisée dans les documents officiels disponibles : je ne peux pas vous la donner sans risque d&#x27;erreur.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>kifech bech ykoun el ta9es ghodwa fi sfax ?</span></summary>
+<div class='q' dir='auto'>Q : kifech bech ykoun el ta9es ghodwa fi sfax ?</div>
+<div class='a' dir='auto'>Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>3andi bac info, chnowa nejjem na9ra fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : 3andi bac info, chnowa nejjem na9ra fel ISB ?</div>
+<div class='a' dir='auto'>Men el documents officiels elli 3andi, hedhom el formations elli fel prérequis mte3hom bac info :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train <br><span class='muted' dir='auto'>e7kili 3la cycle ingénieur Génie Informatique</span></summary>
+<div class='q' dir='auto'>Q : e7kili 3la cycle ingénieur Génie Informatique</div>
+<div class='a' dir='auto'>7asb el document officiel `[ingenierie-genie-informatique-iit]` (IIT) 3la **Génie Informatique**, hedhom el ma3loumet elli mawjoudin :
+
+- Diplôme d&#x27;ingénieur accrédité Euro-Inf Master (ASIIN).
+- 3 parcours : GLID (Génie Logiciel et Informatique Décisionnelle), ARSI (Administration Réseau et Sécurité Informatique), SDIA (Science des Données et Intelligence Artificielle).
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-informatique-2/'>ingenierie-genie-informatique-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · validation · faute volontaire <br><span class='muted' dir='auto'>chnoua houwa Mastère Marketing Digital (en français) fil ISB</span></summary>
+<div class='q' dir='auto'>Q : chnoua houwa Mastère Marketing Digital (en français) fil ISB</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)**, hedhom el ma3loumet elli mawjoudin :
+
+- Approche CréaDataIA : 70 % d&#x27;enseignants experts du digital, 50 % d&#x27;intégration de l&#x27;IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/mmd/'>mastere-marketing-digital-fr-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>Mastère Audit Interne 9adech men 3am ?</span></summary>
+<div class='q' dir='auto'>Q : Mastère Audit Interne 9adech men 3am ?</div>
+<div class='a' dir='auto'>El fiche officielle `[mastere-audit-interne-isb]` (ISB) 3la **Mastère Audit Interne** ma fihech el modda (durée).
+
+La fiche officielle `[mastere-audit-interne-isb]` (ISB) sur **Mastère Audit Interne** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[mastere-audit-interne-isb]` — https://isb.tn/audit-interne/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/audit-interne/'>mastere-audit-interne-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>nejjem nodkhol ?</span></summary>
+<div class='q' dir='auto'>Q : nejjem nodkhol ?</div>
+<div class='a' dir='auto'>Bech na3tik jaweb exact w officiel : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · validation <br><span class='muted' dir='auto'>chnowa el far9 bin Mastère Professionnel Co-construit en Droit des Affaires (ISL) w Mastère Marketing Digital (en français) ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa el far9 bin Mastère Professionnel Co-construit en Droit des Affaires (ISL) w Mastère Marketing Digital (en français) ?</div>
+<div class='a' dir='auto'>Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d&#x27;entreprise, Compliance Officer, Contract Manager, DPO.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/master-in-business-law-english/'>mastere-droit-affaires-co-construit-isb</a> (non_verifie), <a href='https://isb.tn/mmd/'>mastere-marketing-digital-fr-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>multi_turn</b> · duree · train <br><span class='muted' dir='auto'>w 9adech men 3am ydoum ?</span></summary>
+<div class='q' dir='auto'>Q : chnowa houwa Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière fel ISB ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-finance-entreprise-isb]` (ISB) 3la **Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière**, hedhom el ma3loumet elli mawjoudin :
+
+- Évaluation des entreprises, fusions-acquisitions, gestion de trésorerie, FinTech, Python pour la finance.
+- Mobilité internationale vers la France.
+
+**Source :** `[mastere-finance-entreprise-isb]` — https://isb.tn/program-minf/</div>
+<div class='q' dir='auto'>Q : w ba3dou win nejjem nekhdem ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-finance-entreprise-isb]` (ISB) 3la **Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Chargé d&#x27;affaires en ingénierie financière, Risk Manager, DAF.
+
+**Source :** `[mastere-finance-entreprise-isb]` — https://isb.tn/program-minf/</div>
+<div class='q' dir='auto'>Q : w 9adech men 3am ydoum ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-finance-entreprise-isb]` (ISB) 3la **Mastère Professionnel en Finance d&#x27;Entreprise et Ingénierie Financière**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-finance-entreprise-isb]` — https://isb.tn/program-minf/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/program-minf/'>mastere-finance-entreprise-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · date_limite · test <br><span class='muted' dir='auto'>l wa9tech nejjem netsajel fel IIT ?</span></summary>
+<div class='q' dir='auto'>Q : l wa9tech nejjem netsajel fel IIT ?</div>
+<div class='a' dir='auto'>Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+La date limite officielle de candidature n&#x27;est pas précisée dans le corpus actuel : je ne peux donc pas vous indiquer de date.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · validation <br><span class='muted' dir='auto'>a3tini recette mta3 kosksi</span></summary>
+<div class='q' dir='auto'>Q : a3tini recette mta3 kosksi</div>
+<div class='a' dir='auto'>Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>3andi bac eco w gestion, chnowa nejjem na9ra fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : 3andi bac eco w gestion, chnowa nejjem na9ra fel ISB ?</div>
+<div class='a' dir='auto'>Men el documents officiels elli 3andi, hedhom el formations elli fel prérequis mte3hom bac eco w gestion :
+
+- **Business Economics** (`[licence-business-economics-isb]`) — Prérequis : Bac Économie &amp; Gestion, Mathématiques ou Sciences Expérimentales.
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train <br><span class='muted' dir='auto'>a3tini ma3loumet 3la Mastère Co-construit Management et Marketing des Produits Agroalimentaires mta3 ISB</span></summary>
+<div class='q' dir='auto'>Q : a3tini ma3loumet 3la Mastère Co-construit Management et Marketing des Produits Agroalimentaires mta3 ISB</div>
+<div class='a' dir='auto'>7asb el document officiel `[mastere-management-marketing-agroalimentaire-isb]` (ISB) 3la **Mastère Co-construit Management et Marketing des Produits Agroalimentaires**, hedhom el ma3loumet elli mawjoudin :
+
+- Marketing agroalimentaire, export, traçabilité, digitalisation des business models, big data et CRM appliqués.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-management-marketing-agroalimentaire-isb]` — https://isb.tn/management-et-marketing-des-produits-agroalimentaires/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/management-et-marketing-des-produits-agroalimentaires/'>mastere-management-marketing-agroalimentaire-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<details><summary><b>qa_grounded</b> · prerequis · train · faute volontaire <br><span class='muted' dir='auto'>shnouma l chrout besh na9ra cycle ingénieur Génie Mécanique</span></summary>
+<div class='q' dir='auto'>Q : shnouma l chrout besh na9ra cycle ingénieur Génie Mécanique</div>
+<div class='a' dir='auto'>7asb el document officiel `[ingenierie-genie-mecanique-iit]` (IIT) 3la **Génie Mécanique**, hedhom el ma3loumet elli mawjoudin :
+
+- Prérequis : Prépa (MP/PC/PT) ou Licence admise.
+
+&gt; Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d&#x27;admission de l&#x27;établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-mecanique-2/'>ingenierie-genie-mecanique-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · frais_absent · train <br><span class='muted' dir='auto'>9adech el flous mta3 licence Logistique et Production ?</span></summary>
+<div class='q' dir='auto'>Q : 9adech el flous mta3 licence Logistique et Production ?</div>
+<div class='a' dir='auto'>El fiche officielle `[licence-logistique-production-isb]` (ISB) 3la **Logistique et Production** ma fihech ma3loumet 3al flous (frais).
+
+La fiche officielle `[licence-logistique-production-isb]` (ISB) sur **Logistique et Production** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-logistique-production-isb]` — https://isb.tn/logistique-et-production/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/logistique-et-production/'>licence-logistique-production-isb</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : mixed</li></ul>
+</details>
+<h2 id='mixed'>Mélange français / tunisien — 30 exemples</h2>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>la durée mta3 licence Transport et Logistique 9adech men 3am ?</span></summary>
+<div class='q' dir='auto'>Q : la durée mta3 licence Transport et Logistique 9adech men 3am ?</div>
+<div class='a' dir='auto'>El fiche officielle `[licence-transport-logistique-isb]` (ISB) 3la **Transport et Logistique** ma fihech la durée de la formation.
+
+La fiche officielle `[licence-transport-logistique-isb]` (ISB) sur **Transport et Logistique** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-transport-logistique-isb]` — https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/'>licence-transport-logistique-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>est-ce que bech ya9blouni ?</span></summary>
+<div class='q' dir='auto'>Q : est-ce que bech ya9blouni ?</div>
+<div class='a' dir='auto'>Bech na3tik une réponse exacte w officielle : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_debouches · train <br><span class='muted' dir='auto'>j&#x27;hésite bin licence Marketing w licence Transport et Logistique, chnowa la différence ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;hésite bin licence Marketing w licence Transport et Logistique, chnowa la différence ?</div>
+<div class='a' dir='auto'>Voici ce que disent les documents officiels 3la kol formation :
+
+**Marketing** (`[licence-marketing-isb]`, ISB) :
+- Débouchés : Social Media Manager, CRM Manager, Chef de projet marketing, E-merchandiser.
+
+**Transport et Logistique** (`[licence-transport-logistique-isb]`, ISB) :
+- Débouchés : Responsable administratif et financier, analyste financier.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-marketing-isb]` — https://isb.tn/marketing/
+- `[licence-transport-logistique-isb]` — https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/marketing/'>licence-marketing-isb</a> (non_verifie), <a href='https://isb.tn/licence-nationale-en-ingenierie-economique-et-financiere/'>licence-transport-logistique-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>Salut, ahla !</span></summary>
+<div class='q' dir='auto'>Q : Salut, ahla !</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>multi_turn</b> · debouches · train <br><span class='muted' dir='auto'>w les débouchés ba3dha ?</span></summary>
+<div class='q' dir='auto'>Q : Salut, n7eb nefhem chnowa licence Ressources Humaines</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-ressources-humaines-isb]` (ISB) 3la **Ressources Humaines**, voici les infos disponibles :
+
+- Psychologie des organisations, droit du travail, pratique de GRH, audit social, gestion prévisionnelle des emplois et compétences.
+
+**Source :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/</div>
+<div class='q' dir='auto'>Q : w les débouchés ba3dha ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-ressources-humaines-isb]` (ISB) 3la **Ressources Humaines**, voici les infos disponibles :
+
+- Débouchés : Responsable développement RH, gestionnaire paie, DRH.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-ressources-humaines-isb]` — https://isb.tn/ressources-humaines/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/ressources-humaines/'>licence-ressources-humaines-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>est-ce que famma un foyer pour les étudiants fel IIT ?</span></summary>
+<div class='q' dir='auto'>Q : est-ce que famma un foyer pour les étudiants fel IIT ?</div>
+<div class='a' dir='auto'>Désolé, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+Cette information n&#x27;est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>mon PC th9il barcha, chnowa na3mel ?</span></summary>
+<div class='q' dir='auto'>Q : mon PC th9il barcha, chnowa na3mel ?</div>
+<div class='a' dir='auto'>Désolé, el question hedhi hors de mon périmètre.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>j&#x27;ai un bac info, chnowa les formations elli nejjem na9raha fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;ai un bac info, chnowa les formations elli nejjem na9raha fel ISB ?</div>
+<div class='a' dir='auto'>Parmi les documents officiels elli 3andi, voici les formations elli fel prérequis mte3hom bac info :
+
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · debouches · train <br><span class='muted' dir='auto'>les débouchés mta3 cycle ingénieur Génie Industriel chnouma ?</span></summary>
+<div class='q' dir='auto'>Q : les débouchés mta3 cycle ingénieur Génie Industriel chnouma ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[ingenierie-genie-industriel-iit]` (IIT) 3la **Génie Industriel**, voici les infos disponibles :
+
+- Débouchés : Industrie manufacturière, logistique, santé, consulting.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-industriel-2/'>ingenierie-genie-industriel-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · duree · test · faute volontaire <br><span class='muted' dir='auto'>la duree mtaa Master of Business Administration (MBA) kadech men 3am</span></summary>
+<div class='q' dir='auto'>Q : la duree mtaa Master of Business Administration (MBA) kadech men 3am</div>
+<div class='a' dir='auto'>7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, voici les infos disponibles :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/program-mba/'>master-mba-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · prerequis_absent · train <br><span class='muted' dir='auto'>chkoun ynajem s&#x27;inscrire en licence Business Intelligence (bilingue) ?</span></summary>
+<div class='q' dir='auto'>Q : chkoun ynajem s&#x27;inscrire en licence Business Intelligence (bilingue) ?</div>
+<div class='a' dir='auto'>El fiche officielle `[licence-business-intelligence-isb]` (ISB) 3la **Business Intelligence (bilingue)** ma fihech les conditions d&#x27;accès (prérequis).
+
+La fiche officielle `[licence-business-intelligence-isb]` (ISB) sur **Business Intelligence (bilingue)** ne précise pas les conditions d&#x27;accès (prérequis) : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>est-ce que nejjem nodkhol ?</span></summary>
+<div class='q' dir='auto'>Q : est-ce que nejjem nodkhol ?</div>
+<div class='a' dir='auto'>Bech na3tik une réponse exacte w officielle : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_presentation · train <br><span class='muted' dir='auto'>j&#x27;hésite bin licence Business Intelligence (bilingue) w licence Comptabilité, chnowa la différence ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;hésite bin licence Business Intelligence (bilingue) w licence Comptabilité, chnowa la différence ?</div>
+<div class='a' dir='auto'>Voici ce que disent les documents officiels 3la kol formation :
+
+**Business Intelligence (bilingue)** (`[licence-business-intelligence-isb]`, ISB) :
+- Licence bilingue à l&#x27;intersection de la Data, de l&#x27;IA et de la gestion.
+- Préparation aux certifications NVIDIA Generative AI et Microsoft PL-300 (Power BI).
+
+**Comptabilité** (`[licence-comptabilite-isb]`, ISB) :
+- Expertise comptable, juridique, fiscale et financière des entreprises.
+- Première étape vers le concours national de Révision Comptable (CES).
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/
+- `[licence-comptabilite-isb]` — https://isb.tn/comptabilite/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-intelligence/'>licence-business-intelligence-isb</a> (non_verifie), <a href='https://isb.tn/comptabilite/'>licence-comptabilite-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>greeting</b> · greeting · train <br><span class='muted' dir='auto'>Coucou, aslema</span></summary>
+<div class='q' dir='auto'>Q : Coucou, aslema</div>
+<div class='a' dir='auto'>Marhba bik fi SmartCampus AI ! 🎓
+
+Je suis votre assistant pour vous orienter sur les filières officielles de l&#x27;**IIT** (Institut International de Technologie) et de l&#x27;**ISB** (International School of Business).
+Je peux vous renseigner sur les programmes d&#x27;études, les conditions d&#x27;admission, les bourses et les tarifs indicatifs.
+
+Comment puis-je vous aider aujourd&#x27;hui ?</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>multi_turn</b> · debouches · train <br><span class='muted' dir='auto'>w les débouchés ba3dha ?</span></summary>
+<div class='q' dir='auto'>Q : Salut, n7eb nefhem chnowa licence Droit Privé</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-droit-prive-isb]` (ISB) 3la **Droit Privé**, voici les infos disponibles :
+
+- Droit civil, pénal, droit du travail, voies d&#x27;exécution, droit international privé.
+
+**Source :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/</div>
+<div class='q' dir='auto'>Q : w les prérequis chnouma ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-droit-prive-isb]` (ISB) 3la **Droit Privé**, voici les infos disponibles :
+
+- Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+**Source :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/</div>
+<div class='q' dir='auto'>Q : w les débouchés ba3dha ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-droit-prive-isb]` (ISB) 3la **Droit Privé**, voici les infos disponibles :
+
+- Débouchés : Avocat, magistrat, juriste en entreprise.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · date_limite · test <br><span class='muted' dir='auto'>jusqu&#x27;à quand nejjem netsajel fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : jusqu&#x27;à quand nejjem netsajel fel ISB ?</div>
+<div class='a' dir='auto'>Désolé, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+La date limite officielle de candidature n&#x27;est pas précisée dans le corpus actuel : je ne peux donc pas vous indiquer de date.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>traduis-moi el paragraphe hedha en anglais</span></summary>
+<div class='q' dir='auto'>Q : traduis-moi el paragraphe hedha en anglais</div>
+<div class='a' dir='auto'>Désolé, el question hedhi hors de mon périmètre.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>j&#x27;ai un bac eco w gestion, chnowa les formations elli nejjem na9raha fel ISB ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;ai un bac eco w gestion, chnowa les formations elli nejjem na9raha fel ISB ?</div>
+<div class='a' dir='auto'>Parmi les documents officiels elli 3andi, voici les formations elli fel prérequis mte3hom bac eco w gestion :
+
+- **Business Economics** (`[licence-business-economics-isb]`) — Prérequis : Bac Économie &amp; Gestion, Mathématiques ou Sciences Expérimentales.
+- **Droit Privé** (`[licence-droit-prive-isb]`) — Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/business-economics-2/'>licence-business-economics-isb</a> (non_verifie), <a href='https://isb.tn/droit-prive-2/'>licence-droit-prive-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train <br><span class='muted' dir='auto'>c&#x27;est quoi Architecture (International School of Architecture - ISA), tnajem t9olli akther ?</span></summary>
+<div class='q' dir='auto'>Q : c&#x27;est quoi Architecture (International School of Architecture - ISA), tnajem t9olli akther ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[architecture-iit]` (IIT) 3la **Architecture (International School of Architecture - ISA)**, voici les infos disponibles :
+
+- Cursus de 6 ans menant au Diplôme National d&#x27;Architecte.
+- Ateliers pratiques, cours intégrés, workshops.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/architecture-2/'>architecture-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · presentation · train · faute volontaire <br><span class='muted' dir='auto'>salut, n7eb nefhem chnoua licence Management</span></summary>
+<div class='q' dir='auto'>Q : salut, n7eb nefhem chnoua licence Management</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-management-isb]` (ISB) 3la **Management**, voici les infos disponibles :
+
+- Formation spécialisée en gestion d&#x27;entreprise : études de cas réelles, simulations, comptabilité, budget prévisionnel, stratégie marketing, diagnostic stratégique.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-management-isb]` — https://isb.tn/management/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/management/'>licence-management-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>absence_in_doc</b> · modules_absent · train <br><span class='muted' dir='auto'>le programme des cours mta3 Mastère Co-construit Management et Marketing des Produits Agroalimentaires chnowa ?</span></summary>
+<div class='q' dir='auto'>Q : le programme des cours mta3 Mastère Co-construit Management et Marketing des Produits Agroalimentaires chnowa ?</div>
+<div class='a' dir='auto'>El fiche officielle `[mastere-management-marketing-agroalimentaire-isb]` (ISB) 3la **Mastère Co-construit Management et Marketing des Produits Agroalimentaires** ma fihech la liste des modules.
+
+La fiche officielle `[mastere-management-marketing-agroalimentaire-isb]` (ISB) sur **Mastère Co-construit Management et Marketing des Produits Agroalimentaires** ne précise pas la liste des modules : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+Voici ce que la fiche indique sur la formation :
+- Marketing agroalimentaire, export, traçabilité, digitalisation des business models, big data et CRM appliqués.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[mastere-management-marketing-agroalimentaire-isb]` — https://isb.tn/management-et-marketing-des-produits-agroalimentaires/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/management-et-marketing-des-produits-agroalimentaires/'>mastere-management-marketing-agroalimentaire-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>clarification</b> · ambiguous · train <br><span class='muted' dir='auto'>avec mon diplôme, nejjem netsajel ?</span></summary>
+<div class='q' dir='auto'>Q : avec mon diplôme, nejjem netsajel ?</div>
+<div class='a' dir='auto'>Bech na3tik une réponse exacte w officielle : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?</div>
+</details>
+<details><summary><b>comparison</b> · comparaison_prerequis · train <br><span class='muted' dir='auto'>j&#x27;hésite bin cycle ingénieur Génie Industriel w cycle ingénieur Génie Mécanique, chnowa la différence ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;hésite bin cycle ingénieur Génie Industriel w cycle ingénieur Génie Mécanique, chnowa la différence ?</div>
+<div class='a' dir='auto'>Voici ce que disent les documents officiels 3la kol formation :
+
+**Génie Industriel** (`[ingenierie-genie-industriel-iit]`, IIT) :
+- Prérequis : Prépa ou Licence admise.
+
+**Génie Mécanique** (`[ingenierie-genie-mecanique-iit]`, IIT) :
+- Prérequis : Prépa (MP/PC/PT) ou Licence admise.
+
+&gt; Le choix dépend de votre profil et de votre projet professionnel ; l&#x27;admission relève de la commission de chaque établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/
+- `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-industriel-2/'>ingenierie-genie-industriel-iit</a> (non_verifie), <a href='https://iit.tn/filieres-ingenieur/genie-mecanique-2/'>ingenierie-genie-mecanique-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>multi_turn</b> · prerequis · test <br><span class='muted' dir='auto'>w les prérequis chnouma ?</span></summary>
+<div class='q' dir='auto'>Q : Salut, n7eb nefhem chnowa Master of Business Administration (MBA)</div>
+<div class='a' dir='auto'>7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, voici les infos disponibles :
+
+- Premier et unique MBA de Sfax.
+- Intègre l&#x27;IA dans les décisions stratégiques, le leadership et l&#x27;innovation digitale.
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/</div>
+<div class='q' dir='auto'>Q : w les prérequis chnouma ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, voici les infos disponibles :
+
+- Prérequis : Licence ou maîtrise en gestion ou ingénierie, maîtrise de l&#x27;anglais et du français, entretien.
+
+&gt; Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d&#x27;admission de l&#x27;établissement.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://isb.tn/program-mba/'>master-mba-isb</a> (non_verifie)</p>
+</details>
+<details><summary><b>no_info</b> · no_info · train <br><span class='muted' dir='auto'>le dossier d&#x27;inscription fel ISB, chnowa lezem n7ott fih ?</span></summary>
+<div class='q' dir='auto'>Q : le dossier d&#x27;inscription fel ISB, chnowa lezem n7ott fih ?</div>
+<div class='a' dir='auto'>Désolé, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+La liste des pièces à fournir pour le dossier n&#x27;est pas précisée dans les documents officiels disponibles : je ne peux pas vous la donner sans risque d&#x27;erreur.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>off_topic</b> · hors_sujet · train <br><span class='muted' dir='auto'>quel hôtel tnasa7ni fi Djerba ?</span></summary>
+<div class='q' dir='auto'>Q : quel hôtel tnasa7ni fi Djerba ?</div>
+<div class='a' dir='auto'>Désolé, el question hedhi hors de mon périmètre.
+
+Je suis l&#x27;assistant d&#x27;orientation de l&#x27;IIT et de l&#x27;ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l&#x27;IIT et de l&#x27;ISB, leurs conditions d&#x27;admission, les bourses et les frais indicatifs, à partir des documents officiels.</div>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>orientation</b> · orientation_bac · train <br><span class='muted' dir='auto'>j&#x27;ai un bac eco w gestion, chnowa les formations elli nejjem na9raha fel IIT ?</span></summary>
+<div class='q' dir='auto'>Q : j&#x27;ai un bac eco w gestion, chnowa les formations elli nejjem na9raha fel IIT ?</div>
+<div class='a' dir='auto'>Parmi les documents officiels elli 3andi, voici les formations elli fel prérequis mte3hom bac eco w gestion :
+
+- **Licence en Informatique (4 parcours de spécialisation)** (`[licence-informatique-presentation-generale-iit]`) — Prérequis : Bac Math, Sciences, Info, Économie &amp; Gestion, Technique.
+
+&gt; Cette liste se limite aux extraits fournis et ne vaut pas décision d&#x27;admission : la commission de l&#x27;établissement statue après étude du dossier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+**Sources :**
+- `[licence-informatique-presentation-generale-iit]` — https://iit.tn/licences/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/licences/'>licence-informatique-presentation-generale-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · debouches · train <br><span class='muted' dir='auto'>après licence Big Data et Analyse de données, win nejjem nekhdem ?</span></summary>
+<div class='q' dir='auto'>Q : après licence Big Data et Analyse de données, win nejjem nekhdem ?</div>
+<div class='a' dir='auto'>7asb el document officiel `[licence-big-data-iit]` (IIT) 3la **Big Data et Analyse de données**, voici les infos disponibles :
+
+- Débouchés : Data Scientist, Data Analyst, AI Engineer, Machine Learning Engineer, Data Engineer.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-big-data-iit]` — https://iit.tn/big-data-et-analyse-de-donnees/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/big-data-et-analyse-de-donnees/'>licence-big-data-iit</a> (non_verifie)</p>
+</details>
+<details><summary><b>qa_grounded</b> · frais · train · faute volontaire <br><span class='muted' dir='auto'>les frai mtaa Architecture (International School of Architecture - ISA) kadech</span></summary>
+<div class='q' dir='auto'>Q : les frai mtaa Architecture (International School of Architecture - ISA) kadech</div>
+<div class='a' dir='auto'>7asb el document officiel `[architecture-iit]` (IIT) 3la **Architecture (International School of Architecture - ISA)**, voici les infos disponibles :
+
+- Frais : 776 DT / 9 mois (soit 6984 DT de scolarité) + droit d&#x27;inscription 800 DT.
+
+&gt; ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l&#x27;administration avant tout engagement financier.
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/architecture-2/'>architecture-iit</a> (non_verifie)</p>
+<ul><li class='info'>DETECT — détecteur heuristique : arabizi</li></ul>
+</details>
+<details><summary><b>absence_in_doc</b> · duree_absent · train <br><span class='muted' dir='auto'>la durée mta3 cycle ingénieur Génie Industriel 9adech men 3am ?</span></summary>
+<div class='q' dir='auto'>Q : la durée mta3 cycle ingénieur Génie Industriel 9adech men 3am ?</div>
+<div class='a' dir='auto'>El fiche officielle `[ingenierie-genie-industriel-iit]` (IIT) 3la **Génie Industriel** ma fihech la durée de la formation.
+
+La fiche officielle `[ingenierie-genie-industriel-iit]` (IIT) sur **Génie Industriel** ne précise pas la durée de la formation : je ne peux donc pas vous donner cette information sans risque d&#x27;erreur.
+
+&gt; ℹ️ Statut du document : non vérifié — information à confirmer auprès de l&#x27;établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/
+
+Ken t7eb plus de détails, contacti l&#x27;administration directement.</div>
+<p class='muted'>Sources : <a href='https://iit.tn/filieres-ingenieur/genie-industriel-2/'>ingenierie-genie-industriel-iit</a> (non_verifie)</p>
+</details>
+</main></body></html>

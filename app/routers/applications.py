@@ -222,6 +222,27 @@ def update_application(
     return app_obj
 
 
+@router.post("/applications/{application_id}/submit", response_model=ApplicationOut)
+def submit_application(
+    application_id: uuid.UUID,
+    user: User = Depends(require_candidat),
+    db: Session = Depends(get_db)
+):
+    """Soumission (préinscription) d'un dossier en brouillon par son candidat propriétaire."""
+    app_obj = db.get(Application, application_id)
+    if not app_obj or app_obj.user_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Candidature introuvable")
+    if app_obj.status != ApplicationStatus.draft:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Seule une candidature en brouillon peut être soumise")
+
+    app_obj.status = ApplicationStatus.submitted
+    app_obj.updated_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(app_obj)
+    logger.info(f"AUDIT: Candidat '{user.email}' a soumis la candidature '{application_id}'")
+    return app_obj
+
+
 @router.patch("/applications/{application_id}/status", response_model=ApplicationOut)
 def update_application_status(
     application_id: uuid.UUID,

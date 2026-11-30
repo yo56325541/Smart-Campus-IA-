@@ -14,13 +14,16 @@ import logging
 import os
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 import httpx
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from . import llm_nlu as nlu
 from .config import settings
+from .database import SessionLocal
 from .models import AdmissionCondition, Conversation, Message, MessageRole, Program, Tariff
 
 logger = logging.getLogger("smartcampus.llm")
@@ -164,6 +167,27 @@ def find_relevant_academic_context(
     Prend en compte la mémoire temporaire de la session (US-006 / SA-26) pour contextualiser
     les questions de suivi et anaphores ('ses frais', 'cette formation', 'les conditions', etc.).
     """
+    analysis = nlu.analyze(query, nlu_index(), history)
+    docs = nlu.select_documents(nlu_index(), analysis)
+    return build_backend_context(db, analysis, docs, history)
+
+
+_NLU_INDEX: Optional[nlu.CorpusIndex] = None
+
+
+def nlu_index() -> nlu.CorpusIndex:
+    """Index de recherche du corpus officiel (construit une fois)."""
+    global _NLU_INDEX
+    if _NLU_INDEX is None or len(_NLU_INDEX.docs) != len(get_rag_corpus()):
+        _NLU_INDEX = nlu.CorpusIndex(get_rag_corpus())
+    return _NLU_INDEX
+
+
+def build_backend_context(db: Optional[Session], analysis: "nlu.QueryAnalysis", docs: List[Dict[str, Any]],
+                          history: Optional[List[Dict[str, str]]] = None) -> str:
+    """Contexte du prompt de production : catalogue relationnel (filtré) + documents officiels pertinents.
+    Les documents sont donnés en entier (jusqu'à 700 caractères ; 300 auparavant, ce qui coupait les frais)."""
+    query = analysis.text
     query_lower = query.lower()
 
     # Enrichissement contextuel à partir des échanges récents de la session
@@ -187,9 +211,16 @@ def find_relevant_academic_context(
                 stmt = stmt.where(Program.institution == target_inst)
 
             programs = db.scalars(stmt).all()
+            # Si une formation est identifiée, ne garder que les programmes du catalogue qui la mentionnent
+            wanted = [nlu_index().docs[d] for d in (analysis.anchors or analysis.history_anchors)]
+            if wanted:
+                words = {t for d in wanted for t in nlu.tokens(d.get("formation") or "") if len(t) > 3}
+                matching = [p for p in programs if words & set(nlu.tokens(p.name))]
+                programs = matching
             if programs:
                 for p in programs[:5]:
-                    info = f"- [{p.institution.value}] {p.name} ({p.level.capitalize()}, {p.duration_years or 3} ans) : {p.description}"
+                    duree = f"{p.duration_years} ans" if p.duration_years else "durée non précisée"
+                    info = f"- [{p.institution.value}] {p.name} ({p.level.capitalize()}, {duree}) : {p.description}"
                     if p.conditions:
                         conds = "; ".join(c.title for c in p.conditions[:2])
                         info += f" | Conditions : {conds}"
@@ -200,26 +231,36 @@ def find_relevant_academic_context(
         except Exception as e:
             logger.warning(f"Impossible de lire le catalogue relationnel pour le contexte : {e}")
 
-    # 2. Documents RAG officiels avec requête enrichie si question courte de suivi
-    search_query = query
-    if history and len(query.split()) <= 7:
-        last_turn_content = history[-1].get("content", "") if history else ""
-        search_query = f"{last_turn_content} {query}"
-
-    rag_matches = search_rag_corpus(search_query, institution=target_inst, limit=3)
-    if not rag_matches and search_query != query:
-        rag_matches = search_rag_corpus(query, institution=target_inst, limit=3)
-
-    if rag_matches:
-        lines.append("\nExtraits documentaires officiels (RAG IIT / ISB) :")
-        for doc in rag_matches:
-            status_verif = doc.get("statut_verification", "non_verifie")
-            lines.append(
-                f"- Doc [{doc.get('document_id')}] ({doc.get('source_url')}) [Statut: {status_verif}] :\n"
-                f"  {doc.get('content')[:300]}..."
-            )
+    # 2. Documents RAG officiels (recherche pondérée : formation citée ou résolue par l'historique, intention,
+    #    lexique derja / Arabizi ; voir app/llm_nlu.py)
+    if docs:
+        lines.append("\n" + nlu.format_context(docs, max_chars=700))
 
     return "\n".join(lines) if lines else "Aucune information académique spécifique trouvée."
+
+
+# =====================================================================
+# Sélection du modèle (existant ou fine-tuné) — optionnelle, défaut inchangé
+# =====================================================================
+
+_THINK_BLOCK = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
+
+
+def resolve_active_model_name() -> str:
+    """Retourne OLLAMA_MODEL, sauf si LLM_MODEL_CHOICE=finetuned et OLLAMA_FINETUNED_MODEL est renseigné."""
+    if settings.llm_model_choice == "finetuned":
+        name = (settings.ollama_finetuned_model or "").strip()
+        if name:
+            return name
+        logger.warning("LLM_MODEL_CHOICE=finetuned mais OLLAMA_FINETUNED_MODEL est vide : modèle par défaut utilisé.")
+    return settings.ollama_model
+
+
+def strip_think_blocks(text: str) -> str:
+    """Retire les blocs de raisonnement <think>...</think> (modèles Qwen3) avant affichage."""
+    if not text or "<think>" not in text:
+        return text
+    return _THINK_BLOCK.sub("", text).replace("<think>", "").replace("</think>", "").strip()
 
 
 # =====================================================================
@@ -240,7 +281,8 @@ class OllamaClient:
         max_tokens: Optional[int] = None,
     ):
         self.base_url = (base_url or settings.ollama_base_url).rstrip("/")
-        self.model = model or settings.ollama_model
+        self.model = model or resolve_active_model_name()
+        self.default_model = settings.ollama_model
         self.timeout = timeout or settings.ollama_timeout_seconds
         self.api_key = api_key or settings.ollama_api_key
         self.temperature = temperature if temperature is not None else settings.ollama_temperature
@@ -378,20 +420,33 @@ class OllamaClient:
             "model": target_model,
             "messages": messages,
             "stream": False,
+            **self._think_option(),
             "options": {
                 "temperature": temperature if temperature is not None else self.temperature,
                 "top_p": top_p if top_p is not None else self.top_p,
                 "num_predict": max_tokens or self.max_tokens,
-            }
+            },
+            **({"keep_alive": settings.ollama_keep_alive} if settings.ollama_keep_alive else {}),
         }
 
         start_time = time.perf_counter()
         try:
             with httpx.Client(timeout=self.timeout) as client:
                 resp = client.post(url, json=payload, headers=self._build_headers())
+                if self._think_rejected(resp.status_code, resp.text if resp.status_code == 400 else ""):
+                    payload.pop("think", None)
+                    resp = client.post(url, json=payload, headers=self._build_headers())
 
                 if resp.status_code == 404:
+                    # Modèle fine-tuné non installé : repli sur le modèle existant (si autorisé)
+                    if self._can_fallback(model, target_model):
+                        return self._fallback_to_default(messages, target_model, "absent d'Ollama (404)",
+                                                         temperature, top_p, max_tokens)
                     raise LLMModelNotFoundError(target_model)
+                elif resp.status_code >= 500 and self._can_fallback(model, target_model):
+                    # Ex. « model requires more system memory » : le modèle fine-tuné ne tient pas en mémoire
+                    return self._fallback_to_default(messages, target_model, f"erreur serveur HTTP {resp.status_code}",
+                                                     temperature, top_p, max_tokens)
                 elif resp.status_code != 200:
                     raise LLMError(
                         f"Erreur du serveur Ollama (HTTP {resp.status_code}) : {resp.text}",
@@ -400,7 +455,7 @@ class OllamaClient:
 
                 data = resp.json()
                 duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
-                assistant_content = data.get("message", {}).get("content", "")
+                assistant_content = strip_think_blocks(data.get("message", {}).get("content", ""))
 
                 return {
                     "content": assistant_content,
@@ -415,7 +470,181 @@ class OllamaClient:
             raise LLMConnectionError(detail=f"Incapable d'atteindre {self.base_url}")
         except httpx.TimeoutException as exc:
             logger.error(f"Délai d'attente dépassé ({self.timeout}s) pour Ollama : {exc}")
+            if self._can_fallback(model, target_model):
+                return self._fallback_to_default(messages, target_model, f"délai dépassé ({self.timeout}s)",
+                                                 temperature, top_p, max_tokens)
             raise LLMTimeoutError(detail=f"Temps dépassé ({self.timeout}s)")
+
+    def _think_option(self) -> Dict[str, Any]:
+        """Option « think » d'Ollama (OLLAMA_THINK), omise si le serveur l'a déjà refusée (version ancienne)."""
+        return {"think": settings.ollama_think} if getattr(self, "_think_supported", True) else {}
+
+    def _think_rejected(self, status_code: int, body: str) -> bool:
+        if status_code == 400 and "think" in body.lower() and getattr(self, "_think_supported", True):
+            logger.warning("Ollama refuse l'option 'think' : requête renvoyée sans cette option.")
+            self._think_supported = False
+            return True
+        return False
+
+    def _can_fallback(self, explicit_model: Optional[str], target_model: str) -> bool:
+        """Repli autorisé uniquement pour le modèle fine-tuné choisi par configuration (jamais pour un modèle
+        demandé explicitement, ni pour le modèle par défaut lui-même)."""
+        return (explicit_model is None and target_model != self.default_model
+                and settings.llm_finetuned_fallback_to_default)
+
+    def _fallback_to_default(self, messages, failed_model: str, reason: str, temperature, top_p, max_tokens):
+        logger.warning(f"Modèle '{failed_model}' : {reason}. Repli sur le modèle par défaut '{self.default_model}'.")
+        result = self.chat_completion(messages, model=self.default_model, temperature=temperature, top_p=top_p,
+                                      max_tokens=max_tokens)
+        result["fallback_from_model"] = failed_model
+        result["fallback_reason"] = reason
+        return result
+
+    def chat_stream(
+        self,
+        messages: List[Dict[str, str]],
+        model: Optional[str] = None,
+        temperature: Optional[float] = None,
+        top_p: Optional[float] = None,
+        max_tokens: Optional[int] = None,
+    ) -> Iterator[Dict[str, Any]]:
+        """Variante en flux de chat_completion (affichage progressif) : mêmes options, mêmes erreurs, même repli.
+        Produit des {"delta": str} puis un dernier {"done": True, "model", "latency_ms", "ttft_ms", "eval_count"}.
+        Le repli sur le modèle par défaut n'est possible qu'avant le premier jeton reçu."""
+        target_model = model or self.model
+        url = f"{self.base_url}/api/chat"
+        payload = {
+            "model": target_model,
+            "messages": messages,
+            "stream": True,
+            **self._think_option(),
+            "options": {
+                "temperature": temperature if temperature is not None else self.temperature,
+                "top_p": top_p if top_p is not None else self.top_p,
+                "num_predict": max_tokens or self.max_tokens,
+            },
+            **({"keep_alive": settings.ollama_keep_alive} if settings.ollama_keep_alive else {}),
+        }
+        start_time = time.perf_counter()
+        ttft_ms: Optional[float] = None
+        think = _ThinkStreamFilter()
+        fallback_reason: Optional[str] = None
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+                with client.stream("POST", url, json=payload, headers=self._build_headers()) as resp:
+                    if resp.status_code == 400 and "think" in payload and self._think_rejected(
+                            400, resp.read().decode("utf-8", errors="replace")):
+                        yield from self.chat_stream(messages, model=model, temperature=temperature, top_p=top_p,
+                                                    max_tokens=max_tokens)
+                        return
+                    if resp.status_code == 404:
+                        if self._can_fallback(model, target_model):
+                            fallback_reason = "absent d'Ollama (404)"
+                        else:
+                            raise LLMModelNotFoundError(target_model)
+                    elif resp.status_code >= 500 and self._can_fallback(model, target_model):
+                        fallback_reason = f"erreur serveur HTTP {resp.status_code}"
+                    elif resp.status_code != 200:
+                        body = resp.read().decode("utf-8", errors="replace")
+                        raise LLMError(f"Erreur du serveur Ollama (HTTP {resp.status_code}) : {body}",
+                                       status_code=resp.status_code)
+                    if fallback_reason is None:
+                        eval_count = None
+                        for line in resp.iter_lines():
+                            if not line.strip():
+                                continue
+                            data = json.loads(line)
+                            if data.get("error"):
+                                raise LLMError(f"Erreur du serveur Ollama : {data['error']}")
+                            text = think.feed(data.get("message", {}).get("content", ""))
+                            if text:
+                                if ttft_ms is None:
+                                    ttft_ms = round((time.perf_counter() - start_time) * 1000, 2)
+                                yield {"delta": text}
+                            if data.get("done"):
+                                eval_count = data.get("eval_count")
+                                break
+                        tail = think.flush()
+                        if tail:
+                            yield {"delta": tail}
+                        yield {
+                            "done": True,
+                            "model": target_model,
+                            "latency_ms": round((time.perf_counter() - start_time) * 1000, 2),
+                            "ttft_ms": ttft_ms,
+                            "eval_count": eval_count,
+                        }
+                        return
+        except (httpx.ConnectError, httpx.NetworkError) as exc:
+            logger.error(f"Erreur de connexion Ollama ({url}) : {exc}")
+            raise LLMConnectionError(detail=f"Incapable d'atteindre {self.base_url}")
+        except httpx.TimeoutException as exc:
+            logger.error(f"Délai d'attente dépassé ({self.timeout}s) pour Ollama : {exc}")
+            if ttft_ms is None and self._can_fallback(model, target_model):
+                fallback_reason = f"délai dépassé ({self.timeout}s)"
+            else:
+                raise LLMTimeoutError(detail=f"Temps dépassé ({self.timeout}s)")
+
+        logger.warning(f"Modèle '{target_model}' : {fallback_reason}. Repli sur le modèle par défaut '{self.default_model}'.")
+        for event in self.chat_stream(messages, model=self.default_model, temperature=temperature, top_p=top_p,
+                                      max_tokens=max_tokens):
+            if event.get("done"):
+                event["fallback_from_model"] = target_model
+                event["fallback_reason"] = fallback_reason
+            yield event
+
+
+class _ThinkStreamFilter:
+    """Retire les blocs <think>...</think> d'un flux de jetons (une balise peut être coupée entre deux jetons)."""
+
+    OPEN, CLOSE = "<think>", "</think>"
+
+    def __init__(self):
+        self.buf = ""
+        self.in_think = False
+        self.started = False  # supprime les blancs de tête (comme strip_think_blocks)
+
+    def _partial_tag_len(self, tag: str) -> int:
+        for n in range(min(len(tag) - 1, len(self.buf)), 0, -1):
+            if self.buf.endswith(tag[:n]):
+                return n
+        return 0
+
+    def feed(self, chunk: str) -> str:
+        self.buf += chunk
+        out = []
+        while self.buf:
+            if self.in_think:
+                i = self.buf.find(self.CLOSE)
+                if i < 0:
+                    keep = self._partial_tag_len(self.CLOSE)
+                    self.buf = self.buf[len(self.buf) - keep:] if keep else ""
+                    break
+                self.buf = self.buf[i + len(self.CLOSE):]
+                self.in_think = False
+                continue
+            i = self.buf.find(self.OPEN)
+            if i >= 0:
+                out.append(self.buf[:i])
+                self.buf = self.buf[i + len(self.OPEN):]
+                self.in_think = True
+                continue
+            keep = self._partial_tag_len(self.OPEN)
+            out.append(self.buf[:len(self.buf) - keep])
+            self.buf = self.buf[len(self.buf) - keep:]
+            break
+        return self._lstrip("".join(out))
+
+    def _lstrip(self, text: str) -> str:
+        if not self.started:
+            text = text.lstrip()
+            if text:
+                self.started = True
+        return text
+
+    def flush(self) -> str:
+        text, self.buf = ("" if self.in_think else self.buf), ""
+        return self._lstrip(text)
 
 
 # =====================================================================
@@ -465,6 +694,26 @@ DIRECTIVES FONDAMENTALES DE CONDUITE, MÉMOIRE ET SÉCURITÉ ADMINISTRATIVE :
 {academic_context}
 -------------------------------------------------
 """
+
+
+def to_sse(events: Iterator[Dict[str, Any]]) -> Iterator[str]:
+    """Formate les événements d'affichage progressif en Server-Sent Events (event: token|done|error)."""
+    for ev in events:
+        data = {k: v for k, v in ev.items() if k != "type"}
+        yield f"event: {ev['type']}\ndata: {json.dumps(data, ensure_ascii=False, default=str)}\n\n"
+
+
+SSE_HEADERS = {"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+
+
+def apply_financial_notice(query: str, text: str) -> str:
+    """Question financière : titre « tarifs indicatifs » et réserve administrative obligatoires."""
+    if any(w in query.lower() for w in TUNISIAN_ARABIZI_KEYWORDS["frais"]):
+        if "tarif" not in text.lower():
+            text = f"### Tarifs et frais de scolarité indicatifs :\n{text}"
+        if not any(k in text.lower() for k in ["indicatif", "revalider", "confirmation"]):
+            text += "\n\n> ⚠️ **Note administrative** : Ces tarifs et frais sont fournis à titre indicatif et doivent être obligatoirement confirmés auprès de l'administration officielle."
+    return text
 
 
 # =====================================================================
@@ -638,46 +887,20 @@ class SmartCampusLLMConnector:
     ) -> str:
         """Génère la réponse de l'assistant pour le routeur conversations en injectant la mémoire temporaire (US-006) et le RAG."""
         user_text = user_message.strip()
-        user_lower = user_text.lower()
-
-        # 0. Réponse immédiate pour les salutations brèves (SA-34)
-        if any(w in user_lower for w in TUNISIAN_ARABIZI_KEYWORDS["greeting"]) and len(user_text.split()) <= 4:
+        if self._is_short_greeting(user_text):
+            # 0. Réponse immédiate pour les salutations brèves (SA-34)
             return self._fallback_rule_engine(db, user_text)
-
-        # 1. Récupération de la mémoire temporaire des échanges de la conversation (US-006 / SA-26)
-        raw_history = get_conversation_memory(db, conversation.id, limit=8)
-
-        # Retirer le message courant de l'historique s'il y figure déjà pour éviter les doublons
-        history_context: List[Dict[str, str]] = []
-        if raw_history:
-            if raw_history[-1]["content"] == user_text and raw_history[-1]["role"] == "user":
-                history_context = raw_history[:-1]
-            else:
-                history_context = raw_history
-
-        # 2. Extraction du contexte académique RAG enrichi par l'historique (suivi conversationnel)
-        academic_context = find_relevant_academic_context(db, user_text, history=history_context)
-        system_content = SYSTEM_PROMPT_TEMPLATE.format(academic_context=academic_context)
-
-        # 3. Assemblage complet du fil de discussion pour Gemma
-        messages = [{"role": "system", "content": system_content}]
-        for m in history_context:
-            messages.append({"role": m["role"], "content": m["content"]})
-        messages.append({"role": "user", "content": user_text})
+        plan = self._conversation_plan(db, conversation, user_text)
+        if plan.clarification:
+            return plan.clarification
 
         # 4. Appel Ollama avec gestion des pannes et fallback automatique
         try:
-            res = self.client.chat_completion(messages=messages)
+            res = self.client.chat_completion(messages=plan.messages, max_tokens=plan.max_tokens)
             content = res.get("content", "").strip()
             if content:
-                # Conformité administrative : mention expresse des tarifs et réserve obligatoire pour toute question financière
-                is_financial = any(w in user_lower for w in TUNISIAN_ARABIZI_KEYWORDS["frais"])
-                if is_financial:
-                    if "tarif" not in content.lower():
-                        content = f"### Tarifs et frais de scolarité indicatifs :\n{content}"
-                    if not any(k in content.lower() for k in ["indicatif", "revalider", "confirmation"]):
-                        content += "\n\n> ⚠️ **Note administrative** : Ces tarifs et frais sont fournis à titre indicatif et doivent être obligatoirement confirmés auprès de l'administration officielle."
-                return content
+                # Conformité : sigles IIT/ISB, montants vérifiés, réserve obligatoire pour toute question financière
+                return self._finalize(user_text, content, plan)
             logger.warning("Réponse vide de Gemma, bascule sur le moteur de règles RAG.")
         except (LLMConnectionError, LLMTimeoutError, LLMModelNotFoundError) as exc:
             logger.warning(f"Ollama Gemma indisponible ({exc}). Activation du repli déterministe RAG.")
@@ -689,7 +912,89 @@ class SmartCampusLLMConnector:
                 raise LLMError(f"Erreur LLM : {exc}")
 
         # 5. Repli déterministe local avec historique
-        return self._fallback_rule_engine(db, user_text, history=history_context)
+        return self._fallback_rule_engine(db, user_text, history=plan.history)
+
+    @staticmethod
+    def _is_short_greeting(user_text: str) -> bool:
+        return (any(w in user_text.lower() for w in TUNISIAN_ARABIZI_KEYWORDS["greeting"])
+                and len(user_text.split()) <= 4)
+
+    def _immediate_events(self, text: str, model: str, fallback_used: bool = False) -> Iterator[Dict[str, Any]]:
+        return iter([{"type": "token", "content": text},
+                     {"type": "done", "response": text, "model": model, "latency_ms": 0.0, "ttft_ms": None,
+                      "fallback_used": fallback_used, "sources_cited": self._extract_cited_sources(text)}])
+
+    def stream_reply(self, db: Session, conversation: Conversation, user_message: str) -> Iterator[Dict[str, Any]]:
+        """Version en flux de generate_reply (mêmes messages, même repli). Le contexte est préparé
+        immédiatement avec db ; les événements (voir stream_events) sont produits ensuite."""
+        user_text = user_message.strip()
+        if self._is_short_greeting(user_text):
+            return self._immediate_events(self._fallback_rule_engine(db, user_text), self.client.model)
+        plan = self._conversation_plan(db, conversation, user_text)
+        if plan.clarification:
+            return self._immediate_events(plan.clarification, CLARIFICATION_MODEL_LABEL)
+        return self.stream_events(plan.messages, user_text, plan.history, max_tokens=plan.max_tokens, plan=plan)
+
+    def _conversation_plan(self, db: Session, conversation: Conversation, user_text: str) -> "_ReplyPlan":
+        """Mémoire de la conversation (US-006 / SA-26) puis préparation de la réponse (voir _plan)."""
+        raw_history = get_conversation_memory(db, conversation.id, limit=8)
+        # Retirer le message courant de l'historique s'il y figure déjà pour éviter les doublons
+        history_context: List[Dict[str, str]] = []
+        if raw_history:
+            if raw_history[-1]["content"] == user_text and raw_history[-1]["role"] == "user":
+                history_context = raw_history[:-1]
+            else:
+                history_context = raw_history
+        return self._plan(db, user_text, history_context)
+
+    def _compact_prompt(self) -> bool:
+        style = settings.llm_prompt_style
+        if style in ("compact", "backend"):
+            return style == "compact"
+        ft = (settings.ollama_finetuned_model or "").strip()
+        return bool(ft) and self.client.model == ft
+
+    def _plan(self, db: Optional[Session], query: str, history: List[Dict[str, str]],
+              system_prompt: Optional[str] = None, inject_academic_context: bool = True) -> "_ReplyPlan":
+        """Prépare la réponse :
+        1. question vague (« 9adech ? », « kifeh ? ») sans référent dans l'historique → demande de précision
+           immédiate, sans appel au modèle ;
+        2. question elliptique dont la formation est dans l'historique → question explicitée pour le modèle ;
+        3. contexte documentaire ciblé (prompt compact d'entraînement pour le modèle fine-tuné, prompt de
+           production sinon)."""
+        if not inject_academic_context:
+            sys_text = system_prompt or "Tu es un assistant académique utile et véridique."
+            return _ReplyPlan(_chat(sys_text, history, query), history, grounding=None)
+        idx = nlu_index()
+        a = nlu.analyze(query, idx, history)
+        if a.needs_clarification and system_prompt is None:
+            logger.info(f"Question vague ({a.intents}, {a.language}) : demande de précision sans appel au modèle.")
+            return _ReplyPlan([], history, grounding=None, clarification=nlu.clarification_reply(a), analysis=a)
+        docs = nlu.select_documents(idx, a)
+        compact = self._compact_prompt() and system_prompt is None
+        if compact:
+            context = nlu.format_context(docs)
+            sys_text = nlu.compact_system_message(context)
+        else:
+            context = build_backend_context(db, a, docs, history)
+            sys_text = (system_prompt or SYSTEM_PROMPT_TEMPLATE).format(academic_context=context)
+        user_content = query
+        if a.resolved_from_history:
+            user_content = f"{query}\n\n(Précision : la question porte sur {nlu.resolved_question(a, idx)}.)"
+        grounding = "\n".join([sys_text, query] + [m.get("content", "") for m in history])
+        return _ReplyPlan(_chat(sys_text, history, user_content), history, grounding=grounding, analysis=a,
+                          max_tokens=settings.llm_compact_max_tokens if compact else None)
+
+    def _finalize(self, query: str, text: str, plan: Optional["_ReplyPlan"]) -> str:
+        """Contrôles de sortie : sigles IIT/ISB, montants absents des documents fournis, réserve financière."""
+        text, fixed = nlu.fix_acronyms(text)
+        if fixed:
+            logger.warning(f"Développement erroné de {fixed} corrigé dans la réponse du modèle.")
+        if plan is not None and plan.grounding is not None:
+            text, unsupported = nlu.check_amounts(text, plan.grounding)
+            if unsupported:
+                logger.warning(f"Montants absents des documents fournis : {unsupported}")
+        return apply_financial_notice(query, text)
 
     def ask_direct(
         self,
@@ -706,29 +1011,12 @@ class SmartCampusLLMConnector:
     ) -> Dict[str, Any]:
         """Méthode directe d'interrogation du LLM avec support de la mémoire temporaire (US-006)."""
         start_time = time.perf_counter()
-
-        # 1. Chargement de l'historique conversationnel depuis la base si conversation_id fourni
-        active_history = conversation_history or []
-        if conversation_id and db and not conversation_history:
-            raw_mem = get_conversation_memory(db, conversation_id, limit=8)
-            if raw_mem and raw_mem[-1]["content"] == query.strip() and raw_mem[-1]["role"] == "user":
-                active_history = raw_mem[:-1]
-            else:
-                active_history = raw_mem
-
-        # 2. Construction du contexte avec prise en compte de la mémoire
-        if inject_academic_context:
-            academic_context = find_relevant_academic_context(db, query, history=active_history)
-            sys_text = (system_prompt or SYSTEM_PROMPT_TEMPLATE).format(academic_context=academic_context)
-        else:
-            sys_text = system_prompt or "Tu es un assistant académique utile et véridique."
-
-        # 3. Formatage ordonné des messages
-        messages = [{"role": "system", "content": sys_text}]
-        if active_history:
-            for item in active_history:
-                messages.append({"role": item["role"], "content": item["content"]})
-        messages.append({"role": "user", "content": query})
+        plan = self._direct_plan(query, db, conversation_id, system_prompt, conversation_history,
+                                 inject_academic_context)
+        if plan.clarification:
+            return {"response": plan.clarification, "model": CLARIFICATION_MODEL_LABEL,
+                    "latency_ms": round((time.perf_counter() - start_time) * 1000, 2), "fallback_used": False,
+                    "sources_cited": [], "status": "success"}
 
         fallback_used = False
         reply_text = ""
@@ -737,30 +1025,24 @@ class SmartCampusLLMConnector:
         # 4. Exécution Ollama Gemma
         try:
             res = self.client.chat_completion(
-                messages=messages,
+                messages=plan.messages,
                 temperature=temperature,
                 top_p=top_p,
-                max_tokens=max_tokens,
+                max_tokens=max_tokens or plan.max_tokens,
             )
-            reply_text = res.get("content", "").strip()
-            is_financial = any(w in query.lower() for w in TUNISIAN_ARABIZI_KEYWORDS["frais"])
-            if is_financial:
-                if "tarif" not in reply_text.lower():
-                    reply_text = f"### Tarifs et frais de scolarité indicatifs :\n{reply_text}"
-                if not any(k in reply_text.lower() for k in ["indicatif", "revalider", "confirmation"]):
-                    reply_text += "\n\n> ⚠️ **Note administrative** : Ces tarifs et frais sont fournis à titre indicatif et doivent être obligatoirement confirmés auprès de l'administration officielle."
+            reply_text = self._finalize(query, res.get("content", "").strip(), plan)
             model_name = res.get("model", model_name)
         except (LLMConnectionError, LLMTimeoutError, LLMModelNotFoundError, LLMError) as exc:
             if not fallback_on_error or not settings.llm_fallback_enabled:
                 raise
             logger.info(f"Bascule vers le repli déterministe suite à : {exc}")
-            reply_text = self._fallback_rule_engine(db, query, history=active_history)
+            reply_text = self._fallback_rule_engine(db, query, history=plan.history)
             fallback_used = True
         except Exception as exc:
             if not fallback_on_error or not settings.llm_fallback_enabled:
                 raise LLMError(f"Erreur d'exécution LLM : {exc}")
             logger.error(f"Erreur inattendue, repli activé : {exc}")
-            reply_text = self._fallback_rule_engine(db, query, history=active_history)
+            reply_text = self._fallback_rule_engine(db, query, history=plan.history)
             fallback_used = True
 
         latency_ms = round((time.perf_counter() - start_time) * 1000, 2)
@@ -774,6 +1056,128 @@ class SmartCampusLLMConnector:
             "sources_cited": sources_cited,
             "status": "success"
         }
+
+    def _direct_plan(self, query, db, conversation_id, system_prompt, conversation_history,
+                     inject_academic_context) -> "_ReplyPlan":
+        """Mémoire de conversation (historique fourni ou chargé depuis la base) puis préparation (voir _plan)."""
+        active_history = conversation_history or []
+        if conversation_id and db and not conversation_history:
+            raw_mem = get_conversation_memory(db, conversation_id, limit=8)
+            if raw_mem and raw_mem[-1]["content"] == query.strip() and raw_mem[-1]["role"] == "user":
+                active_history = raw_mem[:-1]
+            else:
+                active_history = raw_mem
+        return self._plan(db, query, active_history, system_prompt, inject_academic_context)
+
+    def stream_direct(
+        self,
+        query: str,
+        db: Optional[Session] = None,
+        conversation_id: Optional[Any] = None,
+        system_prompt: Optional[str] = None,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+        temperature: Optional[float] = None,
+        top_p: Optional[float] = None,
+        max_tokens: Optional[int] = None,
+        inject_academic_context: bool = True,
+        fallback_on_error: bool = True,
+    ) -> Iterator[Dict[str, Any]]:
+        """Version en flux de ask_direct. Le contexte est préparé immédiatement (db utilisée avant le premier
+        jeton) ; les événements sont produits ensuite par stream_events."""
+        plan = self._direct_plan(query, db, conversation_id, system_prompt, conversation_history,
+                                 inject_academic_context)
+        if plan.clarification:
+            return self._immediate_events(plan.clarification, CLARIFICATION_MODEL_LABEL)
+        return self.stream_events(plan.messages, query, plan.history, temperature=temperature, top_p=top_p,
+                                  max_tokens=max_tokens or plan.max_tokens, fallback_on_error=fallback_on_error,
+                                  plan=plan)
+
+    def stream_events(
+        self,
+        messages: List[Dict[str, str]],
+        query: str,
+        history: Optional[List[Dict[str, str]]] = None,
+        temperature: Optional[float] = None,
+        top_p: Optional[float] = None,
+        max_tokens: Optional[int] = None,
+        fallback_on_error: bool = True,
+        plan: Optional["_ReplyPlan"] = None,
+    ) -> Iterator[Dict[str, Any]]:
+        """Événements d'affichage progressif :
+        - {"type": "token", "content": str} au fil de la génération ;
+        - {"type": "done", "response": texte final (contrôlé : sigles, montants, réserve financière éventuelle,
+          qui peut être ajoutée en tête : le client remplace alors le texte affiché), "model", "latency_ms",
+          "ttft_ms", "fallback_used", "sources_cited"} ;
+        - {"type": "error", "message", "status_code"} si l'erreur survient sans repli possible.
+        Le repli déterministe n'est utilisé que si rien n'a encore été affiché."""
+        start_time = time.perf_counter()
+        parts: List[str] = []
+        model_name = self.client.model
+        ttft_ms = None
+        fallback_used = False
+        try:
+            for ev in self.client.chat_stream(messages, temperature=temperature, top_p=top_p, max_tokens=max_tokens):
+                if ev.get("done"):
+                    model_name = ev.get("model", model_name)
+                    ttft_ms = ev.get("ttft_ms")
+                    continue
+                parts.append(ev["delta"])
+                yield {"type": "token", "content": ev["delta"]}
+        except Exception as exc:
+            if parts:
+                logger.error(f"Flux LLM interrompu après {len(parts)} jetons : {exc}")
+                yield {"type": "error", "message": "La génération a été interrompue.",
+                       "status_code": getattr(exc, "status_code", 500)}
+            elif not fallback_on_error or not settings.llm_fallback_enabled:
+                yield {"type": "error", "message": getattr(exc, "message", str(exc)),
+                       "status_code": getattr(exc, "status_code", 500)}
+                return
+            else:
+                logger.info(f"Bascule vers le repli déterministe (flux) suite à : {exc}")
+                fallback_used = True
+
+        reply_text = "".join(parts).strip()
+        if not reply_text and not fallback_used:
+            logger.warning("Réponse vide du modèle en flux, bascule sur le moteur de règles RAG.")
+            fallback_used = True
+        if fallback_used:
+            # Session dédiée : celle de la requête peut être fermée pendant la diffusion du flux
+            with SessionLocal() as fdb:
+                reply_text = self._fallback_rule_engine(fdb, query, history=history)
+            yield {"type": "token", "content": reply_text}
+        else:
+            reply_text = self._finalize(query, reply_text, plan)
+
+        yield {
+            "type": "done",
+            "response": reply_text,
+            "model": model_name,
+            "latency_ms": round((time.perf_counter() - start_time) * 1000, 2),
+            "ttft_ms": ttft_ms,
+            "fallback_used": fallback_used,
+            "sources_cited": self._extract_cited_sources(reply_text),
+        }
+
+
+# Réponse de clarification produite sans appel au modèle (champ « model » des réponses)
+CLARIFICATION_MODEL_LABEL = "smartcampus-clarification"
+
+
+@dataclass
+class _ReplyPlan:
+    """Messages prêts pour le modèle, ou demande de précision immédiate."""
+    messages: List[Dict[str, str]]
+    history: List[Dict[str, str]]
+    grounding: Optional[str] = None          # texte autorisé pour le contrôle des montants (None = pas de contrôle)
+    clarification: Optional[str] = None
+    analysis: Optional[Any] = None
+    max_tokens: Optional[int] = None
+
+
+def _chat(system_text: str, history: List[Dict[str, str]], user_content: str) -> List[Dict[str, str]]:
+    return ([{"role": "system", "content": system_text}]
+            + [{"role": m["role"], "content": m["content"]} for m in history]
+            + [{"role": "user", "content": user_content}])
 
 
 # =====================================================================

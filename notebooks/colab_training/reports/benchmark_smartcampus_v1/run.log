@@ -1,0 +1,618 @@
+﻿Pipeline continu : 247 questions, 529 générations restantes, 10 lots.
+Juge qwen3:4b : 14 jugements à faire.
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 32 / 247
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 1/10] questions complètes : 32/247 · 2 min écoulées
+  qwen3-4b-original            10/529 · 5 min écoulées · reste ~268 min (estimation brute)
+  qwen3-4b-original            18 réponses en 5.7 min réelles
+  qwen2.5:3b                   28/529 · 9 min écoulées · reste ~153 min (estimation brute)
+  qwen2.5:3b                   18 réponses en 1.6 min réelles
+Juge qwen3:4b : 33 jugements à faire.
+  20/33 · reste ~2 min
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 50 / 247
+python : 
+Au caractère Ligne:1 : 342
++ ... b_training; python -X utf8 tools/benchmark.py run --batch 25 *> repor ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 16/199 [00:00<00:01, 143.67it/s]
+Loading weights:  16%|█▌        | 31/199 [00:00<00:01, 137.75it/s]
+Loading weights:  23%|██▎       | 45/199 [00:00<00:01, 137.39it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 473.81it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 164.67it/s]
+Loading weights:  29%|██▉       | 58/199 [00:00<00:00, 233.49it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 742.42it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 375.87it/s]
+Loading weights:  38%|███▊      | 76/199 [00:00<00:00, 287.13it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 646.52it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 2/10] questions complètes : 50/247 · 14 min écoulées
+  qwen3-4b-original            46/529 · 17 min écoulées · reste ~174 min (estimation brute)
+  qwen3-4b-original            56/529 · 19 min écoulées · reste ~158 min (estimation brute)
+  qwen3-4b-original            25 réponses en 6.1 min réelles
+  qwen2.5:3b                   71/529 · 21 min écoulées · reste ~136 min (estimation brute)
+  qwen2.5:3b                   81/529 · 22 min écoulées · reste ~121 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.1 min réelles
+Juge qwen3:4b : 31 jugements à faire.
+  20/31 · reste ~1 min
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 75 / 247
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 13/199 [00:00<00:01, 124.24it/s]
+Loading weights:  18%|█▊        | 35/199 [00:00<00:00, 169.79it/s]
+Loading weights:  38%|███▊      | 76/199 [00:00<00:00, 274.96it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 523.07it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  10%|█         | 20/199 [00:00<00:01, 122.50it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 763.45it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  14%|█▎        | 27/199 [00:00<00:00, 185.86it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 812.04it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 3/10] questions complètes : 75/247 · 27 min écoulées
+  qwen3-4b-original            96/529 · 29 min écoulées · reste ~131 min (estimation brute)
+  qwen3-4b-original            106/529 · 31 min écoulées · reste ~125 min (estimation brute)
+  qwen3-4b-original            25 réponses en 6.1 min réelles
+  qwen2.5:3b                   121/529 · 34 min écoulées · reste ~113 min (estimation brute)
+  qwen2.5:3b                   131/529 · 34 min écoulées · reste ~104 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.1 min réelles
+Juge qwen3:4b : 20 jugements à faire.
+  20/20 · reste ~0 min
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 100 / 247
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  12%|█▏        | 23/199 [00:00<00:01, 172.23it/s]
+Loading weights:  21%|██        | 41/199 [00:00<00:01, 147.53it/s]
+Loading weights:  33%|███▎      | 66/199 [00:00<00:00, 186.18it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 479.90it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  13%|█▎        | 25/199 [00:00<00:01, 123.94it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 753.40it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 14/199 [00:00<00:01, 123.42it/s]
+Loading weights:  14%|█▎        | 27/199 [00:00<00:01, 109.51it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 804.53it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 4/10] questions complètes : 100/247 · 38 min écoulées
+  qwen3-4b-original            146/529 · 40 min écoulées · reste ~105 min (estimation brute)
+  qwen3-4b-original            156/529 · 43 min écoulées · reste ~102 min (estimation brute)
+  qwen3-4b-original            25 réponses en 5.8 min réelles
+  qwen2.5:3b                   171/529 · 45 min écoulées · reste ~93 min (estimation brute)
+  qwen2.5:3b                   181/529 · 45 min écoulées · reste ~87 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.1 min réelles
+Juge qwen3:4b : 20 jugements à faire.
+  20/20 · reste ~0 min
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 125 / 247
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   4%|▎         | 7/199 [00:00<00:02, 67.32it/s]
+Loading weights:  16%|█▌        | 31/199 [00:00<00:01, 147.27it/s]
+Loading weights:  28%|██▊       | 55/199 [00:00<00:00, 162.82it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 515.21it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/199 [00:00<00:11, 17.44it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 116.93it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 775.64it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   9%|▉         | 18/199 [00:00<00:01, 170.17it/s]
+Loading weights:  18%|█▊        | 36/199 [00:00<00:01, 134.64it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 727.68it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 5/10] questions complètes : 125/247 · 49 min écoulées
+  smartcampus-derja-qwen3-4b   2 réponses en 0.6 min réelles
+  qwen3-4b-original            198/529 · 52 min écoulées · reste ~87 min (estimation brute)
+  qwen3-4b-original            208/529 · 55 min écoulées · reste ~84 min (estimation brute)
+  qwen3-4b-original            25 réponses en 6.1 min réelles
+  qwen2.5:3b                   223/529 · 57 min écoulées · reste ~78 min (estimation brute)
+  qwen2.5:3b                   233/529 · 57 min écoulées · reste ~73 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.0 min réelles
+Juge qwen3:4b : 23 jugements à faire.
+  20/23 · reste ~0 min
+
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 150 / 247
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 11/199 [00:00<00:01, 107.76it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 125.22it/s]
+Loading weights:  20%|█▉        | 39/199 [00:00<00:01, 123.71it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 522.82it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 44/199 [00:00<00:00, 324.03it/s]
+Loading weights:  39%|███▊      | 77/199 [00:00<00:00, 290.66it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 750.58it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  11%|█         | 21/199 [00:00<00:01, 167.60it/s]
+Loading weights:  19%|█▉        | 38/199 [00:00<00:00, 162.37it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 770.14it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 6/10] questions complètes : 150/247 · 61 min écoulées
+  smartcampus-derja-qwen3-4b   248/529 · 64 min écoulées · reste ~72 min (estimation brute)
+  smartcampus-derja-qwen3-4b   258/529 · 66 min écoulées · reste ~69 min (estimation brute)
+  smartcampus-derja-qwen3-4b   25 réponses en 5.7 min réelles
+  qwen3-4b-original            273/529 · 69 min écoulées · reste ~65 min (estimation brute)
+  qwen3-4b-original            283/529 · 72 min écoulées · reste ~63 min (estimation brute)
+  qwen3-4b-original            25 réponses en 6.9 min réelles
+  qwen2.5:3b                   298/529 · 75 min écoulées · reste ~58 min (estimation brute)
+  qwen2.5:3b                   308/529 · 75 min écoulées · reste ~54 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.1 min réelles
+Juge qwen3:4b : 25 jugements à faire.
+  20/25 · reste ~1 min
+
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 175 / 247
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 12/199 [00:00<00:01, 109.11it/s]
+Loading weights:  12%|█▏        | 23/199 [00:00<00:01, 106.25it/s]
+Loading weights:  19%|█▊        | 37/199 [00:00<00:01, 103.88it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 539.34it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 14/199 [00:00<00:01, 118.61it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 98.15it/s] 
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 755.35it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  11%|█         | 21/199 [00:00<00:00, 198.89it/s]
+Loading weights:  21%|██        | 41/199 [00:00<00:01, 155.85it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 770.27it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 7/10] questions complètes : 175/247 · 79 min écoulées
+  smartcampus-derja-qwen3-4b   323/529 · 82 min écoulées · reste ~52 min (estimation brute)
+  smartcampus-derja-qwen3-4b   333/529 · 85 min écoulées · reste ~50 min (estimation brute)
+  smartcampus-derja-qwen3-4b   25 réponses en 6.2 min réelles
+  qwen3-4b-original            348/529 · 89 min écoulées · reste ~46 min (estimation brute)
+  qwen3-4b-original            358/529 · 92 min écoulées · reste ~44 min (estimation brute)
+  qwen3-4b-original            25 réponses en 7.7 min réelles
+  qwen2.5:3b                   373/529 · 94 min écoulées · reste ~39 min (estimation brute)
+  qwen2.5:3b                   383/529 · 95 min écoulées · reste ~36 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.3 min réelles
+Juge qwen3:4b : 15 jugements à faire.
+
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 200 / 247
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   9%|▉         | 18/199 [00:00<00:01, 157.37it/s]
+Loading weights:  17%|█▋        | 34/199 [00:00<00:01, 129.07it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 570.25it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   6%|▌         | 12/199 [00:00<00:01, 110.98it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 108.22it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 782.10it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 4/199 [00:00<00:06, 31.43it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 906.39it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 8/10] questions complètes : 200/247 · 98 min écoulées
+  smartcampus-derja-qwen3-4b   398/529 · 101 min écoulées · reste ~33 min (estimation brute)
+  smartcampus-derja-qwen3-4b   408/529 · 104 min écoulées · reste ~31 min (estimation brute)
+  smartcampus-derja-qwen3-4b   25 réponses en 6.9 min réelles
+  qwen3-4b-original            423/529 · 108 min écoulées · reste ~27 min (estimation brute)
+  qwen3-4b-original            433/529 · 111 min écoulées · reste ~25 min (estimation brute)
+  qwen3-4b-original            25 réponses en 6.7 min réelles
+  qwen2.5:3b                   448/529 · 113 min écoulées · reste ~20 min (estimation brute)
+  qwen2.5:3b                   458/529 · 114 min écoulées · reste ~18 min (estimation brute)
+  qwen2.5:3b                   25 réponses en 2.2 min réelles
+Juge qwen3:4b : 12 jugements à faire.
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 225 / 247
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   9%|▊         | 17/199 [00:00<00:01, 97.82it/s]
+Loading weights:  18%|█▊        | 35/199 [00:00<00:01, 112.82it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 564.95it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  10%|█         | 20/199 [00:00<00:00, 186.32it/s]
+Loading weights:  20%|█▉        | 39/199 [00:00<00:00, 163.52it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 773.55it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  10%|▉         | 19/199 [00:00<00:01, 126.97it/s]
+Loading weights:  16%|█▌        | 32/199 [00:00<00:01, 127.59it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 779.56it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 9/10] questions complètes : 225/247 · 116 min écoulées
+  smartcampus-derja-qwen3-4b   473/529 · 119 min écoulées · reste ~14 min (estimation brute)
+  smartcampus-derja-qwen3-4b   483/529 · 122 min écoulées · reste ~12 min (estimation brute)
+  smartcampus-derja-qwen3-4b   22 réponses en 6.6 min réelles
+  qwen3-4b-original            495/529 · 126 min écoulées · reste ~9 min (estimation brute)
+  qwen3-4b-original            505/529 · 129 min écoulées · reste ~6 min (estimation brute)
+  qwen3-4b-original            22 réponses en 6.5 min réelles
+  qwen2.5:3b                   517/529 · 130 min écoulées · reste ~3 min (estimation brute)
+  qwen2.5:3b                   527/529 · 131 min écoulées · reste ~0 min (estimation brute)
+  qwen2.5:3b                   22 réponses en 2.1 min réelles
+Juge qwen3:4b : 19 jugements à faire.
+
+✅ Jugements terminés.
+Questions générées par les 3 modèles : 247 / 247
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   7%|▋         | 13/199 [00:00<00:01, 120.05it/s]
+Loading weights:  13%|█▎        | 26/199 [00:00<00:01, 96.58it/s] 
+Loading weights:  23%|██▎       | 46/199 [00:00<00:01, 131.22it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 515.77it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   5%|▌         | 10/199 [00:00<00:02, 75.68it/s]
+Loading weights:   9%|▉         | 18/199 [00:00<00:02, 69.57it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 716.63it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  15%|█▍        | 29/199 [00:00<00:00, 248.68it/s]
+Loading weights:  27%|██▋       | 54/199 [00:00<00:00, 244.21it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 885.88it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+✅ Rapports écrits dans D:\backend\notebooks\colab_training\reports\benchmark_smartcampus_v1
+[lot 10/10] questions complètes : 247/247 · 135 min écoulées
+✅ Pipeline terminé : rapport final écrit.

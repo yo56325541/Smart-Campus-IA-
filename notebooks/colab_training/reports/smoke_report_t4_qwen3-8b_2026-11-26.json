@@ -1,0 +1,31 @@
+{
+  "steps_done": 10,
+  "steps_requested": 10,
+  "initial_losses": [
+    1.7304428815841675,
+    1.6802223920822144
+  ],
+  "train_loss": 1.2303062677383423,
+  "eval_loss": 1.1017677783966064,
+  "lora_tensors_changed": 504,
+  "checkpoint": "/content/drive/MyDrive/SmartCampusAI/checkpoints/smartcampus-derja-qwen3-8b-v1-smoke/checkpoint-10",
+  "adapter_saved": true,
+  "vram_max_gb": 11.65,
+  "vram_estimate_gb": 9.69,
+  "seconds_per_step": 34.1,
+  "projection": {
+    "seconds_per_step": 34.1,
+    "total_steps": 298,
+    "estimated_hours": 2.82,
+    "estimated_sessions": 1,
+    "note": "Sessions Colab de ~4.0 h supposées ; la reprise par checkpoint couvre les coupures."
+  },
+  "max_len": 1024,
+  "compute_dtype": "fp16",
+  "gpu": "Tesla T4",
+  "model_id": "Qwen/Qwen3-8B",
+  "dataset_dir": "/content/drive/MyDrive/SmartCampusAI/datasets/processed_v2_2",
+  "passed": true,
+  "failures": [],
+  "time": "2026-11-26T20:45:34"
+}
