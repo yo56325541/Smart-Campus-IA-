@@ -68,6 +68,22 @@ class Settings(BaseSettings):
     llm_prompt_style: str = "auto"
     # Jetons max. avec le prompt compact (réponses du fine-tuné : médiane 194, P95 285 au benchmark)
     llm_compact_max_tokens: int = 512
+    # Contexte Ollama avec le prompt compact : 2048 au lieu de 4096 = +38 % de vitesse mesurée sur RTX 3050 4 Go
+    # (cache plus petit). L'historique est réduit pour que prompt + réponse tiennent toujours dans ce contexte.
+    llm_compact_num_ctx: int = 2048
+
+    # ---- Documents officiels, embeddings et base vectorielle (SA-40 à SA-50) ----
+    storage_dir: str = "storage"                    # fichiers déposés (documents officiels, pièces de candidature)
+    upload_max_bytes: int = 10 * 1024 * 1024
+    # "local" : embeddings calculés sur place (hachage de n-grammes, hors ligne, sans téléchargement)
+    # "ollama" : modèle d'embeddings servi par Ollama (OLLAMA_EMBED_MODEL, ex. nomic-embed-text après `ollama pull`)
+    embedding_backend: str = "local"
+    ollama_embed_model: str = "nomic-embed-text"
+    embedding_dimensions: int = 512                 # backend local
+    rag_chunk_chars: int = 700
+    rag_chunk_overlap: int = 120
+    vector_sync_max_attempts: int = 3
+    vector_sync_on_startup: bool = True             # détecte les changements et indexe au démarrage
 
     # ---- Modèle fine-tuné optionnel (pipeline Colab QLoRA : notebooks/colab_training) ----
     # "default"   : OLLAMA_MODEL (comportement actuel, inchangé)

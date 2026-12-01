@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { PreAnalysis } from "@/components/candidate/PreAnalysis";
 import { Alert, ApiErrorAlert } from "@/components/ui/Alert";
 import { CandidatePageHeader } from "@/components/candidate/CandidatePageHeader";
 import { Badge } from "@/components/ui/Badge";
@@ -11,8 +13,10 @@ import { useCampus } from "@/components/providers/CampusProvider";
 import {
   createEquivalence,
   getAcademicProfile,
+  getCompetenceReport,
   getEquivalences,
   orNull,
+  previewEquivalence,
   saveAcademicProfile,
 } from "@/lib/api/campus";
 import { getPrograms } from "@/lib/api/programs";
@@ -26,9 +30,21 @@ import { roleLabels } from "@/lib/roles";
 import type {
   AcademicProfileIn,
   AcademicProfileOut,
+  CompetenceReport,
+  EquivalenceIn,
   EquivalenceOut,
+  EquivalencePreAnalysis,
   ProgramOut,
 } from "@/lib/types";
+
+const competenceLabels: Record<string, string> = {
+  logique: "Raisonnement logique",
+  maths: "Calcul et mathématiques",
+  informatique: "Bases d’informatique",
+  gestion: "Gestion et économie",
+  langues: "Langues (français / anglais)",
+  motivation: "Motivation et projet",
+};
 
 function numberOrNull(value: FormDataEntryValue | null) {
   const raw = String(value ?? "").trim();
@@ -45,6 +61,10 @@ export default function CandidateProfilePage() {
   const [success, setSuccess] = useState<string | null>(null);
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingEquivalence, setSavingEquivalence] = useState(false);
+  const [competence, setCompetence] = useState<CompetenceReport | null>(null);
+  const [preview, setPreview] = useState<EquivalencePreAnalysis | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const equivalenceForm = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (!accessToken) return;
@@ -53,9 +73,11 @@ export default function CandidateProfilePage() {
       orNull(getAcademicProfile(accessToken)),
       getEquivalences(accessToken),
       getPrograms({ limit: 200 }),
+      orNull(getCompetenceReport(accessToken)),
     ])
-      .then(([academic, requests, catalog]) => {
+      .then(([academic, requests, catalog, competenceTurn]) => {
         if (!active) return;
+        setCompetence(competenceTurn?.report ?? null);
         setProfile(academic);
         setEquivalences(requests);
         setPrograms(catalog);
@@ -94,26 +116,43 @@ export default function CandidateProfilePage() {
     }
   }
 
+  function equivalenceBody(form: HTMLFormElement): EquivalenceIn {
+    const values = new FormData(form);
+    return {
+      target_program_id: String(values.get("target_program_id")),
+      source_diploma: String(values.get("source_diploma") ?? "").trim(),
+      source_institution: String(values.get("source_institution") ?? "").trim(),
+      source_country: String(values.get("source_country") ?? "Tunisie").trim(),
+      requested_level: String(values.get("requested_level") ?? "").trim(),
+    };
+  }
+
+  async function handlePreview() {
+    const form = equivalenceForm.current;
+    if (!accessToken || !form) return;
+    if (!form.reportValidity()) return;
+    setPreviewing(true);
+    setError(null);
+    try {
+      setPreview(await previewEquivalence(equivalenceBody(form), accessToken));
+    } catch (reason) {
+      setError(getCandidateErrorMessage(reason));
+    } finally {
+      setPreviewing(false);
+    }
+  }
+
   async function handleEquivalence(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!accessToken) return;
     const form = event.currentTarget;
-    const values = new FormData(form);
     setSavingEquivalence(true);
     setError(null);
     setSuccess(null);
     try {
-      const created = await createEquivalence(
-        {
-          target_program_id: String(values.get("target_program_id")),
-          source_diploma: String(values.get("source_diploma") ?? "").trim(),
-          source_institution: String(values.get("source_institution") ?? "").trim(),
-          source_country: String(values.get("source_country") ?? "Tunisie").trim(),
-          requested_level: String(values.get("requested_level") ?? "").trim(),
-        },
-        accessToken,
-      );
+      const created = await createEquivalence(equivalenceBody(form), accessToken);
       setEquivalences((current) => [created, ...(current ?? [])]);
+      setPreview(null);
       form.reset();
       setSuccess("Votre demande d’équivalence a été déposée.");
     } catch (reason) {
@@ -199,8 +238,57 @@ export default function CandidateProfilePage() {
       </Card>
 
       <Card>
+        <h2 className="text-lg font-bold text-navy-800">Rapport de compétences</h2>
+        {competence ? (
+          <div className="mt-4 space-y-3">
+            <p className="text-sm text-navy-800">
+              Score global : <span className="font-bold">{competence.overall}/100</span>
+            </p>
+            <ul className="space-y-2">
+              {Object.entries(competence.scores).map(([key, value]) => (
+                <li key={key} className="text-sm">
+                  <div className="flex justify-between text-navy-800">
+                    <span>{competenceLabels[key] ?? key}</span>
+                    <span className="text-text-muted">
+                      {value}/100 · {competence.levels[key]}
+                    </span>
+                  </div>
+                  <div className="mt-1 h-2 rounded-full bg-navy-50">
+                    <div className="h-2 rounded-full bg-turquoise-500" style={{ width: `${value}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {competence.strengths.length > 0 && (
+              <p className="text-sm text-navy-700">
+                <span className="font-semibold">Points forts :</span> {competence.strengths.join(", ")}
+              </p>
+            )}
+            {competence.to_improve.length > 0 && (
+              <p className="text-sm text-navy-700">
+                <span className="font-semibold">À renforcer :</span> {competence.to_improve.join(", ")}
+              </p>
+            )}
+            <p className="text-xs text-text-muted">{competence.disclaimer}</p>
+          </div>
+        ) : (
+          <p className="mt-2 text-sm text-text-muted">
+            Pas encore de rapport. Dans le{" "}
+            <Link href="/chat" className="font-semibold text-turquoise-700 underline">
+              chat d’orientation
+            </Link>
+            , écrivez « test de compétences » pour passer un court entretien et recevoir votre rapport.
+          </p>
+        )}
+      </Card>
+
+      <Card>
         <h2 className="text-lg font-bold text-navy-800">Demandes d’équivalence</h2>
-        <form onSubmit={handleEquivalence} className="mt-5 grid gap-4 md:grid-cols-2">
+        <p className="mt-1 text-sm text-text-muted">
+          Une pré-analyse automatique et indicative est jointe à chaque demande ; la décision revient à la
+          commission de l’établissement.
+        </p>
+        <form ref={equivalenceForm} onSubmit={handleEquivalence} className="mt-5 grid gap-4 md:grid-cols-2">
           <Select label="Formation visée" name="target_program_id" required defaultValue="">
             <option value="" disabled>
               Sélectionner une formation
@@ -215,12 +303,22 @@ export default function CandidateProfilePage() {
           <Input label="Diplôme d’origine" name="source_diploma" minLength={2} maxLength={200} required />
           <Input label="Établissement d’origine" name="source_institution" minLength={2} maxLength={200} required />
           <Input label="Pays" name="source_country" maxLength={100} defaultValue="Tunisie" />
-          <div className="flex items-end">
+          <div className="flex flex-wrap items-end gap-3">
+            <Button
+              type="button"
+              variant="secondary"
+              loading={previewing}
+              disabled={!programs.length}
+              onClick={() => void handlePreview()}
+            >
+              Pré-analyser
+            </Button>
             <Button type="submit" loading={savingEquivalence} disabled={!programs.length}>
               Déposer la demande
             </Button>
           </div>
         </form>
+        {preview && <PreAnalysis analysis={preview} />}
 
         <div className="mt-6 space-y-3 border-t border-border pt-5">
           {equivalences === null ? null : equivalences.length === 0 ? (
@@ -240,6 +338,7 @@ export default function CandidateProfilePage() {
                   {item.source_institution} · {item.source_country} · déposée le{" "}
                   {formatCandidateDate(item.created_at)}
                 </p>
+                {item.pre_analysis && <PreAnalysis analysis={item.pre_analysis} />}
                 {item.decision_notes && (
                   <p className="mt-2 whitespace-pre-wrap text-sm text-navy-800">{item.decision_notes}</p>
                 )}

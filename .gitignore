@@ -16,3 +16,6 @@ notebooks/dist/
 # Modèles GGUF locaux (plusieurs Go)
 gguf/
 *.gguf
+
+# Fichiers déposés (documents officiels, pièces de candidature)
+storage/

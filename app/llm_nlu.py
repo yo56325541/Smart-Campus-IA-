@@ -13,6 +13,7 @@ lexique TUNISIAN_ARABIZI_KEYWORDS, motifs ambigus du moteur de règles).
 """
 from __future__ import annotations
 
+import difflib
 import math
 import re
 import unicodedata
@@ -69,7 +70,8 @@ INTENT_LEXICON: Dict[str, Tuple[str, ...]] = {
                   "chrout", "nodkhol", "nod5ol", "nodkhel", "ya9blouni", "yakblouni", "eligible", "accepte",
                   "شروط", "الشروط", "ندخل", "يقبلوني", "القبول", "قبول"),
     "duree": ("duree", "dure", "durent", "annees", "ans", "3am", "sne", "snin", "tdoum", "عام", "سنين", "تدوم"),
-    "debouches": ("debouches", "debouche", "metier", "metiers", "emploi", "5edma", "khedma", "خدمه"),
+    "debouches": ("debouches", "debouche", "metier", "metiers", "emploi", "travail", "boulot", "5edma", "khedma",
+                  "khidma", "5idma", "5dma", "khadma", "خدمه", "نخدم", "تخدم"),
     "modules": ("modules", "matieres", "programme", "cours", "mawed", "mwed", "المواد", "مواد"),
     "bourse": ("bourse", "bourses", "menha", "منحه"),
     "orientation": ("meilleure", "meilleur", "conseilles", "conseille", "choisir", "a7sen", "ahsen", "tnasa7ni",
@@ -85,7 +87,7 @@ qui que quoi qu quel quelle quels quelles y ne pas plus il s si oui non svp merc
 m n veux voudrais aimerais souhaite souhaiterais voila bonjour salut
 el l fel fil f fi 3la 3al ala w wa wala walla ena enti inti houa hiya ani rani yezzi brabi mta3 mte3 mtaa ya3ni
 bech bch chnowa chnoua chnia chniya chkoun ken kenet famma fama nejjem najem tnajem n7eb nheb t7eb 3andi 3andek
-lezem lezemni bel ba3d tawa
+lezem lezemni bel ba3d tawa mba3d mba3ed chnou chnouwa chnoua fiha fih 3leha 3lih slm salam
 في على من و يا شنوه شنيه شكون انا انت هو هي متاع متاعي باش كان فما نجم نحب عندي لازم توه برشا""".split())
 
 # Sigles et noms officiels
@@ -139,6 +141,10 @@ FORMATION_ALIASES: Dict[str, Tuple[str, ...]] = {
     "mastere-management-marketing-agroalimentaire-isb": ("agroalimentaire",),
     "mastere-comptabilite-isb": ("mastere comptabilite",),
 }
+# Mots courants proches d'un mot du domaine : jamais « corrigés » (« informations » ≠ « informatique »)
+_PROTECTED_WORDS = {"information", "informations", "informer", "formation", "formations", "format", "finances",
+                    "civile", "mecanicien", "licencie", "licencies", "master", "masters", "marketing", "managers",
+                    "manager", "architecte", "logiciels", "donner", "donnees"}
 LEVEL_WORDS = {"licence", "license", "master", "mastere", "ingenieur", "ingenierie", "doctorat", "ليسانس", "ماستر",
                "مهندس", "هندسه"}
 
@@ -159,6 +165,7 @@ class QueryAnalysis:
     resolved_from_history: bool = False
     history_anchors: List[str] = field(default_factory=list)
     history_institution: Optional[str] = None
+    wanted: List[str] = field(default_factory=list)   # formation(s) que l'utilisateur dit vouloir (« je veux … »)
 
     @property
     def needs_clarification(self) -> bool:
@@ -184,6 +191,9 @@ class CorpusIndex:
             if name and len(name) > 3:
                 al.add(re.sub(r"\s+", " ", name))
             self.aliases[doc_id] = sorted(al, key=len, reverse=True)
+        words = {w for al in self.aliases.values() for a in al for w in a.split()} | LEVEL_WORDS |             {w for ws in INTENT_LEXICON.values() for w in ws}
+        self.vocab = {w for w in words if w.isascii() and w.isalpha() and len(w) >= 4}
+        self.vocab_list = sorted(self.vocab)
         self.doc_tokens = {k: set(tokens(f"{k.replace('-', ' ')} {d.get('formation', '')} {d.get('content', '')}"))
                            for k, d in self.docs.items()}
         n = max(len(self.docs), 1)
@@ -193,19 +203,33 @@ class CorpusIndex:
                 df[t] = df.get(t, 0) + 1
         self.idf = {t: math.log(1 + n / c) for t, c in df.items()}
 
+    def correct_typos(self, text: str) -> str:
+        """Corrige les fautes de frappe sur les mots du domaine (« icence » → « licence », « infomatique » →
+        « informatique »). Seuls les mots latins sans chiffre (l'Arabizi en contient) d'au moins 5 lettres, absents
+        du vocabulaire, proches à plus de 85 % d'un mot du vocabulaire, sont corrigés."""
+        out = []
+        for tok in tokens(text):
+            if (len(tok) >= 5 and tok.isalpha() and tok.isascii() and tok not in self.vocab and tok not in STOPWORDS
+                    and tok not in _PROTECTED_WORDS):
+                match = difflib.get_close_matches(tok, self.vocab_list, n=1, cutoff=0.85)
+                tok = match[0] if match else tok
+            out.append(tok)
+        return " ".join(out)
+
     def find_anchors(self, text: str) -> List[str]:
         """Formations citées (alias le plus long d'abord ; une formation précise l'emporte sur un alias générique)."""
         norm, toks = normalize(text), tokens(text)
-        hits: List[Tuple[int, str]] = []
+        hits: List[Tuple[str, str]] = []
         for doc_id, al in self.aliases.items():
-            best = max((len(a) for a in al if _contains_phrase(norm, toks, a)), default=0)
+            best = next((a for a in al if _contains_phrase(norm, toks, a)), None)  # alias triés du plus long
             if best:
                 hits.append((best, doc_id))
-        hits.sort(key=lambda x: -x[0])
-        if not hits:
-            return []
-        top = hits[0][0]
-        return [d for length, d in hits if length >= min(top, 6)]
+        # Un alias contenu dans l'alias d'une autre formation citée est générique : « informatique » dans
+        # « genie informatique » → seule la formation d'ingénieur est retenue. Deux formations citées séparément
+        # (« prepa ? je veux licence info ») sont gardées toutes les deux.
+        kept = [(a, d) for a, d in hits if not any(a != b and a in b for b, _ in hits)]
+        kept.sort(key=lambda x: (-len(x[0]), norm.find(x[0])))
+        return [d for _, d in kept]
 
 
 def find_institution(text: str) -> Optional[str]:
@@ -227,10 +251,14 @@ def find_intents(toks: Iterable[str], norm_text: str = "") -> List[str]:
 
 
 def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]]] = None) -> QueryAnalysis:
-    toks = tokens(text)
+    fixed = index.correct_typos(text)
+    toks = tokens(fixed)
     intents = find_intents(toks)
-    anchors = index.find_anchors(text)
-    inst = find_institution(text)
+    anchors = index.find_anchors(fixed)
+    wanted = wanted_anchors(fixed, index)
+    if wanted and len(anchors) > 1:  # « prepa ? je veux licence info » : la formation souhaitée d'abord
+        anchors = wanted + [d for d in anchors if d not in wanted]
+    inst = find_institution(fixed)
     if not inst and anchors:
         insts = {index.docs[a].get("etablissement") for a in anchors}
         inst = insts.pop() if len(insts) == 1 else None
@@ -239,7 +267,7 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
                and not (t.startswith("ال") and t[2:] in intent_words)]
     has_level = any(t in LEVEL_WORDS for t in toks)
     a = QueryAnalysis(text=text, language=detect_language(text), intents=intents, anchors=anchors, institution=inst,
-                      has_level=has_level, content_tokens=content)
+                      has_level=has_level, content_tokens=content, wanted=wanted if len(anchors) > 1 else [])
     # Vague : une intention, aucune formation / aucun établissement / aucun niveau, et (presque) rien d'autre
     generic = {"formation", "formations", "filiere", "etudes", "9raya", "القرايه", "قرايه", "fac", "ecole", "ca",
                "info", "infos", "information", "informations", "ma3loumet", "معلومات", "aide", "aider"}
@@ -250,16 +278,34 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
     a.vague = bool(intents) and not anchors and not inst and not has_level and not (set(toks) & answerable) and \
         len([t for t in content if t not in generic]) <= 1 and len(toks) <= 9
     if history:
-        for m in reversed(history[-6:]):
-            ha = index.find_anchors(m.get("content", ""))
-            hi = find_institution(m.get("content", ""))
+        # Ce que l'utilisateur a lui-même demandé prime sur ce que le bot a cité (le bot peut avoir répondu à côté) ;
+        # les citations du bot ne servent que si aucun message utilisateur récent ne nomme une formation.
+        recent = history[-6:]
+        ordered = [m for m in reversed(recent) if m.get("role") == "user"] +                   [m for m in reversed(recent) if m.get("role") == "assistant"]
+        for m in ordered:
+            if m.get("role") == "assistant":
+                # Réponse du bot : seuls les documents qu'elle cite explicitement ([document_id]) comptent ; ses
+                # phrases (« Bac … Économie & Gestion ») ne désignent pas une formation demandée.
+                cited = [d for d in re.findall(r"\[([a-z0-9-]+)\]", m.get("content", "")) if d in index.docs]
+                ha = list(dict.fromkeys(cited))
+                hi = None
+            else:
+                fixed_m = index.correct_typos(m.get("content", ""))
+                ha = index.find_anchors(fixed_m)
+                hw = wanted_anchors(fixed_m, index)
+                ha = (hw or ha) if len(ha) > 1 else ha
+                hi = find_institution(m.get("content", ""))
             if ha or hi:
                 a.history_anchors = ha[:2] if m.get("role") == "user" or len(ha) <= 2 else []
                 a.history_institution = hi or ({index.docs[x].get("etablissement") for x in ha}.pop()
                                                if ha and len({index.docs[x].get("etablissement") for x in ha}) == 1 else None)
                 if a.history_anchors or a.history_institution:
                     break
-        if a.vague and (a.history_anchors or a.history_institution):
+        referent = bool(a.history_anchors or a.history_institution)
+        # Question vague (« 9adech ? ») OU question de suivi qui demande quelque chose (frais, débouchés…) sans
+        # nommer de formation (« fiha khidma mba3d w chnou tarifs ») : elle porte sur la formation de l'historique.
+        follow_up = bool(intents) and not anchors and not inst and not has_level and "orientation" not in intents
+        if referent and (a.vague or follow_up):
             a.resolved_from_history = True
     return a
 
@@ -319,6 +365,30 @@ def clarification_reply(a: QueryAnalysis, prefix: str = "Afin de vous donner une
     return fr
 
 
+_DESIRE = re.compile(r"(?<![\w])(?:veux|voudrais|souhaite|souhaiterais|choisir|choisis|prefere|interesse|n7eb|nheb|"
+                     r"nhab|n7ebb|nhebb|t7eb|bghit|نحب|نختار|بغيت)(?![\w])")
+
+
+def wanted_anchors(fixed_text: str, index: CorpusIndex) -> List[str]:
+    """Formations nommées après le dernier verbe de souhait (« je veux licence info », « n7eb info »)."""
+    norm = normalize(fixed_text)
+    last = None
+    for last in _DESIRE.finditer(norm):
+        pass
+    return index.find_anchors(norm[last.end():]) if last else []
+
+
+def multi_programme_note(a: QueryAnalysis, index: CorpusIndex) -> str:
+    """Précision pour le modèle quand l'utilisateur nomme plusieurs formations dont une souhaitée."""
+    if not a.wanted or len(a.anchors) < 2:
+        return ""
+    name = lambda d: f"{index.docs[d].get('formation') or d} ({index.docs[d].get('etablissement')})"  # noqa: E731
+    others = [d for d in a.anchors if d not in a.wanted]
+    return (f"formation souhaitée par l'utilisateur : {', '.join(name(d) for d in a.wanted)} ; "
+            f"autre formation mentionnée : {', '.join(name(d) for d in others)}. Réponds d'abord sur la formation "
+            "souhaitée, puis indique le lien avec l'autre si les documents le précisent")
+
+
 def resolved_question(a: QueryAnalysis, index: CorpusIndex) -> str:
     """Question elliptique résolue par l'historique, en clair, pour le modèle et la recherche."""
     what = {"frais": "frais de scolarité", "procedure": "démarches d'inscription", "admission": "conditions d'admission",
@@ -337,6 +407,10 @@ _INTENT_DOC_HINTS = {"frais": ("frais", "dt", "inscription"), "admission": ("adm
                      "procedure": ("procedure", "inscription", "preinscription", "admission", "dossier"),
                      "bourse": ("bourse", "bourses"), "duree": ("ans", "duree", "cursus"),
                      "debouches": ("debouches",), "modules": ("modules",)}
+# Fiches détaillées d'une fiche de présentation (les débouchés de la licence informatique sont dans ses parcours)
+RELATED_DOCS = {"licence-informatique-presentation-generale-iit": (
+    "licence-reseaux-cybersecurite-iit", "licence-systemes-embarques-iot-iit", "licence-big-data-iit",
+    "licence-genie-logiciel-iit")}
 _GENERAL_DOCS = {"frais": {"IIT": "frais-et-conditions-generales-iit"},
                  "procedure": {"IIT": "procedure-admission-ingenierie-iit", "ISB": "admission-et-preinscription-isb"},
                  "admission": {"ISB": "admission-et-preinscription-isb"},
@@ -355,12 +429,19 @@ def retrieve(index: CorpusIndex, a: QueryAnalysis, limit: int = 3, extra_text: s
         text = normalize(" ".join(d.get("content", "") for d in out))
         for i in a.intents:
             hints = _INTENT_DOC_HINTS.get(i, ())
-            for doc_inst in {d.get("etablissement") for d in out}:
-                g = _GENERAL_DOCS.get(i, {}).get(doc_inst)
-                covered = (i == "frais" and bool(amounts_in(text))) or (i != "frais" and any(h in text for h in hints))
-                if g and not covered and index.docs.get(g) not in out:
+            for anchor in anchors:  # couverture évaluée fiche par fiche
+                atext = normalize(index.docs[anchor].get("content", ""))
+                covered = (i == "frais" and bool(amounts_in(atext))) or (i != "frais" and any(h in atext for h in hints))
+                if covered:
+                    continue
+                g = _GENERAL_DOCS.get(i, {}).get(index.docs[anchor].get("etablissement"))
+                if g and index.docs.get(g) not in out:
                     out.append(index.docs[g])
-        return out[:limit]
+                for rel in RELATED_DOCS.get(anchor, ()):
+                    rd = index.docs.get(rel)
+                    if rd and rd not in out and any(h in normalize(rd.get("content", "")) for h in hints):
+                        out.append(rd)
+        return out[:max(limit, len(anchors) + 4)]
     q_toks = set(tokens(f"{a.text} {extra_text}")) - STOPWORDS
     for i in a.intents:
         q_toks.update(_INTENT_DOC_HINTS.get(i, ()))
@@ -464,7 +545,7 @@ def compact_system_message(context_lines: str) -> str:
 # ---------------------------------------------------------------------------
 # Contrôles de sortie
 # ---------------------------------------------------------------------------
-_AMOUNT = re.compile(r"(?<![\d.,])(\d{1,3}(?:[   .,]\d{3})+|\d+)(?:[.,]\d{1,2})?\s*(?:DT|TND|dinars?|€|euros?|EUR)\b",
+_AMOUNT = re.compile(r"(?<![\d.,])(\d{1,3}(?:[   .,]\d{3})+|\d+)(?:[.,]\d{1,2})?\s*(?:(?:DT|TND|dinars?|euros?|EUR)\b|€)",
                      re.I)
 
 
@@ -482,9 +563,98 @@ def fix_acronyms(text: str) -> Tuple[str, List[str]]:
     return text, fixed
 
 
+# Intentions dont les fiches officielles ont un champ étiqueté (« Débouchés : … ») : (étiquette, titre, mots
+# indiquant que la réponse du modèle traite déjà ce point)
+_INTENT_FIELDS = {
+    "frais": ("Frais", "Frais (extraits des fiches officielles)", ("frais", "tarif", " dt")),
+    "debouches": ("Débouchés", "Débouchés (extraits des fiches officielles)", ("debouch", "metier")),
+    "admission": ("Prérequis", "Prérequis (extraits des fiches officielles)", ("prerequis", "bac ")),
+    "modules": ("Modules", "Modules (extraits des fiches officielles)", ("module",)),
+}
+
+
+def _field_sentences(doc: Dict[str, Any], label: str) -> List[str]:
+    content = doc.get("content", "")
+    return [m.group(1).strip().rstrip(".") for m in
+            re.finditer(rf"(?:^|\.\s+){re.escape(label)}\s*:\s*(.+?)(?=\.\s+[A-ZÉÈÀ]|\.?\s*$)",
+                        content)]
+
+
+def complete_missing_intents(text: str, a: QueryAnalysis, docs: Sequence[Dict[str, Any]]) -> Tuple[str, List[str]]:
+    """Le modèle fine-tuné ne traite souvent qu'un seul point d'une question double (« les débouchés et les
+    frais ? »). Pour chaque point demandé mais absent de la réponse, ajoute les phrases officielles correspondantes,
+    mot pour mot et sourcées. Aucune phrase n'est rédigée : tout vient des documents fournis au modèle."""
+    if len(a.intents) < 2:
+        return text, []
+    low = normalize(text)
+    blocks, added = [], []
+    for intent in a.intents:
+        if intent not in _INTENT_FIELDS:
+            continue
+        label, title, cues = _INTENT_FIELDS[intent]
+        if any(c in low for c in cues):
+            continue
+        lines = [f"- **{d.get('formation') or d.get('document_id')}** `[{d.get('document_id')}]` : {s}."
+                 for d in docs for s in _field_sentences(d, label)]
+        if lines:
+            blocks.append(f"**{title}** :\n" + "\n".join(lines))
+        else:
+            blocks.append(f"**{label}** : non précisés dans les documents officiels disponibles pour cette formation "
+                          "— à demander à l'administration (IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn).")
+        added.append(intent)
+    if blocks:
+        text = text.rstrip() + "\n\n" + "\n\n".join(blocks)
+    return text, added
+
+
 UNVERIFIED_AMOUNT_NOTE = ("> ⚠️ **Vérification automatique** : le(s) montant(s) {amounts} ne figure(nt) pas dans les "
                           "documents officiels fournis pour cette réponse. Merci de ne pas en tenir compte et de "
                           "vérifier auprès de l'administration : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.")
+
+
+UNPROVIDED_CITATION_NOTE = ("> ⚠️ **Vérification automatique** : les informations attribuées à {docs} ne proviennent pas "
+                            "des documents officiels fournis pour cette question ; elles peuvent être inexactes. "
+                            "Reposez la question sur cette formation pour obtenir sa fiche officielle.")
+
+
+def check_citations(text: str, docs: Sequence[Dict[str, Any]]) -> Tuple[str, List[str]]:
+    """Signale les fiches citées ([document_id]) qui n'étaient pas dans le contexte du modèle : leur contenu
+    vient de sa mémoire ou de l'historique, pas d'un document fourni."""
+    given = {d.get("document_id") for d in docs}
+    cited = list(dict.fromkeys(re.findall(r"\[([a-z0-9]+(?:-[a-z0-9]+)+)\]", text)))
+    foreign = [c for c in cited if c not in given]
+    if foreign:
+        text = f"{text}\n\n{UNPROVIDED_CITATION_NOTE.format(docs=', '.join(f'`[{c}]`' for c in foreign))}"
+    return text, foreign
+
+
+_URL = re.compile(r"https?://[^\s)<>`\]]+")
+_OFFICIAL_ROOTS = {"iit.tn": "https://iit.tn/", "isb.tn": "https://isb.tn/"}
+
+
+def _norm_url(url: str) -> str:
+    return url.rstrip(".,;:!?»\"'").rstrip("/").lower().replace("://www.", "://")
+
+
+def check_urls(text: str, allowed_sources: str) -> Tuple[str, List[str]]:
+    """Liens inventés : toute adresse absente des documents fournis (contexte + historique) est remplacée par la
+    racine du site officiel (iit.tn / isb.tn) ou retirée. Les racines des sites officiels restent autorisées."""
+    allowed = {_norm_url(u) for u in _URL.findall(allowed_sources or "")}
+    allowed |= {_norm_url(u) for u in _OFFICIAL_ROOTS.values()}
+    invented: List[str] = []
+
+    def repl(m: "re.Match[str]") -> str:
+        raw = m.group(0)
+        url = raw.rstrip(".,;:!?»\"'")
+        tail = raw[len(url):]
+        if _norm_url(url) in allowed:
+            return raw
+        invented.append(url)
+        host = re.sub(r"^https?://(www\.)?", "", url.lower()).split("/")[0]
+        root = next((r for d, r in _OFFICIAL_ROOTS.items() if host == d or host.endswith("." + d)), None)
+        return (root + tail) if root else "(lien non disponible)" + tail
+
+    return _URL.sub(repl, text), invented
 
 
 def check_amounts(text: str, allowed_sources: str) -> Tuple[str, List[str]]:

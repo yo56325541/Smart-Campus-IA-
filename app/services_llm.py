@@ -14,7 +14,7 @@ import logging
 import os
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 import httpx
@@ -102,9 +102,39 @@ TUNISIAN_ARABIZI_KEYWORDS = {
 _CORPUS_CACHE: List[Dict[str, Any]] = []
 
 
+def semantic_documents(db: Session, query: str, idx: "nlu.CorpusIndex", k: int = 3) -> List[Dict[str, Any]]:
+    """Documents du corpus les plus proches de la question dans la base vectorielle ([] si indisponible)."""
+    try:
+        from .vector_store import search_documents
+        return [idx.docs[s] for s in search_documents(db, query, k=k) if s in idx.docs]
+    except Exception as exc:
+        logger.warning(f"Recherche sémantique indisponible : {exc}")
+        return []
+
+
+def invalidate_corpus() -> None:
+    """Un document officiel a été ajouté, modifié, (dé)publié ou supprimé : corpus et index relus au besoin."""
+    global _CORPUS_CACHE, _NLU_INDEX
+    _CORPUS_CACHE = []
+    _NLU_INDEX = None
+
+
+def _db_corpus() -> List[Dict[str, Any]]:
+    """Documents officiels publiés (table official_documents, gérée par l'API) ; [] si la base est indisponible."""
+    try:
+        from .doc_sync import corpus_dicts
+        with SessionLocal() as db:
+            return corpus_dicts(db)
+    except Exception:
+        return []
+
+
 def get_rag_corpus() -> List[Dict[str, Any]]:
-    """Charge le corpus RAG complet et met en cache mémoire."""
+    """Charge le corpus RAG complet et met en cache mémoire : documents officiels publiés en base, sinon le
+    fichier historique data/corpus_rag_iit_isb.json (base indisponible ou pas encore initialisée)."""
     global _CORPUS_CACHE
+    if not _CORPUS_CACHE:
+        _CORPUS_CACHE = _db_corpus()
     if not _CORPUS_CACHE:
         corpus_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "corpus_rag_iit_isb.json")
         if os.path.exists(corpus_path):
@@ -155,7 +185,11 @@ def get_conversation_memory(db: Session, conversation_id: Any, limit: int = 8) -
         .limit(limit)
     )
     messages = list(reversed(db.scalars(stmt).all()))
-    return [{"role": msg.role.value, "content": msg.content} for msg in messages]
+    # Invitation visiteur / rappel d'orientation ajoutés en fin de réponse : hors mémoire du modèle
+    from .orientation import strip_appendix
+    return [{"role": msg.role.value,
+             "content": strip_appendix(msg.content) if msg.role == MessageRole.assistant else msg.content}
+            for msg in messages]
 
 
 def find_relevant_academic_context(
@@ -411,6 +445,7 @@ class OllamaClient:
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        num_ctx: Optional[int] = None,
     ) -> Dict[str, Any]:
         """Exécute une requête de chat completion sur Ollama avec gestion rigoureuse des erreurs."""
         target_model = model or self.model
@@ -425,6 +460,7 @@ class OllamaClient:
                 "temperature": temperature if temperature is not None else self.temperature,
                 "top_p": top_p if top_p is not None else self.top_p,
                 "num_predict": max_tokens or self.max_tokens,
+                **({"num_ctx": num_ctx} if num_ctx else {}),
             },
             **({"keep_alive": settings.ollama_keep_alive} if settings.ollama_keep_alive else {}),
         }
@@ -441,12 +477,12 @@ class OllamaClient:
                     # Modèle fine-tuné non installé : repli sur le modèle existant (si autorisé)
                     if self._can_fallback(model, target_model):
                         return self._fallback_to_default(messages, target_model, "absent d'Ollama (404)",
-                                                         temperature, top_p, max_tokens)
+                                                         temperature, top_p, max_tokens, num_ctx)
                     raise LLMModelNotFoundError(target_model)
                 elif resp.status_code >= 500 and self._can_fallback(model, target_model):
                     # Ex. « model requires more system memory » : le modèle fine-tuné ne tient pas en mémoire
                     return self._fallback_to_default(messages, target_model, f"erreur serveur HTTP {resp.status_code}",
-                                                     temperature, top_p, max_tokens)
+                                                     temperature, top_p, max_tokens, num_ctx)
                 elif resp.status_code != 200:
                     raise LLMError(
                         f"Erreur du serveur Ollama (HTTP {resp.status_code}) : {resp.text}",
@@ -472,7 +508,7 @@ class OllamaClient:
             logger.error(f"Délai d'attente dépassé ({self.timeout}s) pour Ollama : {exc}")
             if self._can_fallback(model, target_model):
                 return self._fallback_to_default(messages, target_model, f"délai dépassé ({self.timeout}s)",
-                                                 temperature, top_p, max_tokens)
+                                                 temperature, top_p, max_tokens, num_ctx)
             raise LLMTimeoutError(detail=f"Temps dépassé ({self.timeout}s)")
 
     def _think_option(self) -> Dict[str, Any]:
@@ -492,10 +528,11 @@ class OllamaClient:
         return (explicit_model is None and target_model != self.default_model
                 and settings.llm_finetuned_fallback_to_default)
 
-    def _fallback_to_default(self, messages, failed_model: str, reason: str, temperature, top_p, max_tokens):
+    def _fallback_to_default(self, messages, failed_model: str, reason: str, temperature, top_p, max_tokens,
+                             num_ctx=None):
         logger.warning(f"Modèle '{failed_model}' : {reason}. Repli sur le modèle par défaut '{self.default_model}'.")
         result = self.chat_completion(messages, model=self.default_model, temperature=temperature, top_p=top_p,
-                                      max_tokens=max_tokens)
+                                      max_tokens=max_tokens, num_ctx=num_ctx)
         result["fallback_from_model"] = failed_model
         result["fallback_reason"] = reason
         return result
@@ -507,6 +544,7 @@ class OllamaClient:
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
         max_tokens: Optional[int] = None,
+        num_ctx: Optional[int] = None,
     ) -> Iterator[Dict[str, Any]]:
         """Variante en flux de chat_completion (affichage progressif) : mêmes options, mêmes erreurs, même repli.
         Produit des {"delta": str} puis un dernier {"done": True, "model", "latency_ms", "ttft_ms", "eval_count"}.
@@ -522,6 +560,7 @@ class OllamaClient:
                 "temperature": temperature if temperature is not None else self.temperature,
                 "top_p": top_p if top_p is not None else self.top_p,
                 "num_predict": max_tokens or self.max_tokens,
+                **({"num_ctx": num_ctx} if num_ctx else {}),
             },
             **({"keep_alive": settings.ollama_keep_alive} if settings.ollama_keep_alive else {}),
         }
@@ -535,7 +574,7 @@ class OllamaClient:
                     if resp.status_code == 400 and "think" in payload and self._think_rejected(
                             400, resp.read().decode("utf-8", errors="replace")):
                         yield from self.chat_stream(messages, model=model, temperature=temperature, top_p=top_p,
-                                                    max_tokens=max_tokens)
+                                                    max_tokens=max_tokens, num_ctx=num_ctx)
                         return
                     if resp.status_code == 404:
                         if self._can_fallback(model, target_model):
@@ -587,7 +626,7 @@ class OllamaClient:
 
         logger.warning(f"Modèle '{target_model}' : {fallback_reason}. Repli sur le modèle par défaut '{self.default_model}'.")
         for event in self.chat_stream(messages, model=self.default_model, temperature=temperature, top_p=top_p,
-                                      max_tokens=max_tokens):
+                                      max_tokens=max_tokens, num_ctx=num_ctx):
             if event.get("done"):
                 event["fallback_from_model"] = target_model
                 event["fallback_reason"] = fallback_reason
@@ -896,7 +935,7 @@ class SmartCampusLLMConnector:
 
         # 4. Appel Ollama avec gestion des pannes et fallback automatique
         try:
-            res = self.client.chat_completion(messages=plan.messages, max_tokens=plan.max_tokens)
+            res = self.client.chat_completion(messages=plan.messages, max_tokens=plan.max_tokens, num_ctx=plan.num_ctx)
             content = res.get("content", "").strip()
             if content:
                 # Conformité : sigles IIT/ISB, montants vérifiés, réserve obligatoire pour toute question financière
@@ -971,8 +1010,13 @@ class SmartCampusLLMConnector:
             logger.info(f"Question vague ({a.intents}, {a.language}) : demande de précision sans appel au modèle.")
             return _ReplyPlan([], history, grounding=None, clarification=nlu.clarification_reply(a), analysis=a)
         docs = nlu.select_documents(idx, a)
+        if not docs and db is not None:
+            # Recherche lexicale sans résultat (paraphrase, vocabulaire absent des fiches) : recherche sémantique
+            # dans la base vectorielle des documents officiels (SA-46)
+            docs = semantic_documents(db, query, idx)
         compact = self._compact_prompt() and system_prompt is None
         if compact:
+            history = _fit_history(history, docs, settings.llm_compact_num_ctx, settings.llm_compact_max_tokens)
             context = nlu.format_context(docs)
             sys_text = nlu.compact_system_message(context)
         else:
@@ -981,12 +1025,19 @@ class SmartCampusLLMConnector:
         user_content = query
         if a.resolved_from_history:
             user_content = f"{query}\n\n(Précision : la question porte sur {nlu.resolved_question(a, idx)}.)"
+        elif nlu.multi_programme_note(a, idx):
+            user_content = f"{query}\n\n(Précision : {nlu.multi_programme_note(a, idx)}.)"
         grounding = "\n".join([sys_text, query] + [m.get("content", "") for m in history])
         return _ReplyPlan(_chat(sys_text, history, user_content), history, grounding=grounding, analysis=a,
-                          max_tokens=settings.llm_compact_max_tokens if compact else None)
+                          max_tokens=settings.llm_compact_max_tokens if compact else None,
+                          num_ctx=settings.llm_compact_num_ctx if compact else None, docs=docs)
 
     def _finalize(self, query: str, text: str, plan: Optional["_ReplyPlan"]) -> str:
         """Contrôles de sortie : sigles IIT/ISB, montants absents des documents fournis, réserve financière."""
+        if plan is not None and plan.analysis is not None and plan.docs:
+            text, added = nlu.complete_missing_intents(text, plan.analysis, plan.docs)
+            if added:
+                logger.info(f"Réponse complétée à partir des documents officiels : {added}")
         text, fixed = nlu.fix_acronyms(text)
         if fixed:
             logger.warning(f"Développement erroné de {fixed} corrigé dans la réponse du modèle.")
@@ -994,6 +1045,13 @@ class SmartCampusLLMConnector:
             text, unsupported = nlu.check_amounts(text, plan.grounding)
             if unsupported:
                 logger.warning(f"Montants absents des documents fournis : {unsupported}")
+            text, invented = nlu.check_urls(text, plan.grounding)
+            if invented:
+                logger.warning(f"Liens absents des documents fournis, remplacés : {invented}")
+            if plan.docs:
+                text, foreign = nlu.check_citations(text, plan.docs)
+                if foreign:
+                    logger.warning(f"Documents cités sans avoir été fournis : {foreign}")
         return apply_financial_notice(query, text)
 
     def ask_direct(
@@ -1029,6 +1087,7 @@ class SmartCampusLLMConnector:
                 temperature=temperature,
                 top_p=top_p,
                 max_tokens=max_tokens or plan.max_tokens,
+                num_ctx=plan.num_ctx,
             )
             reply_text = self._finalize(query, res.get("content", "").strip(), plan)
             model_name = res.get("model", model_name)
@@ -1116,7 +1175,8 @@ class SmartCampusLLMConnector:
         ttft_ms = None
         fallback_used = False
         try:
-            for ev in self.client.chat_stream(messages, temperature=temperature, top_p=top_p, max_tokens=max_tokens):
+            for ev in self.client.chat_stream(messages, temperature=temperature, top_p=top_p, max_tokens=max_tokens,
+                                              num_ctx=plan.num_ctx if plan is not None else None):
                 if ev.get("done"):
                     model_name = ev.get("model", model_name)
                     ttft_ms = ev.get("ttft_ms")
@@ -1172,6 +1232,36 @@ class _ReplyPlan:
     clarification: Optional[str] = None
     analysis: Optional[Any] = None
     max_tokens: Optional[int] = None
+    num_ctx: Optional[int] = None
+    docs: List[Dict[str, Any]] = field(default_factory=list)
+
+
+def _estimate_tokens(text: str) -> int:
+    """Estimation prudente (graphie arabe et Arabizi : peu de caractères par jeton)."""
+    return int(len(text) / 2.5) + 4
+
+
+def _fit_history(history: List[Dict[str, str]], docs: List[Dict[str, Any]], num_ctx: int,
+                 max_tokens: int) -> List[Dict[str, str]]:
+    """Garde les derniers échanges (réponses longues raccourcies) tant que prompt + réponse tiennent dans num_ctx :
+    au-delà, Ollama couperait le début du prompt (règles et documents)."""
+    budget = num_ctx - max_tokens - _estimate_tokens(nlu.COMPACT_SYSTEM_PROMPT + nlu.format_context(docs)) - 120
+    kept: List[Dict[str, str]] = []
+    for m in reversed(history[-6:]):
+        content = m.get("content", "")
+        if m.get("role") == "assistant":
+            # Seul le sujet de la réponse précédente (1re ligne) est rappelé : le modèle recopiait sinon la structure
+            # et les détails de sa réponse précédente sur une autre formation.
+            first = next((ln for ln in content.splitlines() if ln.strip()), "")
+            content = first[:200] + ("…" if len(first) > 200 or len(content) > len(first) else "")
+        cost = _estimate_tokens(content)
+        if cost > budget:
+            break
+        budget -= cost
+        kept.insert(0, {"role": m.get("role"), "content": content})
+    if kept and kept[0]["role"] == "assistant":  # un échange commence toujours par l'utilisateur
+        kept = kept[1:]
+    return kept
 
 
 def _chat(system_text: str, history: List[Dict[str, str]], user_content: str) -> List[Dict[str, str]]:

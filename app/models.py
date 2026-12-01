@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import (Boolean, DateTime, Enum, ForeignKey, Integer, Numeric,
+from sqlalchemy import (JSON, Boolean, DateTime, Enum, ForeignKey, Integer, Numeric,
                         String, Text, UniqueConstraint, Uuid, Index)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -374,6 +374,12 @@ class AcademicProfile(Base):
     graduation_institution: Mapped[str] = mapped_column(String(200), default="")
     graduation_year: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str] = mapped_column(Text, default="")
+    # Entretien d'orientation du chatbot (mode étudiant connecté)
+    bac_type: Mapped[str] = mapped_column(String(100), default="")            # obtenu / en cours, tunisien / étranger
+    favorite_subjects: Mapped[str] = mapped_column(Text, default="")
+    career_goals: Mapped[str] = mapped_column(Text, default="")
+    orientation_state: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # réponses brutes, question en attente
+    orientation_completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
@@ -398,6 +404,7 @@ class EquivalenceRequest(Base):
     )
     decision_notes: Mapped[str] = mapped_column(Text, default="")
     reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    pre_analysis: Mapped[dict | None] = mapped_column(JSON, nullable=True)   # pré-analyse indicative (SA-69)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
@@ -570,8 +577,107 @@ class VectorSyncTask(Base):
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Traitement réel des documents officiels (SA-47 à SA-50)
+    official_document_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("official_documents.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
 
     document: Mapped[Document | None] = relationship()
+
+
+class OfficialDocument(Base):
+    """Document officiel publié pour le RAG (SA-40 / SA-41) : fiche de formation, frais, procédure…
+    Le texte extrait (SA-44) est découpé et vectorisé (SA-45 / SA-46) ; content_hash / indexed_hash permettent de
+    détecter les changements à réindexer (SA-48)."""
+    __tablename__ = "official_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    slug: Mapped[str] = mapped_column(String(150), unique=True, index=True)   # identifiant cité : [slug]
+    institution: Mapped[str] = mapped_column(String(20), default="", index=True)   # IIT / ISB
+    doc_type: Mapped[str] = mapped_column(String(50), default="")
+    title: Mapped[str] = mapped_column(String(300), default="")
+    source_url: Mapped[str] = mapped_column(String(500), default="")
+    collected_at: Mapped[str] = mapped_column(String(30), default="")
+    verification_status: Mapped[str] = mapped_column(String(30), default="non_verifie")
+    extraction_status: Mapped[str] = mapped_column(String(30), default="")
+    content: Mapped[str] = mapped_column(Text, default="")
+    # Métadonnées de la fiche utilisées par le chatbot : formation, niveau, langue_formation, credits, duree, contact
+    extra: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    content_hash: Mapped[str] = mapped_column(String(64), default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    position: Mapped[int] = mapped_column(Integer, default=0)        # ordre du corpus
+    is_published: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Fichier source déposé (SA-42)
+    original_filename: Mapped[str] = mapped_column(String(255), default="")
+    file_path: Mapped[str] = mapped_column(String(500), default="")
+    mime_type: Mapped[str] = mapped_column(String(100), default="")
+    file_size: Mapped[int] = mapped_column(Integer, default=0)
+    # État de l'index vectoriel
+    indexed_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    indexed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    chunks: Mapped[list["DocumentChunk"]] = relationship(
+        back_populates="document", cascade="all, delete-orphan", order_by="DocumentChunk.chunk_index"
+    )
+
+
+class DocumentChunk(Base):
+    """Base vectorielle (SA-46) : un extrait de document officiel et son embedding."""
+    __tablename__ = "document_chunks"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    official_document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("official_documents.id", ondelete="CASCADE"), index=True
+    )
+    chunk_index: Mapped[int] = mapped_column(Integer, default=0)
+    text: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[list] = mapped_column(JSON)
+    embedding_model: Mapped[str] = mapped_column(String(100), default="")
+    dimensions: Mapped[int] = mapped_column(Integer, default=0)
+    content_hash: Mapped[str] = mapped_column(String(64), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    document: Mapped[OfficialDocument] = relationship(back_populates="chunks")
+
+
+class InterviewSlot(Base):
+    """Créneau d'entretien ouvert par le responsable des entretiens et réservable par le candidat (SA-73)."""
+    __tablename__ = "interview_slots"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    duration_minutes: Mapped[int] = mapped_column(Integer, default=30)
+    interview_type: Mapped[InterviewType] = mapped_column(
+        Enum(InterviewType, name="interview_type", native_enum=True, create_type=False,
+             values_callable=lambda obj: [e.value for e in obj]),
+        default=InterviewType.en_ligne
+    )
+    location_or_link: Mapped[str] = mapped_column(String(300), default="")
+    institution: Mapped[str | None] = mapped_column(String(20), nullable=True)   # IIT / ISB / tous
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    booked_application_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("applications.id", ondelete="SET NULL"), nullable=True, unique=True
+    )
+    booked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CompetenceAssessment(Base):
+    """Entretien intelligent de compétences du chatbot et rapport généré (SA-77)."""
+    __tablename__ = "competence_assessments"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(20), default="in_progress", index=True)  # in_progress / completed
+    state: Mapped[dict | None] = mapped_column(JSON, nullable=True)     # questions, réponses, scores
+    report: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class SyncLog(Base):

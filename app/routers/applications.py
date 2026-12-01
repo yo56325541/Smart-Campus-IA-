@@ -35,6 +35,7 @@ from ..models import (
 from ..schemas import (
     AcademicProfileIn,
     AcademicProfileOut,
+    OrientationStatusOut,
     ApplicationIn,
     ApplicationOut,
     ApplicationStatusUpdate,
@@ -479,6 +480,16 @@ def get_my_academic_profile(
     return prof
 
 
+@router.get("/users/me/orientation", response_model=OrientationStatusOut)
+def get_my_orientation(
+    user: User = Depends(require_candidat),
+    db: Session = Depends(get_db)
+):
+    """Avancement de l'entretien d'orientation du chatbot et licences recommandées (slugs)."""
+    from .. import orientation
+    return orientation.status(db, user)
+
+
 @router.post("/users/me/academic-profile", response_model=AcademicProfileOut)
 def upsert_my_academic_profile(
     body: AcademicProfileIn,
@@ -519,6 +530,9 @@ def create_equivalence_request(
         requested_level=body.requested_level.strip(),
         status=EquivalenceStatus.pending
     )
+    # SA-69 : pré-analyse indicative jointe à la demande (aide au responsable académique, jamais une décision)
+    from ..equivalence_analysis import analyze
+    eq.pre_analysis = analyze(prog, eq.source_diploma, eq.source_institution, eq.source_country, eq.requested_level)
     db.add(eq)
     db.commit()
     db.refresh(eq)

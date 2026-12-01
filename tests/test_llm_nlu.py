@@ -217,3 +217,113 @@ def test_corpus_index_covers_all_documents():
     idx = nlu.CorpusIndex(get_rag_corpus())
     assert len(idx.docs) == len(get_rag_corpus()) and all(idx.aliases[d] for d in idx.docs
                                                           if idx.docs[d].get("formation"))
+
+
+# ---------------------------------------------------------------------------
+# 5. Conversation réelle signalée (2026-11-29) : fautes, suivi sans formation, intentions multiples
+# ---------------------------------------------------------------------------
+INFO_TURN = [{"role": "user", "content": "je veux choisir icence info"},
+             {"role": "assistant", "content": "7asb el document officiel `[licence-informatique-presentation-generale-iit]` "
+                                              "(IIT) : Prérequis : Bac Math, Sciences, Info, Économie & Gestion, Technique."}]
+
+
+def test_typos_on_programme_names_are_corrected():
+    idx = nlu_index()
+    assert idx.correct_typos("icence info") == "licence info"
+    assert idx.correct_typos("infomatique") == "informatique"
+    assert idx.correct_typos("je veux des informations") == "je veux des informations"  # mot courant protégé
+
+
+def test_two_programmes_named_in_one_message_are_both_kept():
+    assert _a("prepa ? je veux icence info").anchors == ["licence-informatique-presentation-generale-iit",
+                                                        "cycle-preparatoire-iit"]
+    assert nlu_index().find_anchors("cycle ingenieur informatique") == ["ingenierie-genie-informatique-iit"]
+
+
+def test_follow_up_with_intents_uses_programme_from_history():
+    a = _a("fiha khidma mba3d w chnou tarifs", INFO_TURN)
+    assert set(a.intents) == {"frais", "debouches"} and a.resolved_from_history
+    assert a.history_anchors == ["licence-informatique-presentation-generale-iit"]  # pas « Business Economics »
+    docs = [d["document_id"] for d in nlu.select_documents(nlu_index(), a)]
+    assert docs[0] == "licence-informatique-presentation-generale-iit"
+    assert "licence-big-data-iit" in docs and not any("isb" in d for d in docs)  # débouchés dans les parcours
+
+
+def test_off_topic_follow_up_is_not_attached_to_history():
+    assert not _a("chkoun reb7 el match lbare7 ?", INFO_TURN).resolved_from_history
+
+
+def test_missing_intent_is_completed_from_official_documents(fake_llm):
+    fake_llm["reply"] = "Frais : 667 DT / 9 mois (soit 6003 DT de scolarité) + 800 DT droit d'inscription."
+    out = llm_connector.ask_direct("fiha khidma mba3d w chnou tarifs", conversation_history=INFO_TURN)["response"]
+    assert "Débouchés (extraits des fiches officielles)" in out and "Data Scientist" in out
+    assert "[licence-big-data-iit]" in out and "Vérification automatique" not in out
+
+
+def test_compact_prompt_uses_small_context_and_trims_history(fake_llm, finetuned_active):
+    long_history = []
+    for i in range(6):
+        long_history += [{"role": "user", "content": f"question {i} sur la licence informatique"},
+                         {"role": "assistant", "content": "x" * 3000}]
+    llm_connector.ask_direct("Quels sont les frais de la licence mécatronique à l'IIT ?", conversation_history=long_history)
+    call = fake_llm["calls"][-1]
+    assert call["options"]["num_ctx"] == settings.llm_compact_num_ctx
+    total_chars = sum(len(m["content"]) for m in call["messages"])
+    assert total_chars / 2.5 + settings.llm_compact_max_tokens < settings.llm_compact_num_ctx
+    assert call["messages"][1]["role"] == "user"  # l'historique gardé commence par l'utilisateur
+
+
+def test_wanted_programme_comes_first_and_drives_follow_up(fake_llm):
+    a = _a("prepa ? je veux icence info")
+    assert a.anchors[0] == "licence-informatique-presentation-generale-iit" and a.wanted == [a.anchors[0]]
+    llm_connector.ask_direct("prepa ? je veux icence info")
+    assert "formation souhaitée par l'utilisateur : Licence en Informatique" in fake_llm["calls"][-1]["messages"][-1]["content"]
+    # Le bot a répondu sur la prépa : la question suivante porte quand même sur ce que l'utilisateur veut
+    hist = [{"role": "user", "content": "prepa ? je veux icence info"},
+            {"role": "assistant", "content": "7asb el document officiel `[cycle-preparatoire-iit]` (IIT) ..."}]
+    assert _a("fiha khidma mba3d w chnou tarifs", hist).history_anchors == ["licence-informatique-presentation-generale-iit"]
+
+
+def test_requested_point_missing_from_documents_is_stated(fake_llm):
+    fake_llm["reply"] = "Frais : 556 DT / 9 mois (national), 234 € / 9 mois (international)."
+    hist = [{"role": "user", "content": "parle-moi de la prepa"}]
+    out = llm_connector.ask_direct("fiha khidma mba3d w chnou tarifs", conversation_history=hist)["response"]
+    assert "**Débouchés** : non précisés dans les documents officiels" in out
+
+
+def test_citation_of_unprovided_document_is_flagged(fake_llm):
+    fake_llm["reply"] = ("Licence `[licence-informatique-presentation-generale-iit]` : Prérequis : Bac Math.\n"
+                         "Cycle prépa `[cycle-preparatoire-iit]` : Prérequis : Bac Math, Économie & Gestion.")
+    out = llm_connector.ask_direct("je veux choisir icence info")["response"]
+    assert "ne proviennent pas des documents officiels fournis" in out
+    assert "`[cycle-preparatoire-iit]`" in out.split("Vérification automatique")[1]
+    assert "licence-informatique" not in out.split("Vérification automatique")[1]
+
+
+def test_compact_history_keeps_only_topic_of_previous_answers(fake_llm, finetuned_active):
+    hist = [{"role": "user", "content": "prepa ?"},
+            {"role": "assistant", "content": "7asb el document officiel `[cycle-preparatoire-iit]` (IIT) 3la **Prépa** :\n\n"
+                                             "- Prérequis : bac scientifique.\n\nContact : ..."}]
+    llm_connector.ask_direct("je veux choisir icence info", conversation_history=hist)
+    sent = fake_llm["calls"][-1]["messages"]
+    assert sent[2]["role"] == "assistant" and "Prérequis" not in sent[2]["content"]
+    assert sent[2]["content"].startswith("7asb el document officiel `[cycle-preparatoire-iit]`")
+
+
+def test_euro_amounts_are_checked():
+    """« 1500 €/an » : le symbole € suivi d'un « / » échappait au contrôle des montants."""
+    assert nlu.amounts_in("Frais : 1500 €/an") == {"1500"}
+    assert nlu.amounts_in("234 € / 9 mois") == {"234"}
+    text, unsupported = nlu.check_amounts("Frais de scolarité indicatifs : 1500 €/an.", "Aucun montant ici.")
+    assert unsupported == ["1500"] and "1500" in text.split("\n\n", 1)[1]
+
+
+def test_invented_urls_are_replaced():
+    """Un document sans adresse : le modèle avait inventé « https://iit.tn/test/procedure-et-frais-dinscription/ »."""
+    grounding = "Doc [licence-x-iit] (https://iit.tn/licences/) : Frais 600 DT."
+    text = ("Source : https://iit.tn/test/procedure-et-frais-dinscription/ — voir aussi https://iit.tn/licences/. "
+            "Contact : https://isb.tn/ ou https://exemple-invente.com/page.")
+    out, invented = nlu.check_urls(text, grounding)
+    assert "https://iit.tn/test" not in out and "Source : https://iit.tn/ —" in out
+    assert "https://iit.tn/licences/." in out and "https://isb.tn/" in out
+    assert "(lien non disponible)." in out and len(invented) == 2

@@ -17,6 +17,10 @@ os.environ["REGISTER_IP_MAX_ATTEMPTS"] = "10"
 os.environ["REGISTER_WINDOW_SECONDS"] = "900"
 # Les tests vérifient le modèle par défaut (OLLAMA_MODEL) : indépendants du choix fait dans le .env local
 os.environ["LLM_MODEL_CHOICE"] = "default"
+# Fichiers déposés pendant les tests : dossier temporaire, jamais le dossier storage/ du projet
+import tempfile
+os.environ["STORAGE_DIR"] = tempfile.mkdtemp(prefix="smartcampus-test-storage-")
+os.environ["EMBEDDING_BACKEND"] = "local"
 
 import pytest
 from fastapi.testclient import TestClient

@@ -461,8 +461,27 @@ class AcademicProfileIn(BaseModel):
 class AcademicProfileOut(ORM, AcademicProfileIn):
     id: uuid.UUID
     user_id: uuid.UUID
+    # Renseignés par l'entretien d'orientation du chatbot (lecture seule ici)
+    bac_type: str = ""
+    favorite_subjects: str = ""
+    career_goals: str = ""
+    orientation_completed_at: Optional[datetime] = None
     created_at: datetime
     updated_at: datetime
+
+
+class OrientationStatusOut(BaseModel):
+    completed: bool
+    answered: int
+    total: int
+    pending_step: Optional[str] = None
+    recommendations: list[str] = []
+
+
+class OrientationStartOut(BaseModel):
+    mode: str                                   # "student" | "visitor"
+    message: Optional[MessageOut] = None        # question posée maintenant (None si déjà posée ou profil complet)
+    status: Optional[OrientationStatusOut] = None
 
 
 class EquivalenceIn(BaseModel):
@@ -489,6 +508,7 @@ class EquivalenceOut(ORM):
     status: EquivalenceStatus
     decision_notes: str
     reviewed_by: Optional[uuid.UUID]
+    pre_analysis: Optional[Dict[str, Any]] = None
     created_at: datetime
     updated_at: datetime
 
@@ -663,3 +683,161 @@ class DashboardStatsOut(BaseModel):
     pending_or_abandoned_dossiers_count: int
 
 
+
+
+# ---------- Documents officiels, base vectorielle (SA-40 à SA-50) ----------
+_SLUG_RE = r"^[a-z0-9][a-z0-9-]{1,148}[a-z0-9]$"
+
+
+class OfficialDocumentIn(BaseModel):
+    slug: str = Field(pattern=_SLUG_RE, description="Identifiant cité par le chatbot, ex. licence-informatique-iit")
+    title: str = Field(min_length=2, max_length=300)
+    institution: str = Field(default="", max_length=20)
+    doc_type: str = Field(default="programme", max_length=50)
+    source_url: str = Field(default="", max_length=500)
+    collected_at: str = Field(default="", max_length=30)
+    verification_status: str = Field(default="non_verifie", pattern=r"^(non_verifie|verifie)$")
+    content: str = Field(min_length=20, max_length=200_000)
+    extra: Optional[Dict[str, Any]] = Field(default=None, description="formation, niveau, langue_formation, duree…")
+    is_published: bool = True
+
+
+class OfficialDocumentUpdate(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=2, max_length=300)
+    institution: Optional[str] = Field(default=None, max_length=20)
+    doc_type: Optional[str] = Field(default=None, max_length=50)
+    source_url: Optional[str] = Field(default=None, max_length=500)
+    collected_at: Optional[str] = Field(default=None, max_length=30)
+    verification_status: Optional[str] = Field(default=None, pattern=r"^(non_verifie|verifie)$")
+    content: Optional[str] = Field(default=None, min_length=20, max_length=200_000)
+    extra: Optional[Dict[str, Any]] = None
+
+
+class OfficialDocumentOut(ORM):
+    id: uuid.UUID
+    slug: str
+    title: str
+    institution: str
+    doc_type: str
+    source_url: str
+    collected_at: str
+    verification_status: str
+    extraction_status: str
+    content: str
+    extra: Optional[Dict[str, Any]] = None
+    content_hash: str
+    version: int
+    is_published: bool
+    deleted_at: Optional[datetime]
+    original_filename: str
+    mime_type: str
+    file_size: int
+    indexed_hash: Optional[str]
+    indexed_at: Optional[datetime]
+    created_at: datetime
+    updated_at: datetime
+    is_indexed: bool = False
+
+    @model_validator(mode="after")
+    def _indexed(self):
+        self.is_indexed = bool(self.indexed_hash) and self.indexed_hash == self.content_hash
+        return self
+
+
+class DocumentChunkOut(ORM):
+    chunk_index: int
+    text: str
+    embedding_model: str
+    dimensions: int
+
+
+class SemanticHitOut(BaseModel):
+    slug: str
+    institution: str
+    chunk_index: int
+    text: str
+    score: float
+    verification_status: str
+    source_url: str
+
+
+class VectorSyncStatusOut(BaseModel):
+    embedding_model: str
+    documents: int
+    published: int
+    indexed: int
+    chunks: int
+    pending_changes: List[Dict[str, str]]
+    tasks: Dict[str, int]
+
+
+class VectorSyncRunOut(BaseModel):
+    detected: int
+    processed: int
+    indexed: int
+    removed: int
+    skipped: int
+    failed: int
+    chunks: int
+    errors: List[str]
+
+
+# ---------- Créneaux d'entretien réservables (SA-73) ----------
+class InterviewSlotIn(BaseModel):
+    starts_at: datetime
+    duration_minutes: int = Field(default=30, ge=10, le=180)
+    interview_type: InterviewType = InterviewType.en_ligne
+    location_or_link: str = Field(default="", max_length=300)
+    institution: Optional[Institution] = None
+
+
+class InterviewSlotBatchIn(BaseModel):
+    slots: List[InterviewSlotIn] = Field(min_length=1, max_length=100)
+
+
+class InterviewSlotOut(ORM):
+    id: uuid.UUID
+    starts_at: datetime
+    duration_minutes: int
+    interview_type: InterviewType
+    location_or_link: str
+    institution: Optional[str]
+    booked_application_id: Optional[uuid.UUID] = None
+    booked_at: Optional[datetime] = None
+    created_at: datetime
+
+
+class InterviewBookingIn(BaseModel):
+    slot_id: uuid.UUID
+
+
+# ---------- Pré-analyse des équivalences (SA-69) ----------
+class EquivalencePreAnalysisIn(BaseModel):
+    target_program_id: uuid.UUID
+    source_diploma: str = Field(min_length=2, max_length=200)
+    source_institution: str = Field(default="", max_length=200)
+    source_country: str = Field(default="Tunisie", max_length=100)
+    requested_level: str = Field(min_length=1, max_length=50)
+
+
+class EquivalencePreAnalysisOut(BaseModel):
+    verdict: str                     # favorable / a_examiner / defavorable (indicatif)
+    score: int
+    expected_level: Optional[str]
+    requested_level: Optional[str]
+    reasons: List[str]
+    checks: List[str]
+    disclaimer: str
+
+
+# ---------- Entretien de compétences (SA-77) ----------
+class CompetenceAnswerIn(BaseModel):
+    answer: str = Field(min_length=1, max_length=2000)
+
+
+class CompetenceTurnOut(BaseModel):
+    status: str
+    message: str
+    question_index: Optional[int] = None
+    total_questions: Optional[int] = None
+    report: Optional[Dict[str, Any]] = None

@@ -12,6 +12,7 @@ import {
   getDashboardStats,
   getMessages,
   sendMessage,
+  startOrientation,
   submitApplication,
   getMyApplication,
   getMyApplications,
@@ -100,6 +101,32 @@ describe("visitor, conversation and authentication API", () => {
       expect(headers.get("X-Session-Token")).toBeNull();
       expect(headers.get("Authorization")).toBe("Bearer candidate-token");
     }
+  });
+
+  it("starts the orientation interview with the candidate credentials", async () => {
+    const body = {
+      mode: "student",
+      message: {
+        id: "m1",
+        conversation_id: "conv/1",
+        role: "assistant",
+        content: "Bienvenue",
+        created_at: "2026-11-30T10:00:00Z",
+      },
+      status: { completed: false, answered: 0, total: 7, pending_step: "bac_type", recommendations: [] },
+    };
+    fetchMock.mockResolvedValue(new Response(JSON.stringify(body), { status: 200 }));
+
+    const result = await startOrientation("conv/1", "session-1", "jwt-1");
+
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(String(url)).toContain("/conversations/conv%2F1/orientation/start");
+    expect(options?.method).toBe("POST");
+    const headers = new Headers(options?.headers);
+    expect(headers.get("Authorization")).toBe("Bearer jwt-1");
+    expect(headers.get("X-Session-Token")).toBe("session-1");
+    expect(result.mode).toBe("student");
+    expect(result.message?.content).toBe("Bienvenue");
   });
 
   it("creates conversations with the backend title and session header", async () => {
@@ -355,5 +382,57 @@ describe("visitor, conversation and authentication API", () => {
     expect(patchOptions?.body).toBe(JSON.stringify({ status: "accepted" }));
     const [statsUrl] = fetchMock.mock.calls[3];
     expect(String(statsUrl)).toBe("http://127.0.0.1:8000/dashboard/stats?institution=IIT");
+  });
+});
+
+describe("streaming des réponses de l'assistant", () => {
+  it("découpe les événements SSE, y compris coupés entre deux lectures", async () => {
+    const { parseSseEvents } = await import("./campus");
+    const first = parseSseEvents('event: token\ndata: {"content":"Bon"}\n\nevent: tok');
+    expect(first.events).toEqual([{ event: "token", data: '{"content":"Bon"}' }]);
+    const second = parseSseEvents(first.rest + 'en\ndata: {"content":"jour"}\n\n');
+    expect(second.events).toEqual([{ event: "token", data: '{"content":"jour"}' }]);
+    expect(second.rest).toBe("");
+  });
+
+  it("transmet les morceaux puis renvoie les messages enregistrés", async () => {
+    const { sendMessageStream } = await import("./campus");
+    const user = { id: "u1", conversation_id: "c1", role: "user", content: "9adech ?", created_at: "2026-11-29" };
+    const assistant = { ...user, id: "a1", role: "assistant", content: "Réponse finale" };
+    const sse = [
+      `event: user_message\ndata: ${JSON.stringify(user)}\n\n`,
+      'event: token\ndata: {"content":"Répo"}\n\n',
+      'event: token\ndata: {"content":"nse"}\n\n',
+      `event: done\ndata: ${JSON.stringify({ response: "Réponse finale", assistant_message: assistant })}\n\n`,
+    ];
+    const body = new ReadableStream({
+      start(controller) {
+        const enc = new TextEncoder();
+        // un événement coupé en deux lectures
+        controller.enqueue(enc.encode(sse[0] + sse[1].slice(0, 10)));
+        controller.enqueue(enc.encode(sse[1].slice(10) + sse[2] + sse[3]));
+        controller.close();
+      },
+    });
+    const fetchStream = vi.fn<typeof fetch>().mockResolvedValue(new Response(body, { status: 200 }));
+    vi.stubGlobal("fetch", fetchStream);
+    const chunks: string[] = [];
+    const reply = await sendMessageStream("c1", "9adech ?", "tok", undefined, {
+      onToken: (c) => chunks.push(c),
+    });
+    expect(chunks).toEqual(["Répo", "nse"]);
+    expect(reply.assistant_message.content).toBe("Réponse finale");
+    const [url, init] = fetchStream.mock.calls[0];
+    expect(String(url)).toContain("/conversations/c1/messages/stream");
+    expect(new Headers(init?.headers).get("X-Session-Token")).toBe("tok");
+    vi.unstubAllGlobals();
+  });
+
+  it("signale une erreur envoyée par le flux", async () => {
+    const { sendMessageStream } = await import("./campus");
+    const body = new Response('event: error\ndata: {"message":"Ollama indisponible","status_code":503}\n\n').body;
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(new Response(body, { status: 200 })));
+    await expect(sendMessageStream("c1", "x", "tok", undefined)).rejects.toThrow("Ollama indisponible");
+    vi.unstubAllGlobals();
   });
 });

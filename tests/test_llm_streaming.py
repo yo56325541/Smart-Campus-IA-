@@ -92,11 +92,13 @@ def test_conversation_stream_endpoint_persists_messages(c):
     kinds = [e for e, _ in events]
     assert kinds[0] == "user_message" and kinds[-1] == "done" and "token" in kinds
     done = events[-1][1]
-    assert done["response"] == "Bonjour, voici la réponse."
+    # Mode visiteur : réponse du modèle, puis courte invitation à créer un compte
+    assert done["response"].startswith("Bonjour, voici la réponse.")
+    assert "Crée ton compte" in done["response"]
     assert done["assistant_message"]["content"] == done["response"]
     msgs = c.get(f"/conversations/{conv_id}/messages", headers=H(session=sess)).json()
     assert [m["role"] for m in msgs] == ["user", "assistant"]
-    assert msgs[1]["content"] == "Bonjour, voici la réponse."
+    assert msgs[1]["content"] == done["response"]
 
 
 def test_conversation_stream_rejects_foreign_conversation(c):

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Scale } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { PreAnalysis } from "@/components/candidate/PreAnalysis";
 import { useCampus } from "@/components/providers/CampusProvider";
 import { Alert } from "@/components/ui/Alert";
 import { Badge } from "@/components/ui/Badge";
@@ -109,6 +110,7 @@ export default function StaffEquivalencesPage() {
               </div>
               <Badge variant={equivalenceVariant[item.status]}>{equivalenceStatusLabels[item.status]}</Badge>
             </div>
+            {item.pre_analysis && <PreAnalysis analysis={item.pre_analysis} />}
             {item.decision_notes && (
               <p className="mt-3 whitespace-pre-wrap text-sm text-navy-800">{item.decision_notes}</p>
             )}

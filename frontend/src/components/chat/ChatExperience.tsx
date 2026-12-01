@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Plus,
   Send,
+  UserPlus,
   UserRound,
 } from "lucide-react";
 import { useCampus } from "@/components/providers/CampusProvider";
@@ -20,8 +21,10 @@ import {
   getConversation,
   getConversations,
   getMessages,
-  sendMessage,
+  sendMessageStream,
+  startOrientation,
 } from "@/lib/api/campus";
+import MessageMarkdown from "@/components/chat/MessageMarkdown";
 import type { ConversationOut, MessageOut } from "@/lib/types";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -57,6 +60,8 @@ export default function ChatExperience() {
   // Le personnel (admin, direction, responsables) utilise le chat en mode visiteur.
   const user = rawUser?.role === "candidat" ? rawUser : null;
   const accessToken = user ? rawAccessToken : null;
+  // Mode étudiant (candidat connecté) : entretien d'orientation ; sinon mode visiteur.
+  const isStudent = Boolean(user);
 
   const [conversations, setConversations] = useState<ConversationOut[]>([]);
   const [listScope, setListScope] = useState<string | null>(null);
@@ -75,6 +80,7 @@ export default function ChatExperience() {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [inaccessibleNotice, setInaccessibleNotice] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const returnTo = useMemo(
@@ -163,9 +169,19 @@ export default function ChatExperience() {
     const requestKey = `${conversationScope}:${conversationId}`;
     let active = true;
 
+    // Mode étudiant : le Backend pose d'abord la question d'orientation en attente (idempotent),
+    // puis l'historique est relu, qu'elle vienne de cet appel ou d'un appel concurrent.
+    const orientationReady = isStudent
+      ? startOrientation(conversationId, sessionToken, accessToken ?? undefined).catch(
+          () => null, // l'entretien reprendra au prochain message : la conversation reste utilisable
+        )
+      : Promise.resolve(null);
+
     Promise.all([
       getConversation(conversationId, sessionToken, accessToken ?? undefined),
-      getMessages(conversationId, sessionToken, accessToken ?? undefined),
+      orientationReady.then(() =>
+        getMessages(conversationId, sessionToken, accessToken ?? undefined),
+      ),
     ])
       .then(([conversation, history]) => {
         if (!active) return;
@@ -180,12 +196,15 @@ export default function ChatExperience() {
         if (!active) return;
         setActiveConversation(null);
         setActiveDetailKey(null);
+        if (error instanceof CampusApiError && error.status === 404) {
+          // Lien vers une conversation d'une autre session ou d'un compte : retour à un chat vierge,
+          // avec une simple information (aucune conversation d'un tiers n'est jamais affichée).
+          setInaccessibleNotice(conversationId);
+          router.replace("/chat");
+          return;
+        }
         setDetailErrorKey(requestKey);
-        setDetailError(
-          error instanceof CampusApiError && error.status === 404
-            ? "Cette conversation n’est pas accessible avec le compte actuel."
-            : getErrorMessage(error),
-        );
+        setDetailError(getErrorMessage(error));
       });
     return () => {
       active = false;
@@ -195,7 +214,9 @@ export default function ChatExperience() {
     conversationScope,
     conversationId,
     isSessionBlocked,
+    isStudent,
     ready,
+    router,
     sessionToken,
   ]);
 
@@ -235,7 +256,9 @@ export default function ChatExperience() {
     setSendError(null);
     try {
       const token = await ensureSession();
-      let targetId = conversationId;
+      // Conversation de l'URL inaccessible (ex. appartient à un compte après déconnexion) :
+      // le message démarre une nouvelle conversation au lieu d'échouer.
+      let targetId = displayedDetailError ? null : conversationId;
       if (!targetId) {
         const conversation = await createConversation(
           "",
@@ -244,11 +267,15 @@ export default function ChatExperience() {
         );
         targetId = conversation.id;
         const ownerScope = user ? `user:${user.id}` : `session:${token}`;
+        // Mode étudiant : la conversation s'ouvre sur la première question d'orientation.
+        const opening = user
+          ? await getMessages(conversation.id, token, accessToken ?? undefined).catch(() => [])
+          : [];
         setConversations((current) => [conversation, ...current]);
         setActiveConversation(conversation);
         setActiveDetailKey(`${ownerScope}:${conversation.id}`);
         setMessagesKey(`${ownerScope}:${conversation.id}`);
-        setMessages([]);
+        setMessages(opening);
         router.push(`/chat?conversation=${encodeURIComponent(conversation.id)}`);
       }
       const optimistic: MessageOut = {
@@ -260,17 +287,35 @@ export default function ChatExperience() {
       };
       setMessages((current) => [...current, optimistic]);
       setDraft("");
-      const reply = await sendMessage(
-        targetId,
-        content,
-        token,
-        accessToken ?? undefined,
-      );
+      // Réponse en flux : un message « en cours » est rempli au fil des morceaux reçus,
+      // puis remplacé par la réponse finale enregistrée (et contrôlée) par le Backend.
+      const streamingId = `pending-assistant-${Date.now()}`;
+      let streamed = "";
+      const reply = await sendMessageStream(targetId, content, token, accessToken ?? undefined, {
+        onToken: (chunk) => {
+          streamed += chunk;
+          const text = streamed;
+          setMessages((current) => {
+            const others = current.filter((item) => item.id !== streamingId);
+            return [
+              ...others,
+              {
+                id: streamingId,
+                conversation_id: targetId,
+                role: "assistant",
+                content: text,
+                created_at: new Date().toISOString(),
+              },
+            ];
+          });
+        },
+      });
       setMessages((current) => {
         const known = new Set([reply.user_message.id, reply.assistant_message.id]);
         return [
           ...current.filter(
-            (item) => item.id !== optimistic.id && !known.has(item.id),
+            (item) =>
+              item.id !== optimistic.id && item.id !== streamingId && !known.has(item.id),
           ),
           reply.user_message,
           reply.assistant_message,
@@ -331,6 +376,12 @@ export default function ChatExperience() {
   const canCreate =
     ready && !isSessionBlocked;
   const visibleMessages = messagesKey === activeDetailKey ? messages : [];
+  // Mode visiteur : l'invitation à créer un compte accompagne la dernière réponse terminée.
+  const lastAnswerId = !isStudent && !sending
+    ? [...visibleMessages]
+        .reverse()
+        .find((item) => item.role === "assistant" && !item.id.startsWith("pending-"))?.id
+    : undefined;
 
   return (
     <div className="container-page py-8 sm:py-10">
@@ -343,8 +394,9 @@ export default function ChatExperience() {
             Votre espace de conversation
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
-            Discutez avec l’assistant d’orientation SmartCampus. Vos échanges
-            de visiteur sont rattachés à votre compte dès votre inscription.
+            {user
+              ? "Mode étudiant : l’assistant vous pose quelques questions sur votre parcours, puis vous recommande les licences adaptées. Vous pouvez aussi lui poser vos questions à tout moment."
+              : "Discutez avec l’assistant d’orientation SmartCampus. Vos échanges de visiteur sont rattachés à votre compte dès votre inscription."}
           </p>
         </div>
         <div className="inline-flex items-center gap-2 self-start rounded-full border border-border bg-white px-3 py-2 text-sm text-navy-700 sm:self-auto">
@@ -353,6 +405,9 @@ export default function ChatExperience() {
               <UserRound className="h-4 w-4 text-turquoise-700" />
               <span className="max-w-48 truncate">
                 {user.full_name || user.email}
+              </span>
+              <span className="rounded-full bg-turquoise-50 px-2 py-0.5 text-xs font-semibold text-turquoise-800">
+                Étudiant
               </span>
             </>
           ) : (
@@ -390,6 +445,38 @@ export default function ChatExperience() {
           La conversation n’a pas été transférée à ce compte. Déconnectez-vous
           puis connectez-vous au compte auquel la session a été rattachée. Aucun
           historique local ne peut remplacer les données du Backend.
+        </Alert>
+      )}
+
+      {inaccessibleNotice && !conversationId && (
+        <Alert
+          variant="info"
+          title="Cette conversation n’est pas disponible ici"
+          className="mb-6"
+        >
+          Le lien ouvert correspond à une conversation d’une autre session ou d’un
+          compte. {user
+            ? "Une nouvelle conversation vous attend ci-dessous."
+            : "Si elle est à vous, connectez-vous pour la retrouver ; sinon, posez simplement votre question ci-dessous."}
+          <div className="mt-3 flex flex-wrap gap-3">
+            {!user && (
+              <Link
+                href={`/login?returnTo=${encodeURIComponent(
+                  `/chat?conversation=${encodeURIComponent(inaccessibleNotice)}`,
+                )}`}
+                className="inline-flex min-h-10 items-center rounded-lg bg-navy-800 px-4 text-sm font-semibold text-white hover:bg-navy-700"
+              >
+                Se connecter
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => setInaccessibleNotice(null)}
+              className="inline-flex min-h-10 items-center rounded-lg border border-navy-300 px-4 text-sm font-semibold text-navy-800 hover:bg-navy-50"
+            >
+              Fermer
+            </button>
+          </div>
         </Alert>
       )}
 
@@ -560,6 +647,19 @@ export default function ChatExperience() {
                 <p className="text-sm leading-relaxed text-text-muted">
                   {displayedDetailError}
                 </p>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                  {user
+                    ? "Écrivez un message pour démarrer une nouvelle conversation."
+                    : "Si elle appartient à votre compte, connectez-vous pour la retrouver. Sinon, écrivez un message pour démarrer une nouvelle conversation."}
+                </p>
+                {!user && (
+                  <Link
+                    href={loginHref}
+                    className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-navy-800 px-4 text-sm font-semibold text-white hover:bg-navy-700"
+                  >
+                    Se connecter
+                  </Link>
+                )}
               </div>
             ) : displayedActiveConversation ? (
               <div
@@ -583,18 +683,34 @@ export default function ChatExperience() {
                         <Bot className="h-4 w-4" />
                       </span>
                     )}
-                    <p
-                      className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                        message.role === "user"
-                          ? "bg-turquoise-500 text-white"
-                          : "bg-navy-50 text-navy-800"
-                      }`}
-                    >
-                      {message.content}
-                    </p>
+                    {message.role === "user" ? (
+                      <p className="max-w-[80%] whitespace-pre-wrap break-words rounded-2xl bg-turquoise-500 px-4 py-2.5 text-sm leading-relaxed text-white">
+                        {message.content}
+                      </p>
+                    ) : (
+                      <div className="flex max-w-[80%] flex-col gap-2">
+                        <div className="break-words rounded-2xl bg-navy-50 px-4 py-2.5 text-sm leading-relaxed text-navy-800">
+                          <MessageMarkdown content={message.content} />
+                        </div>
+                        {message.id === lastAnswerId && (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Link
+                              href={registerHref}
+                              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-navy-800 px-3 text-xs font-semibold text-white hover:bg-navy-700"
+                            >
+                              <UserPlus className="h-4 w-4" />
+                              Créer mon compte
+                            </Link>
+                            <span className="text-xs text-text-muted">
+                              Gratuit · vous pouvez continuer sans compte
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
-                {sending && (
+                {sending && !visibleMessages.some((m) => m.id.startsWith("pending-assistant-")) && (
                   <p
                     className="flex items-center gap-2 text-xs text-text-muted"
                     aria-live="polite"

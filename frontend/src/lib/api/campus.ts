@@ -12,6 +12,7 @@ import type {
   DashboardStatsOut,
   DocumentIn,
   DocumentOut,
+  DocumentType,
   EquivalenceIn,
   EquivalenceOut,
   EquivalenceReviewIn,
@@ -23,6 +24,13 @@ import type {
   LinkOut,
   LoginIn,
   MessageOut,
+  OrientationStartOut,
+  OfficialDocumentOut,
+  VectorSyncStatusOut,
+  VectorSyncRunOut,
+  InterviewSlotOut,
+  EquivalencePreAnalysis,
+  CompetenceTurnOut,
   RegisterIn,
   RoleInfoOut,
   SessionInfo,
@@ -48,6 +56,8 @@ export class CampusApiError extends Error {
 interface RequestOptions {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
+  /** Envoi multipart (dépôt de fichier) : remplace body. */
+  form?: FormData;
   sessionToken?: string;
   accessToken?: string;
 }
@@ -72,7 +82,7 @@ function formatDetail(detail: unknown): string | null {
 
 async function request<T>(path: string, options: RequestOptions = {}) {
   const headers = new Headers();
-  if (options.body !== undefined) {
+  if (options.body !== undefined && !options.form) {
     headers.set("Content-Type", "application/json");
   }
   if (options.sessionToken) {
@@ -87,7 +97,7 @@ async function request<T>(path: string, options: RequestOptions = {}) {
     response = await fetch(new URL(path, API_BASE_URL), {
       method: options.method ?? "GET",
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: options.form ?? (options.body === undefined ? undefined : JSON.stringify(options.body)),
       cache: "no-store",
     });
   } catch {
@@ -186,6 +196,21 @@ export function getMessages(
   );
 }
 
+/**
+ * Mode étudiant : le Backend pose la question d'orientation en attente dans la conversation
+ * (idempotent). Pour un visiteur, il répond `mode: "visitor"` sans aucune question académique.
+ */
+export function startOrientation(
+  conversationId: string,
+  sessionToken: string | undefined,
+  accessToken?: string,
+) {
+  return request<OrientationStartOut>(
+    `/conversations/${encodeURIComponent(conversationId)}/orientation/start`,
+    { method: "POST", sessionToken, accessToken },
+  );
+}
+
 export function sendMessage(
   conversationId: string,
   content: string,
@@ -196,6 +221,109 @@ export function sendMessage(
     `/conversations/${encodeURIComponent(conversationId)}/messages`,
     { method: "POST", body: { content }, sessionToken, accessToken },
   );
+}
+
+export interface StreamHandlers {
+  /** Message de l'utilisateur enregistré par le Backend. */
+  onUserMessage?: (message: MessageOut) => void;
+  /** Morceau de texte de la réponse, au fil de la génération. */
+  onToken?: (chunk: string) => void;
+}
+
+/** Découpe un flux Server-Sent Events en événements { event, data }. */
+export function parseSseEvents(buffer: string): {
+  events: { event: string; data: string }[];
+  rest: string;
+} {
+  const blocks = buffer.replace(/\r\n/g, "\n").split("\n\n");
+  const rest = blocks.pop() ?? "";
+  const events = blocks
+    .map((block) => {
+      let event = "message";
+      const data: string[] = [];
+      for (const line of block.split("\n")) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) data.push(line.slice(5).trimStart());
+      }
+      return { event, data: data.join("\n") };
+    })
+    .filter((item) => item.data);
+  return { events, rest };
+}
+
+/**
+ * Envoie un message et reçoit la réponse en flux (POST /conversations/{id}/messages/stream).
+ * Le texte s'affiche dès les premiers mots ; la réponse finale (contrôlée et enregistrée par le Backend)
+ * remplace ensuite le texte affiché.
+ */
+export async function sendMessageStream(
+  conversationId: string,
+  content: string,
+  sessionToken: string | undefined,
+  accessToken: string | undefined,
+  handlers: StreamHandlers = {},
+): Promise<ChatResponse> {
+  const headers = new Headers({ "Content-Type": "application/json", Accept: "text/event-stream" });
+  if (sessionToken) headers.set("X-Session-Token", sessionToken);
+  if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
+
+  let response: Response;
+  try {
+    response = await fetch(
+      new URL(`/conversations/${encodeURIComponent(conversationId)}/messages/stream`, API_BASE_URL),
+      { method: "POST", headers, body: JSON.stringify({ content }), cache: "no-store" },
+    );
+  } catch {
+    throw new CampusApiError(
+      `Impossible de joindre l’API SmartCampus (${API_BASE_URL}). Vérifiez que le Backend est démarré.`,
+      0,
+    );
+  }
+  if (!response.ok || !response.body) {
+    let detail: string | null = null;
+    try {
+      detail = formatDetail(((await response.json()) as { detail?: unknown }).detail);
+    } catch {
+      detail = null;
+    }
+    throw new CampusApiError(
+      detail ?? `L’API SmartCampus a répondu avec le statut ${response.status}.`,
+      response.status,
+    );
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let userMessage: MessageOut | null = null;
+  let assistantMessage: MessageOut | null = null;
+  for (;;) {
+    const { value, done } = await reader.read();
+    buffer += decoder.decode(value, { stream: !done });
+    const { events, rest } = parseSseEvents(done ? `${buffer}\n\n` : buffer);
+    buffer = rest;
+    for (const { event, data } of events) {
+      const payload = JSON.parse(data) as Record<string, unknown>;
+      if (event === "user_message") {
+        userMessage = payload as unknown as MessageOut;
+        handlers.onUserMessage?.(userMessage);
+      } else if (event === "token") {
+        handlers.onToken?.(String(payload.content ?? ""));
+      } else if (event === "done") {
+        assistantMessage = payload.assistant_message as MessageOut;
+      } else if (event === "error") {
+        throw new CampusApiError(
+          String(payload.message ?? "La génération de la réponse a échoué."),
+          Number(payload.status_code ?? 500),
+        );
+      }
+    }
+    if (done) break;
+  }
+  if (!userMessage || !assistantMessage) {
+    throw new CampusApiError("La réponse de l’assistant est incomplète.", 500);
+  }
+  return { user_message: userMessage, assistant_message: assistantMessage };
 }
 
 // ─── Authentification ─────────────────────────────────────────────────────────
@@ -456,4 +584,97 @@ export function triggerCatalogSync(accessToken: string) {
     method: "POST",
     accessToken,
   });
+}
+
+
+// ─── Documents officiels & base vectorielle (SA-40 à SA-50) ─────────────────
+
+export function getOfficialDocuments(accessToken: string, includeUnpublished = true) {
+  const query = new URLSearchParams({ include_unpublished: String(includeUnpublished), limit: "500" });
+  return request<OfficialDocumentOut[]>(`/official-documents?${query}`, { accessToken });
+}
+
+export function uploadOfficialDocument(form: FormData, accessToken: string) {
+  return request<OfficialDocumentOut>("/official-documents/upload", { method: "POST", form, accessToken });
+}
+
+export function setOfficialDocumentPublished(slug: string, published: boolean, accessToken: string) {
+  return request<OfficialDocumentOut>(
+    `/official-documents/${encodeURIComponent(slug)}/${published ? "publish" : "unpublish"}`,
+    { method: "POST", accessToken },
+  );
+}
+
+export function deleteOfficialDocument(slug: string, accessToken: string) {
+  return request<void>(`/official-documents/${encodeURIComponent(slug)}`, { method: "DELETE", accessToken });
+}
+
+export function getVectorSyncStatus(accessToken: string) {
+  return request<VectorSyncStatusOut>("/admin/vector-sync/status", { accessToken });
+}
+
+export function runVectorSync(accessToken: string) {
+  return request<VectorSyncRunOut>("/admin/vector-sync/run", { method: "POST", accessToken });
+}
+
+// ─── Créneaux d'entretien, dépôt de fichiers (SA-73, SA-42) ──────────────────
+
+export function getInterviewSlots(accessToken: string, institution?: string) {
+  const query = institution ? `?${new URLSearchParams({ institution })}` : "";
+  return request<InterviewSlotOut[]>(`/interview-slots${query}`, { accessToken });
+}
+
+export function bookInterview(applicationId: string, slotId: string, accessToken: string) {
+  return request<InterviewOut>(`/applications/${encodeURIComponent(applicationId)}/interview/book`, {
+    method: "POST",
+    body: { slot_id: slotId },
+    accessToken,
+  });
+}
+
+export function cancelInterview(applicationId: string, accessToken: string) {
+  return request<InterviewOut>(`/applications/${encodeURIComponent(applicationId)}/interview/cancel`, {
+    method: "POST",
+    accessToken,
+  });
+}
+
+export function uploadApplicationFile(
+  applicationId: string,
+  file: File,
+  documentType: DocumentType,
+  accessToken: string,
+) {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("document_type", documentType);
+  return request<DocumentOut>(`/applications/${encodeURIComponent(applicationId)}/documents/upload`, {
+    method: "POST",
+    form,
+    accessToken,
+  });
+}
+
+// ─── Pré-analyse des équivalences, rapport de compétences (SA-69, SA-77) ─────
+
+export function previewEquivalence(body: EquivalenceIn, accessToken: string) {
+  return request<EquivalencePreAnalysis>("/equivalences/pre-analysis", { method: "POST", body, accessToken });
+}
+
+export function getCompetenceReport(accessToken: string) {
+  return request<CompetenceTurnOut>("/users/me/competence-report", { accessToken });
+}
+
+/** Télécharge le fichier d'une pièce (authentifié) et l'ouvre dans un nouvel onglet. */
+export async function openDocumentFile(documentId: string, accessToken: string) {
+  const response = await fetch(new URL(`/documents/${encodeURIComponent(documentId)}/file`, API_BASE_URL), {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    throw new CampusApiError("Fichier indisponible pour ce document.", response.status);
+  }
+  const url = URL.createObjectURL(await response.blob());
+  window.open(url, "_blank", "noopener");
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

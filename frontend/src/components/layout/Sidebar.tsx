@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
+  CalendarPlus,
+  Database,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -71,6 +73,15 @@ export function staffSectionsFor(role: Role): SidebarSection[] {
               },
             ]
           : []),
+        ...(role === "admin" || role === "responsable_entretien"
+          ? [
+              {
+                label: "Créneaux d’entretien",
+                href: "/admin/creneaux",
+                icon: <CalendarPlus className="w-4.5 h-4.5" />,
+              },
+            ]
+          : []),
       ],
     },
   ];
@@ -83,6 +94,11 @@ export function staffSectionsFor(role: Role): SidebarSection[] {
           label: "Formations",
           href: "/admin/programmes",
           icon: <BookOpen className="w-4.5 h-4.5" />,
+        },
+        {
+          label: "Documents officiels",
+          href: "/admin/documents",
+          icon: <Database className="w-4.5 h-4.5" />,
         },
       ],
     });

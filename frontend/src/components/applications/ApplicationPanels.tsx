@@ -8,8 +8,12 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import {
-  addApplicationDocument,
+  bookInterview,
+  cancelInterview,
   getApplicationDocuments,
+  getInterviewSlots,
+  openDocumentFile,
+  uploadApplicationFile,
   getInterview,
   getInterviewResult,
   orNull,
@@ -22,6 +26,7 @@ import type {
   DocumentType,
   InterviewOut,
   InterviewResultOut,
+  InterviewSlotOut,
   InterviewStatus,
   InterviewType,
   JuryDecision,
@@ -99,16 +104,19 @@ export function DocumentsPanel({
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
+    const file = values.get("file");
+    if (!(file instanceof File) || file.size === 0) {
+      setError("Choisissez un fichier à déposer.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
-      const created = await addApplicationDocument(
+      // Dépôt réel du fichier : contrôlé (type, taille) et enregistré par le Backend
+      const created = await uploadApplicationFile(
         applicationId,
-        {
-          document_type: String(values.get("document_type")) as DocumentType,
-          filename: String(values.get("filename") ?? "").trim(),
-          file_path: String(values.get("file_path") ?? "").trim(),
-        },
+        file,
+        String(values.get("document_type")) as DocumentType,
         accessToken,
       );
       setDocuments((current) => [...(current ?? []), created]);
@@ -166,9 +174,23 @@ export function DocumentsPanel({
                 <p className="text-xs text-text-muted">
                   {documentTypeLabels[document.document_type]} · v
                   {document.current_version}
+                  {document.file_size > 0 && ` · ${Math.max(1, Math.round(document.file_size / 1024))} Ko`}
                 </p>
               </div>
               <div className="flex items-center gap-2">
+                {document.file_size > 0 && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      void openDocumentFile(document.id, accessToken).catch((reason: unknown) =>
+                        setError(errorMessage(reason, "Fichier indisponible.")),
+                      )
+                    }
+                  >
+                    Ouvrir
+                  </Button>
+                )}
                 <Badge variant={document.is_verified ? "success" : "warning"} size="sm">
                   {document.is_verified ? "Vérifié" : "En attente"}
                 </Badge>
@@ -197,16 +219,19 @@ export function DocumentsPanel({
               </option>
             ))}
           </Select>
-          <Input label="Nom du fichier" name="filename" maxLength={255} required />
-          <Input
-            label="Lien / chemin du fichier (facultatif)"
-            name="file_path"
-            maxLength={500}
-            className="sm:col-span-2"
-          />
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-navy-800">
+            Fichier (PDF, image, DOCX — 10 Mo max.)
+            <input
+              type="file"
+              name="file"
+              required
+              accept=".pdf,.png,.jpg,.jpeg,.docx,.txt"
+              className="min-h-10 rounded-lg border border-border bg-white px-3 py-2 text-sm text-navy-800 file:mr-3 file:rounded-md file:border-0 file:bg-navy-50 file:px-3 file:py-1 file:text-sm file:font-semibold file:text-navy-800"
+            />
+          </label>
           <div className="sm:col-span-2">
             <Button type="submit" size="sm" loading={busy} leftIcon={<Plus className="h-4 w-4" />}>
-              Ajouter le document
+              Déposer le fichier
             </Button>
           </div>
         </form>
@@ -221,11 +246,15 @@ export function InterviewPanel({
   applicationId,
   accessToken,
   canManage,
+  canBook = false,
 }: {
   applicationId: string;
   accessToken: string;
   canManage: boolean;
+  /** Candidat dont le dossier est soumis : réservation d'un créneau libre (SA-73). */
+  canBook?: boolean;
 }) {
+  const [slots, setSlots] = useState<InterviewSlotOut[] | null>(null);
   const [interview, setInterview] = useState<InterviewOut | null>(null);
   const [result, setResult] = useState<InterviewResultOut | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -256,6 +285,46 @@ export function InterviewPanel({
       active = false;
     };
   }, [load]);
+
+  const needsSlot = canBook && loaded && (!interview || interview.status === "annule");
+
+  useEffect(() => {
+    if (!needsSlot) return;
+    let active = true;
+    getInterviewSlots(accessToken)
+      .then((result) => active && setSlots(result))
+      .catch((reason: unknown) =>
+        active && setError(errorMessage(reason, "Chargement des créneaux impossible.")),
+      );
+    return () => {
+      active = false;
+    };
+  }, [accessToken, needsSlot]);
+
+  async function handleBook(slotId: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      setInterview(await bookInterview(applicationId, slotId, accessToken));
+    } catch (reason) {
+      setError(errorMessage(reason, "Réservation impossible."));
+      setSlots(await getInterviewSlots(accessToken).catch(() => slots));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleCancel() {
+    setBusy(true);
+    setError(null);
+    try {
+      setInterview(await cancelInterview(applicationId, accessToken));
+    } catch (reason) {
+      setError(errorMessage(reason, "Annulation impossible."));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function handleSchedule(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -328,8 +397,36 @@ export function InterviewPanel({
       )}
       {!loaded && <div className="mt-4 h-12 animate-pulse rounded-lg bg-navy-50" />}
 
-      {loaded && !interview && !canManage && (
+      {loaded && !interview && !canManage && !canBook && (
         <p className="mt-4 text-sm text-text-muted">Aucun entretien programmé pour le moment.</p>
+      )}
+
+      {needsSlot && (
+        <div className="mt-4">
+          <p className="text-sm text-navy-800">Choisissez un créneau libre pour votre entretien :</p>
+          {slots === null ? (
+            <div className="mt-3 h-12 animate-pulse rounded-lg bg-navy-50" />
+          ) : slots.length === 0 ? (
+            <p className="mt-3 text-sm text-text-muted">
+              Aucun créneau libre pour le moment : de nouveaux créneaux seront ouverts par le responsable
+              des entretiens.
+            </p>
+          ) : (
+            <ul className="mt-3 divide-y divide-border">
+              {slots.map((slot) => (
+                <li key={slot.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
+                  <span className="text-sm text-navy-800">
+                    {formatDateTime(slot.starts_at)} · {interviewTypeLabels[slot.interview_type]} ·{" "}
+                    {slot.duration_minutes} min
+                  </span>
+                  <Button size="sm" variant="secondary" disabled={busy} onClick={() => void handleBook(slot.id)}>
+                    Réserver
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
 
       {loaded && interview && (
@@ -360,6 +457,13 @@ export function InterviewPanel({
             <div className="sm:col-span-2">
               <dt className="text-xs font-semibold uppercase text-text-muted">Notes</dt>
               <dd className="whitespace-pre-wrap text-navy-800">{interview.notes}</dd>
+            </div>
+          )}
+          {canBook && interview.status === "programme" && (
+            <div className="sm:col-span-2">
+              <Button size="sm" variant="ghost" loading={busy} onClick={() => void handleCancel()}>
+                Annuler ce rendez-vous (au plus tard 24 h avant)
+              </Button>
             </div>
           )}
         </dl>

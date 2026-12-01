@@ -308,6 +308,21 @@ export interface ChatResponse {
   assistant_message: MessageOut;
 }
 
+/** Entretien d'orientation du chatbot (mode étudiant connecté). */
+export interface OrientationStatusOut {
+  completed: boolean;
+  answered: number;
+  total: number;
+  pending_step: string | null;
+  recommendations: string[];
+}
+
+export interface OrientationStartOut {
+  mode: "student" | "visitor";
+  message: MessageOut | null;
+  status: OrientationStatusOut | null;
+}
+
 // ─── Documents ────────────────────────────────────────────────────────────────
 
 export type DocumentType = "diplome" | "releve_notes" | "cin" | "cv" | "autre";
@@ -349,6 +364,10 @@ export interface AcademicProfileIn {
 export interface AcademicProfileOut extends AcademicProfileIn {
   id: string;
   user_id: string;
+  bac_type?: string;
+  favorite_subjects?: string;
+  career_goals?: string;
+  orientation_completed_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -369,6 +388,7 @@ export interface EquivalenceOut extends EquivalenceIn {
   status: EquivalenceStatus;
   decision_notes: string;
   reviewed_by: string | null;
+  pre_analysis?: EquivalencePreAnalysis | null;
   created_at: string;
   updated_at: string;
 }
@@ -460,4 +480,102 @@ export interface DashboardStatsOut {
   comparative_iit_vs_isb: Record<string, InstitutionStats>;
   most_demanded_programs: ProgramDemandItem[];
   pending_or_abandoned_dossiers_count: number;
+}
+
+// ─── Documents officiels & base vectorielle (SA-40 à SA-50) ─────────────────
+
+export interface OfficialDocumentOut {
+  id: string;
+  slug: string;
+  title: string;
+  institution: string;
+  doc_type: string;
+  source_url: string;
+  collected_at: string;
+  verification_status: "non_verifie" | "verifie" | string;
+  extraction_status: string;
+  content: string;
+  extra: Record<string, unknown> | null;
+  content_hash: string;
+  version: number;
+  is_published: boolean;
+  deleted_at: string | null;
+  original_filename: string;
+  mime_type: string;
+  file_size: number;
+  indexed_hash: string | null;
+  indexed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  is_indexed: boolean;
+}
+
+export interface VectorSyncStatusOut {
+  embedding_model: string;
+  documents: number;
+  published: number;
+  indexed: number;
+  chunks: number;
+  pending_changes: { slug: string; action: string }[];
+  tasks: Record<string, number>;
+}
+
+export interface VectorSyncRunOut {
+  detected: number;
+  processed: number;
+  indexed: number;
+  removed: number;
+  skipped: number;
+  failed: number;
+  chunks: number;
+  errors: string[];
+}
+
+// ─── Créneaux d'entretien (SA-73) ─────────────────────────────────────────────
+
+export interface InterviewSlotOut {
+  id: string;
+  starts_at: string;
+  duration_minutes: number;
+  interview_type: InterviewType;
+  location_or_link: string;
+  institution: string | null;
+  booked_application_id: string | null;
+  booked_at: string | null;
+  created_at: string;
+}
+
+// ─── Pré-analyse des équivalences (SA-69) ────────────────────────────────────
+
+export interface EquivalencePreAnalysis {
+  verdict: "favorable" | "a_examiner" | "defavorable";
+  score: number;
+  expected_level: string | null;
+  requested_level: string | null;
+  reasons: string[];
+  checks: string[];
+  disclaimer: string;
+}
+
+// ─── Entretien de compétences (SA-77) ─────────────────────────────────────────
+
+export interface CompetenceReport {
+  scores: Record<string, number>;
+  levels: Record<string, string>;
+  overall: number;
+  strengths: string[];
+  to_improve: string[];
+  motivation_notes: string[];
+  recommended_programs: string[];
+  answered: number;
+  generated_at: string;
+  disclaimer: string;
+}
+
+export interface CompetenceTurnOut {
+  status: string;
+  message: string;
+  question_index: number | null;
+  total_questions: number | null;
+  report: CompetenceReport | null;
 }

@@ -230,6 +230,7 @@ export default function CandidateApplicationDetailPage() {
                 applicationId={application.id}
                 accessToken={accessToken}
                 canManage={false}
+                canBook={application.status === "submitted" || application.status === "under_review"}
               />
             </>
           )}
