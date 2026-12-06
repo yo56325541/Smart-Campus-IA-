@@ -1,6 +1,6 @@
 import re
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any, ClassVar, Dict, Generic, List, Optional, TypeVar
 
@@ -350,6 +350,24 @@ class ApplicationOut(ORM):
     updated_at: datetime
 
 
+class PreRegistrationChecklistItem(BaseModel):
+    code: str
+    label: str
+    complete: bool
+
+
+class PreRegistrationOut(BaseModel):
+    application_id: uuid.UUID
+    status: ApplicationStatus
+    program_name: str
+    academic_year: str
+    checklist: list[PreRegistrationChecklistItem]
+    uploaded_documents: int
+    unverified_documents: int
+    ready_to_submit: bool
+    blockers: list[str]
+
+
 # ---------- Documents & Synchronisation (SA-14) ----------
 class DocumentIn(BaseModel):
     document_type: DocumentType = DocumentType.autre
@@ -362,6 +380,7 @@ class DocumentIn(BaseModel):
 class DocumentOut(ORM):
     id: uuid.UUID
     application_id: Optional[uuid.UUID]
+    equivalence_id: Optional[uuid.UUID]  # AJOUT
     user_id: Optional[uuid.UUID]
     document_type: DocumentType
     filename: str
@@ -463,6 +482,57 @@ class EquivalenceOut(ORM):
     updated_at: datetime
 
 
+class SourceCourseForComparison(BaseModel):
+    name: str = Field(min_length=2, max_length=200)
+    credits_ects: Optional[Decimal] = Field(
+        default=None, ge=0, max_digits=4, decimal_places=1
+    )
+
+    @field_validator("name")
+    @classmethod
+    def _clean_course_name(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Le nom de la matière ne peut pas être vide.")
+        return cleaned
+
+
+class CourseComparisonIn(BaseModel):
+    source_courses: list[SourceCourseForComparison] = Field(
+        min_length=1, max_length=100
+    )
+
+
+class CourseMatchOut(BaseModel):
+    source_name: str
+    source_credits_ects: Optional[Decimal]
+    matched: bool
+    target_course_id: Optional[uuid.UUID]
+    target_name: Optional[str]
+    target_credits_ects: Optional[Decimal]
+    match_score: Optional[float]
+    credits_proposed_for_recognition: Decimal
+    best_candidate_course_id: Optional[uuid.UUID] = None
+    best_candidate_name: Optional[str] = None
+    best_candidate_score: Optional[float] = None
+
+
+class CourseComparisonOut(BaseModel):
+    equivalence_id: uuid.UUID
+    program_id: uuid.UUID
+    source_courses_count: int
+    target_courses_count: int
+    matched_courses_count: int
+    unmatched_courses_count: int
+    total_target_credits_ects: Decimal
+    credits_proposed_for_recognition: Decimal
+    target_credit_coverage_pct: float
+    minimum_match_score: float
+    matches: list[CourseMatchOut]
+    human_review_required: bool
+    notice: str
+
+
 class InterviewIn(BaseModel):
     scheduled_at: datetime
     duration_minutes: int = Field(default=30, ge=10, le=180)
@@ -471,13 +541,50 @@ class InterviewIn(BaseModel):
     notes: str = Field(default="", max_length=1000)
 
 
+class InterviewSlotIn(BaseModel):
+    scheduled_at: datetime
+    duration_minutes: int = Field(default=30, ge=10, le=180)
+    interview_type: InterviewType = InterviewType.en_ligne
+    location_or_link: str = Field(default="", max_length=300)
+
+    @field_validator("scheduled_at")
+    @classmethod
+    def _require_timezone(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("Le créneau doit inclure un fuseau horaire.")
+        return value.astimezone(timezone.utc)
+
+
+class InterviewSlotOut(ORM, InterviewSlotIn):
+    id: uuid.UUID
+    interviewer_id: uuid.UUID
+    is_active: bool
+    created_at: datetime
+
+
+class InterviewSlotBookIn(BaseModel):
+    slot_id: uuid.UUID
+
+
 class InterviewStatusUpdate(BaseModel):
     status: InterviewStatus
+
+
+class InterviewUpdate(PatchModel):
+    nullable_fields: ClassVar[frozenset[str]] = frozenset({"location_or_link", "notes"})
+
+    scheduled_at: Optional[datetime] = None
+    duration_minutes: Optional[int] = Field(default=None, ge=10, le=180)
+    interview_type: Optional[InterviewType] = None
+    location_or_link: Optional[str] = Field(default=None, max_length=300)
+    status: Optional[InterviewStatus] = None
+    notes: Optional[str] = Field(default=None, max_length=1000)
 
 
 class InterviewOut(ORM, InterviewIn):
     id: uuid.UUID
     application_id: uuid.UUID
+    slot_id: Optional[uuid.UUID] = None
     status: InterviewStatus
     interviewer_id: Optional[uuid.UUID]
     created_at: datetime

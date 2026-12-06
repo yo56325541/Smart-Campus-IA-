@@ -634,7 +634,8 @@ class SmartCampusLLMConnector:
         self,
         db: Session,
         conversation: Conversation,
-        user_message: str
+        user_message: str,
+        workflow_context: str | None = None,
     ) -> str:
         """Génère la réponse de l'assistant pour le routeur conversations en injectant la mémoire temporaire (US-006) et le RAG."""
         user_text = user_message.strip()
@@ -657,6 +658,11 @@ class SmartCampusLLMConnector:
 
         # 2. Extraction du contexte académique RAG enrichi par l'historique (suivi conversationnel)
         academic_context = find_relevant_academic_context(db, user_text, history=history_context)
+        if workflow_context:
+            academic_context += (
+                "\n\nÉTAT ACTUEL DU DOSSIER DU CANDIDAT AUTHENTIFIÉ :\n"
+                + workflow_context
+            )
         system_content = SYSTEM_PROMPT_TEMPLATE.format(academic_context=academic_context)
 
         # 3. Assemblage complet du fil de discussion pour Gemma
