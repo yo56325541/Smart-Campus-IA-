@@ -9,7 +9,7 @@
 - le **modèle fine-tuné** `smartcampus-derja-qwen3-4b` (Qwen3-4B, QLoRA) et son pipeline d'entraînement Google Colab (`notebooks/colab_training/`) ;
 - le **frontend Next.js** (`frontend/`).
 
-> L'orchestration de l'agent est écrite directement en Python (pas de LangChain / LangGraph) : `app/agent.py`, `app/services_llm.py`, `app/llm_nlu.py`. La comparaison des architectures agentiques (SA-61) a conduit à ce choix : routage déterministe, outils sans appel au modèle quand c'est possible, modèle fine-tuné pour les réponses ouvertes.
+> L'orchestration de l'agent est écrite directement en Python (pas de LangChain / LangGraph) : `app/agent.py`, `app/services_llm.py`, `app/llm_nlu.py`. Ce choix repose sur une comparaison des architectures agentiques : routage déterministe, outils sans appel au modèle quand c'est possible, modèle fine-tuné pour les réponses ouvertes.
 
 ---
 
@@ -29,52 +29,34 @@
 
 ### Vue d'ensemble
 
-```mermaid
-flowchart LR
-    subgraph Client
-        V[Visiteur] --> FE
-        C[Candidat] --> FE
-        S[Personnel<br/>admin, direction,<br/>responsables] --> FE
-        FE[Frontend Next.js<br/>:3000]
-    end
-    FE -- REST + SSE --> API[API FastAPI<br/>:8000]
-    API --> AG[Orchestrateur<br/>app/agent.py]
-    AG --> T1[Entretien d'orientation<br/>app/orientation.py]
-    AG --> T2[Entretien de compétences<br/>app/competence.py]
-    AG --> T3[Rendez-vous / équivalences<br/>app/scheduling.py<br/>app/equivalence_analysis.py]
-    AG --> RAG[RAG + modèle<br/>app/services_llm.py<br/>app/llm_nlu.py]
-    RAG --> VS[(Base vectorielle<br/>document_chunks)]
-    RAG -- /api/chat --> OL[Ollama :11434<br/>smartcampus-derja-qwen3-4b]
-    VS -. /api/embed .-> OL
-    API --> PG[(PostgreSQL :5433)]
-    VS --- PG
-    API --> FS[(storage/<br/>fichiers déposés)]
-    API -. rate limiting .-> RD[(Redis)]
-```
+- Le **frontend Next.js** (port 3000) sert les visiteurs, les candidats et le personnel ; il appelle l'API en REST et en flux SSE.
+- L'**API FastAPI** (port 8000) transmet chaque message à l'**orchestrateur** (`app/agent.py`), qui choisit l'outil : entretien d'orientation, entretien de compétences, rendez-vous, équivalences ou RAG.
+- Le **RAG** interroge la base vectorielle (table `document_chunks`) et le modèle fine-tuné servi par **Ollama** (port 11434), qui fournit aussi les embeddings.
+- Les données sont dans **PostgreSQL** (port 5433), les fichiers déposés dans `storage/`, et **Redis** sert au rate limiting.
 
 ### Structure du dépôt
 
 ```
 app/
   main.py                 Application, en-têtes de sécurité, démarrage (indexation, rappels)
-  agent.py                Orchestrateur : choix de l'outil pour chaque message (SA-60)
-  orientation.py          Mode visiteur / mode étudiant, entretien d'orientation, recommandations (SA-64)
-  competence.py           Entretien de compétences et rapport (SA-77)
+  agent.py                Orchestrateur : choix de l'outil pour chaque message
+  orientation.py          Mode visiteur / mode étudiant, entretien d'orientation, recommandations
+  competence.py           Entretien de compétences et rapport
   services_llm.py         Client Ollama, prompts, RAG, repli déterministe, streaming, contrôles de sortie
   llm_nlu.py              Compréhension FR/derja/Arabizi, ambiguïté, recherche lexicale, contrôles
-  text_extraction.py      Extraction PDF / DOCX / HTML / TXT (SA-44)
-  embeddings.py           Découpage et embeddings locaux, Ollama, hybrides (SA-45)
-  vector_store.py         Base vectorielle et recherche sémantique (SA-46)
-  doc_sync.py             Détection des changements, indexation, erreurs et relances (SA-47 à SA-50)
-  storage.py              Enregistrement sécurisé des fichiers (SA-42)
-  equivalence_analysis.py Pré-analyse des équivalences par règles (SA-69)
-  scheduling.py           Créneaux et réservation d'entretien (SA-73)
-  notifications.py        Confirmations, rappels, historique du dossier (SA-68)
+  text_extraction.py      Extraction PDF / DOCX / HTML / TXT
+  embeddings.py           Découpage et embeddings locaux, Ollama, hybrides
+  vector_store.py         Base vectorielle et recherche sémantique
+  doc_sync.py             Détection des changements, indexation, erreurs et relances
+  storage.py              Enregistrement sécurisé des fichiers
+  equivalence_analysis.py Pré-analyse des équivalences par règles
+  scheduling.py           Créneaux et réservation d'entretien
+  notifications.py        Confirmations, rappels, historique du dossier
   routers/                Routes : auth, sessions, conversations, programs, applications, llm,
                           official_documents, candidate_services, admin, dashboard
 alembic/versions/         Migrations 001 à 007
 db/                       setup.sql (base), seed.py (catalogue officiel et comptes de démonstration)
-data/                     Corpus RAG historique (41 documents), questions SA-32, jeu d'évaluation des embeddings
+data/                     Corpus RAG historique (41 documents), questions d'évaluation du LLM, jeu d'évaluation des embeddings
 frontend/                 Application Next.js
 notebooks/colab_training/ Pipeline de fine-tuning (notebooks 01-07, datasets, benchmark)
 scripts/                  llm_quality_check.py, embedding_eval.py, cleanup_test_data.py
@@ -174,7 +156,7 @@ Les tests n'appellent jamais le vrai Ollama (réponses simulées) et utilisent u
 | `test_orientation.py` | Mode visiteur / étudiant, entretien d'orientation, recommandations |
 | `test_socle_technique.py` | Documents officiels, extraction, embeddings, base vectorielle, synchronisation, créneaux, compétences, agent |
 | `test_security_audit.py` | Accès aux fichiers d'autrui, dépôts limités et contrôlés, fichiers servis sans exécution, permissions |
-| `test_finalisation.py` | SA-68 (confirmations, rappels, historique), embeddings hybrides, script de nettoyage |
+| `test_finalisation.py` | Confirmations, rappels, historique, embeddings hybrides, script de nettoyage |
 
 Contrôles réels (vrai modèle) : `scripts/llm_quality_check.py` (qualité des réponses), `scripts/embedding_eval.py` (recherche sémantique).
 
@@ -185,7 +167,7 @@ Contrôles réels (vrai modèle) : `scripts/llm_quality_check.py` (qualité des 
 ### Authentification et rôles
 - **Rôle relu en base** à chaque requête protégée (jamais déduit du JWT) ; Argon2id avec rehash adaptatif.
 - **Rôles** : `candidat`, `responsable_academique_iit`, `responsable_academique_isb` (périmètre de leur établissement), `responsable_entretien`, `direction`, `admin`.
-- **Rattachement de session** (SA-29) : verrouillage pessimiste PostgreSQL, rattachement immuable, conversations d'un tiers refusées (404).
+- **Rattachement de session** : verrouillage pessimiste PostgreSQL, rattachement immuable, conversations d'un tiers refusées (404).
 - **Rate limiting** sur la connexion et l'inscription (IP, e-mail, couple IP-e-mail, `Retry-After`), Redis en multi-workers.
 
 ### Documents et fichiers
@@ -216,23 +198,23 @@ Documentation interactive complète : `/docs`. Principales routes :
 | `POST` | `/conversations/{id}/orientation/start` | Propriétaire | Mode étudiant : pose la question d'orientation en attente |
 | `GET` | `/programs` · `/programs/{slug}` (+ conditions, tarifs, spécialités, cours) | Public | Catalogue ; écriture réservée aux responsables / admin |
 | `POST/GET/PATCH` | `/applications` · `/applications/{id}` · `/applications/{id}/submit` · `/status` | Candidat / Staff | Candidatures et préinscription |
-| `GET` | `/applications/{id}/history` | Propriétaire / Staff | Historique des statuts (SA-68) |
+| `GET` | `/applications/{id}/history` | Propriétaire / Staff | Historique des statuts |
 | `POST` | `/applications/{id}/documents/upload` · `GET /documents/{id}/file` | Propriétaire / Staff | Dépôt et téléchargement réels des pièces |
 | `POST` | `/documents/{id}/versions/upload` | Propriétaire | Nouvelle version d'une pièce |
-| `POST/GET` | `/equivalences` · `POST /equivalences/pre-analysis` | Candidat / Staff | Demandes d'équivalence avec pré-analyse (SA-69) |
-| `POST/GET/DELETE` | `/interview-slots` | Resp. entretien / Admin (création) · Candidat (lecture) | Créneaux d'entretien (SA-73) |
+| `POST/GET` | `/equivalences` · `POST /equivalences/pre-analysis` | Candidat / Staff | Demandes d'équivalence avec pré-analyse |
+| `POST/GET/DELETE` | `/interview-slots` | Resp. entretien / Admin (création) · Candidat (lecture) | Créneaux d'entretien |
 | `POST` | `/applications/{id}/interview/book` · `/interview/cancel` | Candidat | Réservation et annulation (≥ 24 h avant) |
 | `POST/GET` | `/applications/{id}/interview` · `/interview/result` | Resp. entretien / Admin | Programmation manuelle et résultat du jury |
-| `GET` | `/users/me/notifications` | Candidat | Confirmations, rappels, annulations, statut (SA-68) |
+| `GET` | `/users/me/notifications` | Candidat | Confirmations, rappels, annulations, statut |
 | `GET` · `POST` | `/admin/notifications` · `/admin/notifications/dispatch` | Resp. entretien / Admin | Journal d'envoi, envoi des rappels échus |
 | `GET/POST` | `/users/me/academic-profile` · `/users/me/orientation` | Candidat | Profil académique et avancement de l'entretien d'orientation |
-| `POST/GET` | `/users/me/competence-assessment/start` · `/answer` · `/users/me/competence-report` | Candidat | Entretien de compétences et rapport (SA-77) |
+| `POST/GET` | `/users/me/competence-assessment/start` · `/answer` · `/users/me/competence-report` | Candidat | Entretien de compétences et rapport |
 | `GET` | `/official-documents` · `/official-documents/{slug}` | Public (publiés) / Staff | Documents officiels du RAG |
-| `POST/PATCH/DELETE` | `/official-documents` · `/upload` · `/{slug}` · `/{slug}/publish` · `/unpublish` | Admin | Gestion et publication (SA-41) |
+| `POST/PATCH/DELETE` | `/official-documents` · `/upload` · `/{slug}` · `/{slug}/publish` · `/unpublish` | Admin | Gestion et publication |
 | `GET` | `/official-documents/{slug}/chunks` · `/file` | Admin | Extraits indexés, fichier source |
 | `GET` | `/rag/search?q=` | Clé / connecté / session | Recherche sémantique |
 | `GET` · `POST` | `/admin/vector-sync/status` · `/admin/vector-sync/run` | Admin | État de l'index, synchronisation immédiate |
-| `POST` | `/llm/chat` · `/llm/chat/stream` · `GET /llm/health` · `/llm/models` · `/llm/evaluations/*` | Clé / connecté | Accès direct au LLM et évaluation SA-32 |
+| `POST` | `/llm/chat` · `/llm/chat/stream` · `GET /llm/health` · `/llm/models` · `/llm/evaluations/*` | Clé / connecté | Accès direct au LLM et évaluation |
 | `GET` | `/dashboard/stats` | Staff | Tableau de bord (entonnoir, IIT vs ISB) |
 | `GET/POST/PATCH` | `/admin/users` · `/admin/roles` · `/admin/sync-logs` · `/admin/cleanup-sessions` | Admin | Administration |
 
@@ -240,24 +222,12 @@ Documentation interactive complète : `/docs`. Principales routes :
 
 ## 6. Assistant conversationnel
 
-### Modes et orchestration (SA-60)
+### Modes et orchestration
 
-```mermaid
-flowchart TD
-    M[Message reçu] --> Q{Statut réel<br/>JWT candidat +<br/>conversation à son compte ?}
-    Q -- Étudiant --> E1{Entretien de compétences<br/>en cours ou demandé ?}
-    E1 -- oui --> COMP[competence : question suivante<br/>ou rapport]
-    E1 -- non --> E2{Rendez-vous /<br/>équivalence ?}
-    E2 -- oui --> DOS[Réponse depuis le dossier<br/>+ rappel de la question d'orientation]
-    E2 -- non --> E3{Réponse à la question<br/>d'orientation ?}
-    E3 -- oui --> ORI[Profil enregistré → question suivante<br/>ou 2-3 licences recommandées]
-    E3 -- non --> RAGE[RAG + modèle fine-tuné<br/>+ rappel de la question en attente]
-    Q -- Visiteur --> V1{Rendez-vous /<br/>équivalence ?}
-    V1 -- oui --> PROC[Procédure + invitation à créer un compte]
-    V1 -- non --> V2{Description de profil ?<br/>« bac science, n7eb math »}
-    V2 -- oui --> SUG[2-3 formations adaptées<br/>prépa incluse]
-    V2 -- non --> RAGV[RAG + modèle fine-tuné<br/>+ invitation « Créer mon compte »]
-```
+Pour chaque message, l'orchestrateur vérifie d'abord le statut réel de l'utilisateur (JWT candidat et conversation rattachée à son compte) :
+
+- **Étudiant** : entretien de compétences en cours ou demandé → question suivante ou rapport ; sinon question sur un rendez-vous ou une équivalence → réponse depuis le dossier ; sinon réponse à la question d'orientation → profil enregistré, question suivante ou 2 à 3 licences recommandées ; sinon RAG et modèle fine-tuné.
+- **Visiteur** : question sur un rendez-vous ou une équivalence → procédure et invitation à créer un compte ; sinon description de profil (« bac science, n7eb math ») → 2 à 3 formations adaptées, prépa incluse ; sinon RAG et modèle fine-tuné.
 
 - **Visiteur** : aucune question sur son parcours ; une courte invitation à créer un compte suit chaque réponse.
 - **Étudiant** : entretien d'orientation (7 questions, une à la fois, sans répétition, profil enregistré), puis 2 à 3 licences justifiées et sourcées ; « test de compétences » lance l'entretien de compétences (rapport par compétence, indicatif).
@@ -285,26 +255,16 @@ Qualité réelle (13 questions, modèle fine-tuné) : 13/13 contrôles réussis,
 
 ---
 
-## 7. Documents officiels et base vectorielle (SA-40 à SA-50)
+## 7. Documents officiels et base vectorielle
 
-```mermaid
-flowchart LR
-    A[Admin : dépôt PDF / DOCX / HTML / TXT<br/>ou saisie] --> B[storage.py<br/>contrôles, SHA-256]
-    B --> C[text_extraction.py<br/>texte extrait]
-    C --> D[(official_documents<br/>content_hash, version)]
-    D -- empreinte ≠ indexée --> E[doc_sync.py<br/>tâche en file]
-    E --> F[embeddings.py<br/>découpage + vecteurs]
-    F --> G[(document_chunks)]
-    G --> H[vector_store.py<br/>recherche cosinus]
-    D --> I[Corpus du chatbot<br/>documents publiés]
-```
+Chaîne de traitement : dépôt ou saisie par l'administrateur → `storage.py` (contrôles, SHA-256) → `text_extraction.py` (texte extrait) → `official_documents` → `doc_sync.py` (tâche en file si l'empreinte change) → `embeddings.py` (découpage et vecteurs) → `document_chunks` → `vector_store.py` (recherche cosinus).
 
 - **Publication** : seuls les documents publiés alimentent le chatbot et la recherche ; dépublier ou supprimer retire aussi les extraits.
-- **Détection des changements** (SA-48) : empreinte du contenu ≠ empreinte indexée → réindexation ; un changement de modèle d'embeddings est détecté et entraîne une réindexation complète.
-- **Automatisation** (SA-49) : chaque modification par l'API déclenche l'indexation en arrière-plan ; au démarrage, les changements sont détectés et traités ; un verrou PostgreSQL évite les traitements concurrents entre workers.
-- **Erreurs** (SA-50) : statut `failed` avec message, relance jusqu'à `VECTOR_SYNC_MAX_ATTEMPTS` (3), tâches dépassées par une version plus récente ignorées, journal `sync_logs`.
+- **Détection des changements** : empreinte du contenu ≠ empreinte indexée → réindexation ; un changement de modèle d'embeddings est détecté et entraîne une réindexation complète.
+- **Automatisation** : chaque modification par l'API déclenche l'indexation en arrière-plan ; au démarrage, les changements sont détectés et traités ; un verrou PostgreSQL évite les traitements concurrents entre workers.
+- **Erreurs** : statut `failed` avec message, relance jusqu'à `VECTOR_SYNC_MAX_ATTEMPTS` (3), tâches dépassées par une version plus récente ignorées, journal `sync_logs`.
 
-### Embeddings (SA-45)
+### Embeddings
 
 | `EMBEDDING_BACKEND` | Principe | hit@1 | hit@3 | MRR | Temps / question |
 |---|---|---|---|---|---|
@@ -316,13 +276,13 @@ Mesures sur `data/eval_embeddings.json` (44 questions FR / Arabizi / arabe tunis
 
 ---
 
-## 8. Préinscription, équivalences et entretiens (SA-68, SA-69, SA-73)
+## 8. Préinscription, équivalences et entretiens
 
 - **Candidature** : brouillon → soumission → examen → décision ; chaque changement est historisé (`/applications/{id}/history`) et notifié au candidat.
 - **Pièces justificatives** : dépôt réel des fichiers, versions, vérification par les responsables.
-- **Équivalences** (SA-69) : pré-analyse **par règles** (niveau habituel pour le diplôme d'origine, proximité de domaine, pays) jointe à chaque demande, avec avis indicatif (`favorable` / `a_examiner` / `defavorable`) ; la décision revient à la commission.
-- **Entretiens** (SA-73) : le responsable des entretiens ouvre des créneaux ; le candidat dont le dossier est soumis réserve lui-même (double réservation impossible) et peut annuler jusqu'à 24 h avant.
-- **Confirmations et rappels** (SA-68) : confirmation immédiate, rappel `INTERVIEW_REMINDER_HOURS` (24 h) avant, message d'annulation ; dates affichées en **heure de Tunis** (`DISPLAY_TIMEZONE`). Canal `demo` : messages journalisés et visibles dans l'espace candidat (aucun e-mail réel n'est envoyé : pas de serveur SMTP configuré).
+- **Équivalences** : pré-analyse **par règles** (niveau habituel pour le diplôme d'origine, proximité de domaine, pays) jointe à chaque demande, avec avis indicatif (`favorable` / `a_examiner` / `defavorable`) ; la décision revient à la commission.
+- **Entretiens** : le responsable des entretiens ouvre des créneaux ; le candidat dont le dossier est soumis réserve lui-même (double réservation impossible) et peut annuler jusqu'à 24 h avant.
+- **Confirmations et rappels** : confirmation immédiate, rappel `INTERVIEW_REMINDER_HOURS` (24 h) avant, message d'annulation ; dates affichées en **heure de Tunis** (`DISPLAY_TIMEZONE`). Canal `demo` : messages journalisés et visibles dans l'espace candidat (aucun e-mail réel n'est envoyé : pas de serveur SMTP configuré).
 
 ---
 
