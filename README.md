@@ -2,322 +2,335 @@
 
 **SmartCampus AI** est l'assistant d'orientation et d'admission de l'**IIT** (Institut International de Technologie) et de l'**ISB** (International School of Business) de Sfax. Le dépôt contient :
 
-- le **backend FastAPI** : catalogue académique (formations, conditions d'admission, tarifs), sessions visiteurs, conversations, authentification, candidatures, entretiens et administration ;
-- l'**assistant conversationnel** : LLM local via **Ollama**, RAG sur le corpus officiel IIT / ISB (41 documents), compréhension du **français, de la derja tunisienne (graphie arabe) et de l'Arabizi**, réponses en flux (streaming) ;
+- le **backend FastAPI** : catalogue académique, sessions visiteurs, conversations, authentification et rôles, candidatures, pièces justificatives, équivalences, entretiens et administration ;
+- l'**assistant conversationnel** : LLM local via **Ollama**, RAG sur les documents officiels IIT / ISB, compréhension du **français, de la derja tunisienne (graphie arabe) et de l'Arabizi**, réponses en flux (streaming), **mode visiteur** et **mode étudiant** (entretien d'orientation, entretien de compétences) ;
+- la **gestion des documents officiels** (dépôt, extraction du texte, publication) et une **base vectorielle** synchronisée avec PostgreSQL ;
+- la **préinscription** : pré-analyse des équivalences, créneaux d'entretien réservables, confirmations et rappels ;
 - le **modèle fine-tuné** `smartcampus-derja-qwen3-4b` (Qwen3-4B, QLoRA) et son pipeline d'entraînement Google Colab (`notebooks/colab_training/`) ;
 - le **frontend Next.js** (`frontend/`).
 
-> L'orchestration LLM est écrite directement en Python (pas de LangChain / LangGraph) : `app/services_llm.py` et `app/llm_nlu.py`.
+> L'orchestration de l'agent est écrite directement en Python (pas de LangChain / LangGraph) : `app/agent.py`, `app/services_llm.py`, `app/llm_nlu.py`. La comparaison des architectures agentiques (SA-61) a conduit à ce choix : routage déterministe, outils sans appel au modèle quand c'est possible, modèle fine-tuné pour les réponses ouvertes.
 
 ---
 
 ## 1. Architecture & Technologies
 
-- **Langage & Framework** : Python 3.13 / 3.14, FastAPI
-- **Base de données relationnelle** : PostgreSQL (port natif 5433, **hors Docker**)
-- **ORM & Migrations** : SQLAlchemy 2.0, Alembic, Psycopg 3
-- **Sécurité & Authentification** : JWT (HS256 avec validation stricte), Argon2id (hachage et rehash adaptatif), sessions visiteurs par jeton opaque (SHA-256)
-- **Protection & Anti-Abus** : Limiteur de débit multi-niveaux (In-Memory avec repli automatique, et support Redis pour environnements multi-workers)
-- **Observabilité & Fiabilité** : Middleware `X-Request-ID`, journalisation structurée d'audit, sondes de santé (`/health/live`, `/health/ready`)
-- **Validation des données** : Pydantic v2 avec contraintes numériques strictes (alignées sur `Numeric(10, 2)` PostgreSQL) et validation des années universitaires
-- **LLM** : Ollama local (`smartcampus-derja-qwen3-4b` fine-tuné, repli `gemma3:1b`), RAG sur `data/corpus_rag_iit_isb.json`, Server-Sent Events pour le streaming
-- **Fine-tuning** : Google Colab, Transformers + PEFT (QLoRA NF4), export GGUF via llama.cpp
-- **Frontend** : Next.js 16 (App Router), React 19, TypeScript
+| Domaine | Technologies |
+|---|---|
+| API | Python 3.12+ (testé sur 3.12 en Docker et 3.14 en local), FastAPI, Pydantic v2 |
+| Base de données | PostgreSQL 16 (port 5433), SQLAlchemy 2.0, Alembic (migrations 001 → 007), Psycopg 3 |
+| Sécurité | JWT HS256 (rôle relu en base à chaque requête), Argon2id, sessions visiteurs par jeton opaque (SHA-256), limiteur de débit (mémoire ou Redis), en-têtes de sécurité |
+| LLM | Ollama : `smartcampus-derja-qwen3-4b` (fine-tuné) avec repli `gemma3:1b`, puis moteur de règles déterministe ; Server-Sent Events |
+| RAG | Recherche lexicale (NLU dialectale) + recherche sémantique ; embeddings **hybrides** (locaux + `nomic-embed-text`) stockés dans PostgreSQL, recherche cosinus NumPy |
+| Documents | Extraction PDF / DOCX / HTML / TXT sans dépendance externe, stockage disque contrôlé |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Vitest |
+| Fine-tuning | Google Colab, Transformers + PEFT (QLoRA NF4), export GGUF via llama.cpp |
+| Conteneurs | Docker Compose : API, frontend, Redis (+ PostgreSQL optionnelle) |
+
+### Vue d'ensemble
+
+```mermaid
+flowchart LR
+    subgraph Client
+        V[Visiteur] --> FE
+        C[Candidat] --> FE
+        S[Personnel<br/>admin, direction,<br/>responsables] --> FE
+        FE[Frontend Next.js<br/>:3000]
+    end
+    FE -- REST + SSE --> API[API FastAPI<br/>:8000]
+    API --> AG[Orchestrateur<br/>app/agent.py]
+    AG --> T1[Entretien d'orientation<br/>app/orientation.py]
+    AG --> T2[Entretien de compétences<br/>app/competence.py]
+    AG --> T3[Rendez-vous / équivalences<br/>app/scheduling.py<br/>app/equivalence_analysis.py]
+    AG --> RAG[RAG + modèle<br/>app/services_llm.py<br/>app/llm_nlu.py]
+    RAG --> VS[(Base vectorielle<br/>document_chunks)]
+    RAG -- /api/chat --> OL[Ollama :11434<br/>smartcampus-derja-qwen3-4b]
+    VS -. /api/embed .-> OL
+    API --> PG[(PostgreSQL :5433)]
+    VS --- PG
+    API --> FS[(storage/<br/>fichiers déposés)]
+    API -. rate limiting .-> RD[(Redis)]
+```
 
 ### Structure du dépôt
 
 ```
-app/                      API FastAPI (routers, modèles, schémas, services)
-  services_llm.py         Client Ollama, prompts, RAG, repli déterministe, streaming
-  llm_nlu.py              Compréhension FR/derja/Arabizi, ambiguïté, recherche documentaire, contrôles de sortie
-alembic/  db/             Migrations et données officielles (seed)
-data/                     Corpus RAG officiel (41 documents) et questions SA-32
+app/
+  main.py                 Application, en-têtes de sécurité, démarrage (indexation, rappels)
+  agent.py                Orchestrateur : choix de l'outil pour chaque message (SA-60)
+  orientation.py          Mode visiteur / mode étudiant, entretien d'orientation, recommandations (SA-64)
+  competence.py           Entretien de compétences et rapport (SA-77)
+  services_llm.py         Client Ollama, prompts, RAG, repli déterministe, streaming, contrôles de sortie
+  llm_nlu.py              Compréhension FR/derja/Arabizi, ambiguïté, recherche lexicale, contrôles
+  text_extraction.py      Extraction PDF / DOCX / HTML / TXT (SA-44)
+  embeddings.py           Découpage et embeddings locaux, Ollama, hybrides (SA-45)
+  vector_store.py         Base vectorielle et recherche sémantique (SA-46)
+  doc_sync.py             Détection des changements, indexation, erreurs et relances (SA-47 à SA-50)
+  storage.py              Enregistrement sécurisé des fichiers (SA-42)
+  equivalence_analysis.py Pré-analyse des équivalences par règles (SA-69)
+  scheduling.py           Créneaux et réservation d'entretien (SA-73)
+  notifications.py        Confirmations, rappels, historique du dossier (SA-68)
+  routers/                Routes : auth, sessions, conversations, programs, applications, llm,
+                          official_documents, candidate_services, admin, dashboard
+alembic/versions/         Migrations 001 à 007
+db/                       setup.sql (base), seed.py (catalogue officiel et comptes de démonstration)
+data/                     Corpus RAG historique (41 documents), questions SA-32, jeu d'évaluation des embeddings
 frontend/                 Application Next.js
 notebooks/colab_training/ Pipeline de fine-tuning (notebooks 01-07, datasets, benchmark)
-scripts/                  llm_quality_check.py (contrôle qualité réel du LLM)
-reports/                  Rapports de qualité du LLM
+scripts/                  llm_quality_check.py, embedding_eval.py, cleanup_test_data.py
+reports/                  Rapports de qualité (LLM, embeddings)
 tests/                    Tests pytest du backend
-gguf/                     Modèles GGUF locaux (non versionnés)
+docs/ARCHITECTURE.md      Documentation technique détaillée (flux, données, sécurité)
+gguf/  storage/           Modèles GGUF et fichiers déposés (non versionnés)
 ```
 
 ---
 
-## 2. Installation Locale (PostgreSQL Natif, Sans Docker)
+## 2. Installation locale
 
-> **Règle d'infrastructure** : La base de données PostgreSQL fonctionne **directement sur la machine hôte** (service natif Windows sur le port 5433). Elle n'est pas déployée sur Docker.
+### Prérequis
+- Python 3.12 ou plus récent, Node.js 22, PostgreSQL 16, [Ollama](https://ollama.com)
+- GPU facultatif (le modèle fine-tuné tourne sur une RTX 3050 4 Go, en partie sur CPU)
 
-### Étape 1 : Initialisation de la base PostgreSQL
-Exécutez le script d'initialisation en superutilisateur PostgreSQL (exécutable une seule fois) :
+### Étape 1 : PostgreSQL (port 5433)
+Au choix :
+- **Conteneur Docker** (configuration actuelle du projet, volume persistant) :
+  ```powershell
+  docker run -d --name smartcampus_pg -p 5433:5432 -e POSTGRES_PASSWORD=postgres -v smartcampus_pgdata:/var/lib/postgresql/data postgres:16
+  ```
+- **Service natif** PostgreSQL écoutant sur le port 5433.
+
+Puis, une seule fois, en superutilisateur :
 ```powershell
 psql -U postgres -h 127.0.0.1 -p 5433 -f db/setup.sql
 ```
-Ce script crée de manière idempotente :
-- L'utilisateur `smartcampus` avec le droit `CREATEDB`
-- La base de données applicative `smartcampus`
-- La base de données de test `smartcampus_test`
+Ce script crée de manière idempotente l'utilisateur `smartcampus`, la base `smartcampus` et la base de test `smartcampus_test`.
 
 ### Étape 2 : Environnement Python
 ```powershell
-# Cloner / se placer dans le projet
-git clone https://github.com/yo56325541/Smart-Campus-IA-.git
-cd Smart-Campus-IA-
-
-# Créer et activer l'environnement virtuel
+git clone https://github.com/yo56325541/projet-ia.git
+cd projet-ia
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-
-# Installer les dépendances
 python -m pip install -r requirements.txt
 ```
 
-### Étape 3 : Configuration (.env)
-Copiez le modèle de configuration :
+### Étape 3 : Configuration (`.env`)
 ```powershell
 copy .env.example .env
 ```
-Éditez le fichier `.env` pour définir vos secrets :
-- `ENVIRONMENT=dev` (ou `production`)
-- `DATABASE_URL=postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus?connect_timeout=5`
-- `JWT_SECRET` (clé aléatoire d'au moins 32 caractères)
-- `ADMIN_PASSWORD` (mot de passe robuste d'au moins 12 caractères)
-- LLM (voir § 6) : `OLLAMA_MODEL`, `LLM_MODEL_CHOICE`, `OLLAMA_FINETUNED_MODEL`, `OLLAMA_THINK=false`
+À définir dans `.env` (jamais versionné) :
+- `ENVIRONMENT=dev` (ou `production`), `DATABASE_URL=postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus?connect_timeout=5`
+- `JWT_SECRET` (≥ 32 caractères aléatoires), `ADMIN_EMAIL`, `ADMIN_PASSWORD` (≥ 12 caractères)
+- LLM (§ 6) : `LLM_MODEL_CHOICE=finetuned`, `OLLAMA_FINETUNED_MODEL=smartcampus-derja-qwen3-4b`, `OLLAMA_THINK=false`
+- Recherche sémantique (§ 7) : `EMBEDDING_BACKEND=hybrid` (ou `local`, sans Ollama)
 
-### Étape 4 : Migrations de schéma (Alembic)
-Appliquez les migrations vers la version la plus récente :
+### Étape 4 : Modèles Ollama
 ```powershell
-python -m alembic upgrade head
+ollama pull gemma3:1b             # modèle de repli
+ollama pull nomic-embed-text      # embeddings (274 Mo), pour EMBEDDING_BACKEND=hybrid ou ollama
+# Modèle fine-tuné : GGUF produit par le notebook 07 (voir § 9)
+python notebooks/colab_training/tools/evaluate_ollama.py --help
 ```
 
-### Étape 4b : Peuplement des données officielles (SA-14, SA-18)
-Pour initialiser le catalogue complet (32 filières officielles IIT et ISB, 45 spécialités, conditions d'admission, tarifs réels et synchronisation des 41 documents RAG) :
+### Étape 5 : Base de données
 ```powershell
-python -m db.seed
+python -m alembic upgrade head    # migrations 001 à 007
+python -m db.seed                 # catalogue officiel IIT / ISB, conditions, tarifs, comptes de démonstration
 ```
+Au premier démarrage, l'API importe aussi les 41 documents officiels dans la table `official_documents` et les indexe dans la base vectorielle (quelques secondes).
 
-Pour revenir en arrière (rollback) si nécessaire :
-```powershell
-python -m alembic downgrade base
-```
-
-### Étape 5 : Lancement du serveur
+### Étape 6 : Lancement
 ```powershell
 python -m uvicorn app.main:app --reload --port 8000
+cd frontend; copy .env.example .env.local; npm install; npm run dev
 ```
-- Documentation Swagger interactive : http://127.0.0.1:8000/docs
-- Sonde de vivacité : http://127.0.0.1:8000/health/live
-- Sonde de préparation (vérification DB) : http://127.0.0.1:8000/health/ready
+- Frontend : http://localhost:3000 — Swagger : http://127.0.0.1:8000/docs
+- Sondes : `/health/live`, `/health/ready` (vérifie PostgreSQL)
 
 ---
 
-## 3. Exécution des Tests
-
-Les tests s'exécutent sur la base PostgreSQL dédiée `smartcampus_test` :
+## 3. Tests
 
 ```powershell
-# Exécution complète de la suite de tests (118 tests - 100% passants)
+# Backend (base PostgreSQL smartcampus_test) : 247 tests, 2 ignorés
 $env:TEST_DATABASE_URL="postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus_test"
-python -m pytest -v
+python -m pytest -q
 
-# Pipeline de fine-tuning (80 tests, sans GPU)
+# Frontend : 24 tests (Vitest), typage et lint
+cd frontend; npx vitest run; npx tsc --noEmit; npx eslint src
+
+# Pipeline de fine-tuning : 80 tests, sans GPU
 cd notebooks\colab_training; python -m pytest -q
-
-# Exécution avec rapport de couverture de code
-python -m pytest --cov=app --cov-report=term-missing
 ```
 
-La suite de tests couvre :
-1. Les flux nominaux visiteur → création conversation → inscription → rattachement (SA-29).
-2. La concurrence réelle PostgreSQL (verrouillage de ligne `SELECT ... FOR UPDATE`, rattachement simultané par deux candidats, idempotence).
-3. La sécurité JWT (tokens expirés, signatures corrompues, UUID invalides, rejet du rôle forgé).
-4. Le blocage des comptes désactivés.
-5. La protection du dernier administrateur actif contre la désactivation.
-6. Le rate limiting multi-niveaux (IP, email, couple IP-email, Retry-After).
-7. La validation des années académiques (ex: 2026-2027 validé, 2026-2028 refusé avec 422).
-8. L'alignement numérique Pydantic / PostgreSQL `Numeric(10, 2)` (prévention des débordements).
-9. La pagination au niveau SQL pour les utilisateurs admin et les conversations.
-10. La purge des sessions anonymes expirées selon la politique de rétention.
-11. Le service LLM : choix du modèle et repli, mode réflexion désactivé, streaming SSE (`tests/test_llm_streaming.py`).
-12. La compréhension des questions : ambiguïté et historique, derja / Arabizi, recherche documentaire, sigles IIT/ISB, contrôle des montants, prompt compact (`tests/test_llm_nlu.py`, sans appel à Ollama).
+Les tests n'appellent jamais le vrai Ollama (réponses simulées) et utilisent un dossier temporaire pour les fichiers déposés. Ils forcent `LLM_MODEL_CHOICE=default` et `EMBEDDING_BACKEND=local`.
 
-Les tests forcent `LLM_MODEL_CHOICE=default` : ils ne dépendent pas du modèle choisi dans votre `.env`.
+| Fichier | Couverture |
+|---|---|
+| `test_flow.py`, `test_concurrency.py`, `test_security*.py` | Sessions visiteurs, rattachement atomique (`FOR UPDATE`), JWT, rôles, rate limiting |
+| `test_candidatures_documents.py`, `test_academic_advanced.py` | Candidatures, pièces, équivalences, entretiens |
+| `test_llm_*.py` | Choix du modèle et repli, streaming SSE, compréhension FR / derja / Arabizi, contrôles de sortie |
+| `test_orientation.py` | Mode visiteur / étudiant, entretien d'orientation, recommandations |
+| `test_socle_technique.py` | Documents officiels, extraction, embeddings, base vectorielle, synchronisation, créneaux, compétences, agent |
+| `test_security_audit.py` | Accès aux fichiers d'autrui, dépôts limités et contrôlés, fichiers servis sans exécution, permissions |
+| `test_finalisation.py` | SA-68 (confirmations, rappels, historique), embeddings hybrides, script de nettoyage |
+
+Contrôles réels (vrai modèle) : `scripts/llm_quality_check.py` (qualité des réponses), `scripts/embedding_eval.py` (recherche sémantique).
 
 ---
 
-## 4. Sécurité & Invariants Métier
+## 4. Sécurité
 
-### A. Rattachement Atomique et Concurrence (SA-29)
-- **Problème résolu** : Le rattachement d'une session visiteur à un compte candidat est protégé contre les conditions de course via un verrouillage pessimiste PostgreSQL (`SELECT ... FOR UPDATE`).
-- **Immuabilité** : Une session déjà liée à un candidat ne peut jamais être réassignée à un autre compte (conflit `409`). L'appel répété par le même candidat est idempotent (`200`).
-- **Cohérence session / conversation** : Il est impossible qu'une conversation appartienne à un candidat tandis que sa session visiteur resterait orpheline. L'accès aux conversations liées par un visiteur anonyme ou un tiers est strictement refusé.
+### Authentification et rôles
+- **Rôle relu en base** à chaque requête protégée (jamais déduit du JWT) ; Argon2id avec rehash adaptatif.
+- **Rôles** : `candidat`, `responsable_academique_iit`, `responsable_academique_isb` (périmètre de leur établissement), `responsable_entretien`, `direction`, `admin`.
+- **Rattachement de session** (SA-29) : verrouillage pessimiste PostgreSQL, rattachement immuable, conversations d'un tiers refusées (404).
+- **Rate limiting** sur la connexion et l'inscription (IP, e-mail, couple IP-e-mail, `Retry-After`), Redis en multi-workers.
 
-### B. Authentification & Rôles Métier (Projet IA Générative 2026-2027)
-- **Rôle authoritative** : Le rôle de l'utilisateur n'est jamais déduit du token JWT. Il est systématiquement relu en base de données pour chaque requête protégée.
-- **Argon2id** : Hachage sécurisé des mots de passe avec vérification automatique de l'opportunité de rehash (`check_needs_rehash`) lors d'une authentification réussie si les paramètres de sécurité sont modifiés.
-- **Matrice des Rôles Spécifiques** :
-  1. `responsable_academique_iit` : Supervise les informations et recommandations concernant les formations IIT, vérifie la cohérence de l'orientation, consulte les résultats QCM, valide les recommandations et gère les programmes IIT.
-  2. `responsable_academique_isb` : Supervise les informations et recommandations concernant les formations ISB, vérifie la cohérence de l'orientation, consulte les résultats QCM, valide les recommandations et gère les programmes ISB.
-  3. `responsable_entretien` : Organise et réalise les entretiens des candidats préinscrits, consulte les QCM et profils, valide les créneaux, saisit les résultats et notes du jury.
-  4. `direction` : Supervise globalement le processus d'orientation, de préinscription et de conversion (entonnoir de conversion, comparatif IIT vs ISB, formations les plus demandées, dossiers en attente).
-  5. `admin` : Supervise et administre l'ensemble du système et des utilisateurs.
-  6. `candidat` : Espace candidat, formulaires de candidatures, pièces justificatives et suivi des entretiens.
+### Documents et fichiers
+- **Dépôts contrôlés** : extensions autorisées (PDF, DOCX, HTML, TXT, MD, PNG, JPEG), **signature du contenu vérifiée** (un script déguisé en image est refusé), taille limitée (`UPLOAD_MAX_BYTES`, 10 Mo, refus `413` sans lecture complète), nom de fichier assaini (pas de traversée de répertoire).
+- **Accès aux fichiers** : une pièce n'est servie qu'à son propriétaire et au personnel autorisé, et **seulement si le fichier a été réellement déposé dans le dossier de cette candidature** (un chemin saisi à la main ne peut pas désigner le fichier d'un autre candidat).
+- **Fichiers servis sans exécution** : `X-Content-Type-Options: nosniff`, `Content-Security-Policy: sandbox`, téléchargement forcé pour tout ce qui n'est pas PDF ou image.
+- **Documents officiels** : création, modification, publication et suppression réservées à l'administrateur ; brouillons et documents retirés invisibles du public ; suppression traçable.
+- **En-têtes** sur toutes les réponses : `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`.
 
-- **Comptes de Démonstration Pré-alimentés (`Password123!`)** :
-  - `admin@smartcampus.tn` (Admin)
-  - `resp.iit@smartcampus.tn` (Responsable Académique IIT)
-  - `resp.isb@smartcampus.tn` (Responsable Académique ISB)
-  - `resp.entretien@smartcampus.tn` (Responsable Entretiens)
-  - `direction@smartcampus.tn` (Direction Générale)
-  - `candidat.demo@smartcampus.tn` (Candidat démo)
-
-### C. Rate Limiting & Anti Brute-Force
-- Limiteur glissant protégeant contre le password spraying et les attaques distribuées sur un compte cible.
-- Support natif Redis via `REDIS_URL` pour les déploiements multi-instances, avec repli thread-safe en mémoire en environnement de développement.
-- Prise en charge des reverse proxies de confiance (`TRUSTED_PROXIES` et `X-Forwarded-For`).
-
-### D. Durée de Vie des Sessions & Rétention
-- Expiration glissante de 24h bornée par une durée de vie absolue maximale de 30 jours (`SESSION_MAX_TTL_DAYS`).
-- Endpoint d'administration `POST /admin/cleanup-sessions` et fonction de service pour purger les sessions orphelines expirées au-delà de 7 jours.
+### Données
+- Le chatbot ne présente jamais un document `non_verifie` comme vérifié, signale les montants et les sources absents des documents fournis et **remplace les liens inventés**.
+- Sessions : expiration glissante de 24 h bornée à 30 jours, purge via `POST /admin/cleanup-sessions`.
+- Secrets uniquement dans `.env` (exclu de Git et de l'image Docker).
 
 ---
 
 ## 5. Endpoints de l'API
 
-| Méthode | Route | Rôle requis | Description |
+Documentation interactive complète : `/docs`. Principales routes :
+
+| Méthode | Route | Rôle | Description |
 |---|---|---|---|
-| `GET` | `/health/live` | Public | Sonde de vivacité (liveness probe) |
-| `GET` | `/health/ready` | Public | Sonde de préparation vérifiant la connexion PostgreSQL |
-| `POST` | `/sessions` | Public | Crée une session anonyme (retourne jeton opaque) |
-| `GET` | `/sessions/me` | Visiteur | Consulte l'état de la session |
-| `POST` | `/sessions/link` | Candidat | Lie atomiquement la session au candidat connecté |
-| `POST` | `/auth/register` | Public | Inscription candidat (protégée par rate limit IP) |
-| `POST` | `/auth/login` | Public | Connexion JSON (anti brute-force, `Retry-After`) |
-| `GET` | `/auth/me` | Connecté | Profil de l'utilisateur connecté |
-| `GET` | `/conversations` | Visiteur / Candidat | Liste paginée des conversations (`limit`, `offset`) |
-| `POST` | `/conversations` | Visiteur / Candidat | Crée une conversation (rattachement automatique) |
-| `GET` | `/conversations/{id}` | Propriétaire | Récupère une conversation spécifique |
-| `GET` | `/programs` | Public | Catalogue des formations (filtres et recherche) |
-| `GET` | `/programs/{slug}` | Public | Détails d'une formation (conditions et tarifs) |
-| `POST` | `/programs` | Admin | Ajout d'une formation |
-| `PATCH` | `/programs/{slug}` | Admin | Modification d'une formation |
-| `DELETE` | `/programs/{slug}` | Admin | Désactivation logique d'une formation |
-| `GET` | `/programs/{slug}/admission-conditions` | Public | Liste ordonnée des conditions d'admission |
-| `POST` | `/programs/{slug}/admission-conditions` | Admin | Ajout d'une condition d'admission |
-| `PATCH` | `/admission-conditions/{id}` | Admin | Mise à jour d'une condition |
-| `DELETE` | `/admission-conditions/{id}` | Admin | Suppression d'une condition |
-| `GET` | `/programs/{slug}/tariffs` | Public | Tarifs filtrés par année académique |
-| `POST` | `/programs/{slug}/tariffs` | Admin | Ajout d'un tarif annuel |
-| `PATCH` | `/tariffs/{id}` | Admin | Mise à jour d'un tarif |
-| `DELETE` | `/tariffs/{id}` | Admin | Suppression d'un tarif |
-| `GET` | `/admin/users` | Admin | Liste paginée des utilisateurs (`limit`, `offset`) |
-| `POST` | `/admin/users` | Admin | Création d'un utilisateur par un admin (avec n'importe quel rôle) |
-| `PATCH` | `/admin/users/{id}` | Admin | Activation/désactivation (protection dernier admin) |
-| `GET` | `/admin/roles` | Admin | Liste exhaustive des rôles système, descriptions et permissions |
-| `GET` | `/dashboard/stats` | Direction / Admin / Responsables | Tableau de bord décisionnel (KPI, entonnoir, comparatif IIT/ISB) |
-| `POST` | `/admin/cleanup-sessions` | Admin | Purge des sessions anonymes expirées |
-| `POST` | `/conversations/{id}/messages` | Propriétaire | Envoie un message et génère la réponse LLM (mémoire conversationnelle) |
-| `POST` | `/conversations/{id}/messages/stream` | Propriétaire | Idem en flux SSE (`user_message`, `token`, `done`, `error`) |
-| `POST` | `/llm/chat` | Clé `X-API-Key` ou connecté | Question directe au LLM (RAG, historique optionnel) |
-| `POST` | `/llm/chat/stream` | Clé `X-API-Key` ou connecté | Idem en flux SSE (`token`, `done`, `error`) |
-| `GET` | `/llm/health` | Public | Connectivité Ollama et disponibilité du modèle |
-| `GET` | `/llm/models` | Clé / connecté | Modèles installés dans Ollama |
-| `GET` | `/llm/evaluations/questions` | Clé / connecté | Les 19 questions d'évaluation SA-32 |
-| `POST` | `/llm/evaluations/run` | Clé / connecté | Exécute l'évaluation SA-32 sur le modèle actif |
-| `GET` | `/conversations/{id}/messages` | Propriétaire | Consulte l'historique complet des messages de la conversation |
-| `POST` | `/applications` | Candidat | Dépôt d'un dossier de candidature pour un programme |
-| `GET` | `/applications` | Candidat / Staff | Liste des candidatures (filtrée par candidat, ou par établissement IIT/ISB) |
-| `GET` | `/applications/{id}` | Candidat / Staff | Consultation du détail d'un dossier de candidature |
-| `PATCH` | `/applications/{id}` | Candidat / Admin | Mise à jour des notes d'une candidature |
-| `PATCH` | `/applications/{id}/status` | Admin / Direction / Responsable | Validation/refus ou mise à jour de statut d'une candidature |
-| `POST` | `/applications/{id}/documents` | Candidat | Dépôt d'un document justificatif (diplôme, CIN, etc.) |
-| `GET` | `/applications/{id}/documents` | Candidat / Staff | Liste des documents d'une candidature |
-| `PATCH` | `/documents/{id}/verify` | Admin / Resp. Académique | Validation de conformité d'une pièce justificative |
-| `GET` | `/programs/{slug}/specialties` | Public | Liste des spécialités rattachées à une formation |
-| `POST` | `/programs/{slug}/specialties` | Admin / Resp. Académique | Ajout d'une spécialité |
-| `GET` | `/programs/{slug}/courses` | Public | Liste des matières enseignées (filtres semestre/spécialité) |
-| `POST` | `/programs/{slug}/courses` | Admin / Resp. Académique | Ajout d'une matière enseignée |
-| `GET` | `/users/me/academic-profile` | Candidat | Consultation de son profil académique détaillé |
-| `POST` | `/users/me/academic-profile` | Candidat | Création ou mise à jour du profil académique |
-| `POST` | `/equivalences` | Candidat | Dépôt d'une demande d'équivalence de diplôme |
-| `GET` | `/equivalences` | Candidat / Staff | Liste des demandes d'équivalence |
-| `PATCH` | `/equivalences/{id}/review` | Admin / Resp. Académique | Décision et validation d'une demande d'équivalence selon l'institution |
-| `POST` | `/applications/{id}/interview` | Admin / Resp. Entretien | Programmation d'un rendez-vous d'entretien |
-| `GET` | `/applications/{id}/interview` | Candidat / Staff | Consultation du rendez-vous d'entretien |
-| `POST` | `/applications/{id}/interview/result` | Admin / Resp. Entretien | Enregistrement de l'évaluation et des notes du jury |
-| `GET` | `/applications/{id}/interview/result` | Candidat / Staff | Consultation des résultats de l'entretien |
-| `POST` | `/documents/{id}/versions` | Propriétaire | Dépôt d'une nouvelle version d'un document révisé |
-| `GET` | `/documents/{id}/versions` | Propriétaire / Admin | Historique des versions d'un document |
-| `POST` | `/documents/{id}/vector-sync` | Admin | Déclenchement du traitement automatique de vectorisation (RAG) |
-| `GET` | `/admin/vector-sync-tasks` | Admin | Journal des traitements vectoriels de la base documentaire |
-| `GET` | `/admin/sync-logs` | Admin | Journal de synchronisation et d'audit des données |
-| `POST` | `/admin/sync-catalog` | Admin | Déclenchement de la synchronisation / seeding du catalogue |
+| `GET` | `/health/live`, `/health/ready` | Public | Sondes de vivacité et de préparation |
+| `POST` | `/sessions` · `GET /sessions/me` · `POST /sessions/link` | Visiteur / Candidat | Session anonyme et rattachement au compte |
+| `POST` | `/auth/register` · `/auth/login` · `GET /auth/me` | Public / Connecté | Inscription, connexion, profil |
+| `GET/POST` | `/conversations` · `/conversations/{id}` | Visiteur / Candidat | Conversations (propriétaire uniquement) |
+| `POST` | `/conversations/{id}/messages` · `/messages/stream` | Propriétaire | Message → agent → réponse (JSON ou SSE ; l'événement `done` indique l'outil choisi) |
+| `POST` | `/conversations/{id}/orientation/start` | Propriétaire | Mode étudiant : pose la question d'orientation en attente |
+| `GET` | `/programs` · `/programs/{slug}` (+ conditions, tarifs, spécialités, cours) | Public | Catalogue ; écriture réservée aux responsables / admin |
+| `POST/GET/PATCH` | `/applications` · `/applications/{id}` · `/applications/{id}/submit` · `/status` | Candidat / Staff | Candidatures et préinscription |
+| `GET` | `/applications/{id}/history` | Propriétaire / Staff | Historique des statuts (SA-68) |
+| `POST` | `/applications/{id}/documents/upload` · `GET /documents/{id}/file` | Propriétaire / Staff | Dépôt et téléchargement réels des pièces |
+| `POST` | `/documents/{id}/versions/upload` | Propriétaire | Nouvelle version d'une pièce |
+| `POST/GET` | `/equivalences` · `POST /equivalences/pre-analysis` | Candidat / Staff | Demandes d'équivalence avec pré-analyse (SA-69) |
+| `POST/GET/DELETE` | `/interview-slots` | Resp. entretien / Admin (création) · Candidat (lecture) | Créneaux d'entretien (SA-73) |
+| `POST` | `/applications/{id}/interview/book` · `/interview/cancel` | Candidat | Réservation et annulation (≥ 24 h avant) |
+| `POST/GET` | `/applications/{id}/interview` · `/interview/result` | Resp. entretien / Admin | Programmation manuelle et résultat du jury |
+| `GET` | `/users/me/notifications` | Candidat | Confirmations, rappels, annulations, statut (SA-68) |
+| `GET` · `POST` | `/admin/notifications` · `/admin/notifications/dispatch` | Resp. entretien / Admin | Journal d'envoi, envoi des rappels échus |
+| `GET/POST` | `/users/me/academic-profile` · `/users/me/orientation` | Candidat | Profil académique et avancement de l'entretien d'orientation |
+| `POST/GET` | `/users/me/competence-assessment/start` · `/answer` · `/users/me/competence-report` | Candidat | Entretien de compétences et rapport (SA-77) |
+| `GET` | `/official-documents` · `/official-documents/{slug}` | Public (publiés) / Staff | Documents officiels du RAG |
+| `POST/PATCH/DELETE` | `/official-documents` · `/upload` · `/{slug}` · `/{slug}/publish` · `/unpublish` | Admin | Gestion et publication (SA-41) |
+| `GET` | `/official-documents/{slug}/chunks` · `/file` | Admin | Extraits indexés, fichier source |
+| `GET` | `/rag/search?q=` | Clé / connecté / session | Recherche sémantique |
+| `GET` · `POST` | `/admin/vector-sync/status` · `/admin/vector-sync/run` | Admin | État de l'index, synchronisation immédiate |
+| `POST` | `/llm/chat` · `/llm/chat/stream` · `GET /llm/health` · `/llm/models` · `/llm/evaluations/*` | Clé / connecté | Accès direct au LLM et évaluation SA-32 |
+| `GET` | `/dashboard/stats` | Staff | Tableau de bord (entonnoir, IIT vs ISB) |
+| `GET/POST/PATCH` | `/admin/users` · `/admin/roles` · `/admin/sync-logs` · `/admin/cleanup-sessions` | Admin | Administration |
 
 ---
 
-## 6. Assistant conversationnel (LLM)
+## 6. Assistant conversationnel
 
-### Configuration (`.env`)
+### Modes et orchestration (SA-60)
 
-| Variable | Valeur actuelle | Rôle |
+```mermaid
+flowchart TD
+    M[Message reçu] --> Q{Statut réel<br/>JWT candidat +<br/>conversation à son compte ?}
+    Q -- Étudiant --> E1{Entretien de compétences<br/>en cours ou demandé ?}
+    E1 -- oui --> COMP[competence : question suivante<br/>ou rapport]
+    E1 -- non --> E2{Rendez-vous /<br/>équivalence ?}
+    E2 -- oui --> DOS[Réponse depuis le dossier<br/>+ rappel de la question d'orientation]
+    E2 -- non --> E3{Réponse à la question<br/>d'orientation ?}
+    E3 -- oui --> ORI[Profil enregistré → question suivante<br/>ou 2-3 licences recommandées]
+    E3 -- non --> RAGE[RAG + modèle fine-tuné<br/>+ rappel de la question en attente]
+    Q -- Visiteur --> V1{Rendez-vous /<br/>équivalence ?}
+    V1 -- oui --> PROC[Procédure + invitation à créer un compte]
+    V1 -- non --> V2{Description de profil ?<br/>« bac science, n7eb math »}
+    V2 -- oui --> SUG[2-3 formations adaptées<br/>prépa incluse]
+    V2 -- non --> RAGV[RAG + modèle fine-tuné<br/>+ invitation « Créer mon compte »]
+```
+
+- **Visiteur** : aucune question sur son parcours ; une courte invitation à créer un compte suit chaque réponse.
+- **Étudiant** : entretien d'orientation (7 questions, une à la fois, sans répétition, profil enregistré), puis 2 à 3 licences justifiées et sourcées ; « test de compétences » lance l'entretien de compétences (rapport par compétence, indicatif).
+- Les outils hors RAG répondent **sans appel au modèle** (instantané, aucune invention).
+
+### Traitement d'une question (RAG)
+1. Analyse (`app/llm_nlu.py`) : langue (FR / derja / Arabizi), intention, formation et établissement, fautes de frappe, suivi de l'historique.
+2. Question vague sans référent → demande de précision immédiate.
+3. Recherche : fiches de la formation (lexicale) ; si rien n'est trouvé, **recherche sémantique** dans la base vectorielle.
+4. Appel Ollama (complet ou en flux), repli sur le modèle par défaut puis sur le moteur de règles.
+5. Contrôles de sortie : sigles IIT / ISB, points demandés manquants complétés depuis les fiches, montants et sources non fournis signalés, liens inventés remplacés, réserve « tarifs indicatifs ».
+
+### Configuration
+
+| Variable | Valeur recommandée | Rôle |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Serveur Ollama local |
-| `OLLAMA_MODEL` | `gemma3:1b` | Modèle par défaut et de repli |
-| `LLM_MODEL_CHOICE` | `finetuned` | `default` = `OLLAMA_MODEL` ; `finetuned` = `OLLAMA_FINETUNED_MODEL` |
-| `OLLAMA_FINETUNED_MODEL` | `smartcampus-derja-qwen3-4b` | Modèle fine-tuné (GGUF fusionné, installé dans Ollama) |
-| `LLM_FINETUNED_FALLBACK_TO_DEFAULT` | `true` | Repli sur `OLLAMA_MODEL` si le fine-tuné est absent, en erreur ou trop lent |
-| `OLLAMA_THINK` | `false` | Désactive le mode réflexion de Qwen3 (63 s → 6 s par réponse mesuré) |
-| `OLLAMA_KEEP_ALIVE` | `30m` | Garde le modèle en mémoire entre deux requêtes |
-| `LLM_PROMPT_STYLE` | `auto` | Prompt compact d'entraînement pour le fine-tuné, prompt de production sinon |
-| `LLM_COMPACT_MAX_TOKENS` | `512` | Longueur maximale des réponses avec le prompt compact |
-| `LLM_FALLBACK_ENABLED` | `true` | Moteur de règles déterministe si Ollama est indisponible |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Serveur Ollama |
+| `LLM_MODEL_CHOICE` / `OLLAMA_FINETUNED_MODEL` | `finetuned` / `smartcampus-derja-qwen3-4b` | Modèle fine-tuné (repli `OLLAMA_MODEL`) |
+| `OLLAMA_THINK` | `false` | Mode réflexion de Qwen3 désactivé (63 s → 6 s par réponse) |
+| `OLLAMA_KEEP_ALIVE` | `30m` | Modèle gardé en mémoire |
+| `LLM_COMPACT_NUM_CTX` / `LLM_COMPACT_MAX_TOKENS` | `2048` / `512` | Contexte réduit : +38 % de vitesse mesuré |
+| `LLM_FALLBACK_ENABLED` | `true` | Moteur de règles si Ollama est indisponible |
 
-Pour revenir à l'ancien modèle : `LLM_MODEL_CHOICE=default`, puis redémarrer le backend.
-
-### Traitement d'une question
-
-1. **Salutation courte** → réponse immédiate du moteur de règles.
-2. **Analyse** (`app/llm_nlu.py`) : langue (FR / derja arabe / Arabizi), intention (frais, inscription, admission, durée, débouchés, programme, bourse, orientation), formation et établissement cités, normalisation (accents, diacritiques arabes, lexique dialectal).
-3. **Question vague** (« 9adech ? », « kifeh ? », « قدّاش؟ ») : si l'historique cite une formation, la question est explicitée ; sinon, **demande de précision immédiate** dans la langue de l'utilisateur, sans appel au modèle.
-4. **Recherche documentaire** : fiche de la formation (documents complets) complétée par le document général si l'information manque (ex. frais) ; catalogue officiel pour « c'est quoi l'ISB ? ».
-5. **Appel Ollama** (réponse complète ou flux), avec repli sur le modèle par défaut puis sur le moteur de règles.
-6. **Contrôles de sortie** : sigles IIT / ISB mal développés corrigés, montants absents des documents fournis signalés, réserve « tarifs indicatifs » pour toute question financière.
-
-### Contrôle qualité réel
-
-```powershell
-python -X utf8 scripts/llm_quality_check.py --stream --out reports/llm_quality_apres.json
-```
-
-Résultats (13 questions, modèle fine-tuné) : **13/13** contrôles réussis (6/13 avant les améliorations), 4/4 questions vagues clarifiées, latence moyenne 10,9 s (18,2 s avant), premier morceau affiché en 0,3 à 0,6 s en flux. Détails : `reports/AMELIORATIONS_LLM_SANS_REENTRAINEMENT.md`.
+Qualité réelle (13 questions, modèle fine-tuné) : 13/13 contrôles réussis, premier morceau affiché en 0,3 à 0,7 s. Détails : `reports/AMELIORATIONS_LLM_SANS_REENTRAINEMENT.md`.
 
 ---
 
-## 7. Fine-tuning du modèle (`notebooks/colab_training/`)
+## 7. Documents officiels et base vectorielle (SA-40 à SA-50)
 
-L'entraînement se fait **uniquement sur Google Colab** (jamais sur le PC local). Voir `notebooks/colab_training/README.md`.
-
-| Notebook | Rôle |
-|---|---|
-| `01_environment_setup` | Environnement, GPU, Google Drive, secret Colab `HF_TOKEN` |
-| `02_dataset_preparation` | Construction du dataset (`DATASET_VERSION` : v1, v2, v2.1, v2.2 par défaut, v2.3) |
-| `03_model_loading` | Vérification et chargement de Qwen3-4B en 4 bits |
-| `04_qlora_training` | Entraînement QLoRA (reprise sur checkpoint, adaptation automatique au GPU) |
-| `05_model_evaluation` | Évaluation (loss, perplexité, SA-32) |
-| `06_save_to_drive` | Sauvegarde de l'adaptateur LoRA sur Drive |
-| `07_export_gguf` | Fusion + conversion GGUF Q4_K_M pour Ollama |
-
-Datasets (`notebooks/colab_training/data/`) : tous conservés. v2.2 = 3 043 exemples (FR, derja, Arabizi, mixte), base de l'entraînement actuel (loss de validation 0,2194). v2.3 = v2.2 + 104 exemples de clarification et de hors-sujet, validation et test identiques à v2.2. Aucune information universitaire n'est inventée : les réponses viennent du corpus officiel ou des règles du backend.
-
-Installation du modèle dans Ollama (après le notebook 07) :
-```powershell
-python notebooks/colab_training/tools/evaluate_ollama.py --help
+```mermaid
+flowchart LR
+    A[Admin : dépôt PDF / DOCX / HTML / TXT<br/>ou saisie] --> B[storage.py<br/>contrôles, SHA-256]
+    B --> C[text_extraction.py<br/>texte extrait]
+    C --> D[(official_documents<br/>content_hash, version)]
+    D -- empreinte ≠ indexée --> E[doc_sync.py<br/>tâche en file]
+    E --> F[embeddings.py<br/>découpage + vecteurs]
+    F --> G[(document_chunks)]
+    G --> H[vector_store.py<br/>recherche cosinus]
+    D --> I[Corpus du chatbot<br/>documents publiés]
 ```
-Le fichier GGUF fusionné (`gguf/smartcampus-derja-qwen3-4b-Q4_K_M.gguf`, ~2,5 Go) n'est pas versionné.
+
+- **Publication** : seuls les documents publiés alimentent le chatbot et la recherche ; dépublier ou supprimer retire aussi les extraits.
+- **Détection des changements** (SA-48) : empreinte du contenu ≠ empreinte indexée → réindexation ; un changement de modèle d'embeddings est détecté et entraîne une réindexation complète.
+- **Automatisation** (SA-49) : chaque modification par l'API déclenche l'indexation en arrière-plan ; au démarrage, les changements sont détectés et traités ; un verrou PostgreSQL évite les traitements concurrents entre workers.
+- **Erreurs** (SA-50) : statut `failed` avec message, relance jusqu'à `VECTOR_SYNC_MAX_ATTEMPTS` (3), tâches dépassées par une version plus récente ignorées, journal `sync_logs`.
+
+### Embeddings (SA-45)
+
+| `EMBEDDING_BACKEND` | Principe | hit@1 | hit@3 | MRR | Temps / question |
+|---|---|---|---|---|---|
+| `local` | Hachage de mots, préfixes, bigrammes et n-grammes (hors ligne) | 0,841 | 0,864 | 0,861 | 0,1 ms |
+| `ollama` | `nomic-embed-text` (CPU) | 0,773 | 0,932 | 0,845 | 25 ms |
+| **`hybrid`** (recommandé) | Concaténation pondérée local (0,35) + nomic (0,65) | **0,886** | **0,932** | **0,910** | 25 ms |
+
+Mesures sur `data/eval_embeddings.json` (44 questions FR / Arabizi / arabe tunisien) : `python -X utf8 scripts/embedding_eval.py`. En mode hybride, l'index local est tenu à jour en parallèle : si Ollama est indisponible, la recherche bascule sur l'index local au lieu d'échouer. `nomic-embed-text` tourne sur CPU (`OLLAMA_EMBED_USE_GPU=false`) pour laisser le GPU au modèle fine-tuné.
 
 ---
 
-## 8. Benchmark des modèles
+## 8. Préinscription, équivalences et entretiens (SA-68, SA-69, SA-73)
 
-`notebooks/colab_training/reports/benchmark_smartcampus_v1/` : 247 questions (FR 76, derja 57, Arabizi 57, mixte 57), mêmes conditions pour les trois modèles (température 0, GGUF Q4_K_M, RTX 3050 4 Go).
+- **Candidature** : brouillon → soumission → examen → décision ; chaque changement est historisé (`/applications/{id}/history`) et notifié au candidat.
+- **Pièces justificatives** : dépôt réel des fichiers, versions, vérification par les responsables.
+- **Équivalences** (SA-69) : pré-analyse **par règles** (niveau habituel pour le diplôme d'origine, proximité de domaine, pays) jointe à chaque demande, avec avis indicatif (`favorable` / `a_examiner` / `defavorable`) ; la décision revient à la commission.
+- **Entretiens** (SA-73) : le responsable des entretiens ouvre des créneaux ; le candidat dont le dossier est soumis réserve lui-même (double réservation impossible) et peut annuler jusqu'à 24 h avant.
+- **Confirmations et rappels** (SA-68) : confirmation immédiate, rappel `INTERVIEW_REMINDER_HOURS` (24 h) avant, message d'annulation ; dates affichées en **heure de Tunis** (`DISPLAY_TIMEZONE`). Canal `demo` : messages journalisés et visibles dans l'espace candidat (aucun e-mail réel n'est envoyé : pas de serveur SMTP configuré).
+
+---
+
+## 9. Fine-tuning et benchmark du modèle
+
+L'entraînement se fait **uniquement sur Google Colab** (`notebooks/colab_training/README.md`) : notebooks 01 (environnement, secret `HF_TOKEN`) à 07 (export GGUF Q4_K_M). Dataset v2.2 : 3 043 exemples FR / derja / Arabizi / mixte (loss de validation 0,2194) ; v2.3 ajoute 104 exemples de clarification et de hors-sujet.
+
+Benchmark (247 questions, mêmes conditions, RTX 3050 4 Go) :
 
 | | Qwen3-4B fine-tuné | Qwen3-4B original | qwen2.5:3b |
 |---|---|---|---|
@@ -327,47 +340,40 @@ Le fichier GGUF fusionné (`gguf/smartcampus-derja-qwen3-4b-Q4_K_M.gguf`, ~2,5 G
 | Hallucinations (juge LLM) | **3 %** | 20 % | 9 % |
 | Latence moyenne | 15,2 s | 15,8 s | **4,9 s** |
 
-Rapport complet : `full_benchmark_report.md` ; recommandation : `final_recommendation.md`. Point faible identifié : les demandes de précision (corrigé côté backend, et ciblé par le dataset v2.3).
+Rapports : `notebooks/colab_training/reports/benchmark_smartcampus_v1/`. Le GGUF fusionné (`gguf/…Q4_K_M.gguf`, ~2,5 Go) n'est pas versionné.
 
 ---
 
-## 9. Déploiement
+## 10. Docker
 
-### Déploiement Natif (Recommandé)
-1. Configurez un service systemd ou Windows Service pour `uvicorn app.main:app --workers 4`.
-2. Configurez un reverse proxy Nginx avec terminaison TLS (HTTPS) et transfert de l'en-tête `X-Forwarded-For`.
-3. Ajoutez l'IP de votre reverse proxy dans `TRUSTED_PROXIES` dans `.env`.
-4. Configurez un cron journalier appelant `/admin/cleanup-sessions` pour la rétention des données.
-
-### Déploiement Conteneur de l'API (Docker Compose)
-Pour conteneuriser l'API tout en conservant PostgreSQL sur la machine hôte :
 ```powershell
-docker compose up -d --build
+docker compose up -d --build              # API (8000), frontend (3000), Redis
+docker compose --profile db up -d         # + PostgreSQL fournie (installation neuve, port 5434)
 ```
-L'API communique directement avec l'instance PostgreSQL locale via `host.docker.internal:5433`.
+
+- **Base de données** : par défaut, l'instance PostgreSQL de l'hôte sur le port 5433 (`host.docker.internal`) — vos données y restent. Pour la base fournie : `DOCKER_DATABASE_URL=postgresql+psycopg://smartcampus:smartcampus@db:5432/smartcampus` dans `.env`.
+- **Ollama** : sur l'hôte (`DOCKER_OLLAMA_BASE_URL`, par défaut `http://host.docker.internal:11434`).
+- **Persistance** : volume `smartcampus_storage` pour les fichiers déposés, `smartcampus_pgdata` pour la base fournie.
+- Au démarrage, le conteneur applique les migrations (`alembic upgrade head`) puis lance `WEB_CONCURRENCY` workers ; l'indexation et l'envoi des rappels ne s'exécutent qu'une fois grâce aux verrous PostgreSQL.
+- Les secrets viennent de `.env` (`env_file`), exclu de l'image (`.dockerignore`). Le conteneur démarre en `production` : l'API **refuse de démarrer avec les secrets de développement** (`JWT_SECRET`, `ADMIN_PASSWORD` par défaut). Définissez de vrais secrets avant tout déploiement ; pour un simple essai local : `$env:DOCKER_ENVIRONMENT="dev"; docker compose up -d`.
 
 ---
 
-## Frontend Next.js (`frontend/`)
-
-Le frontend est intégré au dépôt et consomme cette API (sessions visiteurs, candidats et tous les rôles du personnel).
+## 11. Frontend Next.js (`frontend/`)
 
 | Rôle | Espace | Principales fonctions |
 |------|--------|-----------------------|
-| Visiteur (session anonyme) | `/chat` | Chat d'orientation LLM ; conversations rattachées au compte à l'inscription/connexion |
-| `candidat` | `/dashboard`, `/candidatures`, `/profil` | Candidatures (brouillon → soumission), documents, entretien, profil académique, équivalences |
-| `admin` | `/admin/*` | Tout + gestion des utilisateurs et rôles |
-| `direction` | `/admin/*` | Tableau de bord global, candidatures, statuts, catalogue (lecture) |
-| `responsable_academique_iit` / `_isb` | `/admin/*` | Périmètre de son établissement : statuts, documents, équivalences, formations |
-| `responsable_entretien` | `/admin/*` | Programmation des entretiens et saisie des résultats |
+| Visiteur | `/chat` | Chat d'orientation, suggestions de formations, bouton « Créer mon compte » |
+| `candidat` | `/chat`, `/dashboard`, `/candidatures`, `/profil` | Entretiens d'orientation et de compétences, candidatures, dépôt de fichiers, réservation d'entretien, suivi du dossier et messages, équivalences avec pré-analyse, rapport de compétences |
+| `admin` | `/admin/*` | Tout, dont utilisateurs, **Documents officiels** (dépôt, publication, état de l'index) et **Créneaux d'entretien** |
+| `direction` | `/admin/*` | Tableau de bord, candidatures, statuts |
+| `responsable_academique_iit` / `_isb` | `/admin/*` | Périmètre de son établissement : statuts, pièces, équivalences (pré-analyse), formations |
+| `responsable_entretien` | `/admin/*` | Créneaux, entretiens et résultats |
 
-Développement local :
-```powershell
-cd frontend
-copy .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8000
-npm install
-npm run dev                    # http://localhost:3000
-```
+---
 
-Docker : `docker compose up --build` démarre `backend` (8000), `frontend` (3000) et `redis` ; PostgreSQL reste sur l'hôte (port 5433).
-Pensez à inclure l'origine du frontend dans `CORS_ORIGINS`.
+## 12. Maintenance
+
+- **Données de test** : `python -X utf8 scripts/cleanup_test_data.py` liste (sans rien modifier) les comptes `@test.tn` / `@test.local` créés par les tests de bout en bout, les documents de démonstration `licence-demo-*` et tout ce qui leur est rattaché ; `--apply` les supprime, `--include-demo-staff` ajoute les comptes de démonstration du personnel. Quand l'API tourne dans Docker, les fichiers déposés sont dans le volume : lancez alors le script dans le conteneur (`docker compose exec backend python scripts/cleanup_test_data.py --apply`).
+- **Index vectoriel** : `GET /admin/vector-sync/status`, `POST /admin/vector-sync/run` (ou bouton « Synchroniser maintenant »).
+- **Rétention** : cron quotidien sur `POST /admin/cleanup-sessions`.

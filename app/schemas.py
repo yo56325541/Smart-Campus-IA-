@@ -841,3 +841,29 @@ class CompetenceTurnOut(BaseModel):
     question_index: Optional[int] = None
     total_questions: Optional[int] = None
     report: Optional[Dict[str, Any]] = None
+
+
+# ---------- Confirmations, rappels et historique du dossier (SA-68) ----------
+class NotificationOut(ORM):
+    id: uuid.UUID
+    application_id: Optional[uuid.UUID]
+    kind: str
+    channel: str
+    recipient: str
+    subject: str
+    body: str
+    status: str
+    scheduled_for: datetime
+    sent_at: Optional[datetime]
+    error: Optional[str]
+    created_at: datetime
+
+
+class StatusHistoryOut(ORM):
+    id: uuid.UUID
+    application_id: uuid.UUID
+    old_status: Optional[str]
+    new_status: str
+    changed_by: Optional[uuid.UUID]
+    comment: str
+    created_at: datetime

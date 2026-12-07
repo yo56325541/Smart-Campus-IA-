@@ -21,6 +21,7 @@ os.environ["LLM_MODEL_CHOICE"] = "default"
 import tempfile
 os.environ["STORAGE_DIR"] = tempfile.mkdtemp(prefix="smartcampus-test-storage-")
 os.environ["EMBEDDING_BACKEND"] = "local"
+os.environ["NOTIFICATION_DISPATCH_SECONDS"] = "0"  # rappels envoyés explicitement dans les tests
 
 import pytest
 from fastapi.testclient import TestClient

@@ -579,3 +579,30 @@ export interface CompetenceTurnOut {
   total_questions: number | null;
   report: CompetenceReport | null;
 }
+
+// ─── Confirmations, rappels et historique du dossier (SA-68) ─────────────────
+
+export interface NotificationOut {
+  id: string;
+  application_id: string | null;
+  kind: "confirmation_rdv" | "rappel_rdv" | "annulation_rdv" | "statut" | string;
+  channel: string;
+  recipient: string;
+  subject: string;
+  body: string;
+  status: string;
+  scheduled_for: string;
+  sent_at: string | null;
+  error: string | null;
+  created_at: string;
+}
+
+export interface StatusHistoryOut {
+  id: string;
+  application_id: string;
+  old_status: string | null;
+  new_status: string;
+  changed_by: string | null;
+  comment: string;
+  created_at: string;
+}

@@ -135,6 +135,9 @@ def create_application(
     )
     db.add(app_obj)
     try:
+        db.flush()
+        from ..notifications import record_status
+        record_status(db, app_obj, None, ApplicationStatus.draft.value, user, notify=False)  # SA-68 : historique
         db.commit()
         db.refresh(app_obj)
         logger.info(f"AUDIT: Candidat '{user.email}' a créé la candidature '{app_obj.id}' pour le programme '{program.slug}'")
@@ -238,6 +241,8 @@ def submit_application(
 
     app_obj.status = ApplicationStatus.submitted
     app_obj.updated_at = datetime.now(timezone.utc)
+    from ..notifications import record_status
+    record_status(db, app_obj, ApplicationStatus.draft.value, ApplicationStatus.submitted.value, user)
     db.commit()
     db.refresh(app_obj)
     logger.info(f"AUDIT: Candidat '{user.email}' a soumis la candidature '{application_id}'")
@@ -262,6 +267,10 @@ def update_application_status(
     old_status = app_obj.status.value
     app_obj.status = body.status
     app_obj.updated_at = datetime.now(timezone.utc)
+    if old_status != body.status.value:
+        # SA-68 : historique du dossier et message au candidat
+        from ..notifications import record_status
+        record_status(db, app_obj, old_status, body.status.value, user)
     db.commit()
     db.refresh(app_obj)
     logger.info(f"AUDIT: Utilisateur '{user.email}' ({user.role.value}) a changé le statut de la candidature '{application_id}' : {old_status} -> {body.status.value}")
@@ -610,6 +619,9 @@ def schedule_interview(
         notes=body.notes
     )
     db.add(interview)
+    # SA-68 : confirmation immédiate et rappel programmé pour le candidat
+    from ..notifications import interview_booked
+    interview_booked(db, app_obj, interview)
     db.commit()
     db.refresh(interview)
     logger.info(f"AUDIT: Entretien programmé pour la candidature '{application_id}' par '{interviewer.email}' le {body.scheduled_at}")

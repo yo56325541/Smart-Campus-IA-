@@ -9,15 +9,18 @@ from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .. import competence, scheduling
+from .. import competence, notifications, scheduling
 from ..database import get_db
 from ..deps import get_current_user, require_candidat, require_roles
 from ..equivalence_analysis import analyze
-from ..models import (Application, Document, DocumentType, DocumentVersion, InterviewSlot, Program, Role, User)
+from ..models import (Application, ApplicationStatusHistory, Document, DocumentType, DocumentVersion,
+                      InterviewSlot, Notification, Program, Role, User)
 from ..schemas import (CompetenceAnswerIn, CompetenceTurnOut, DocumentOut, DocumentVersionOut,
                        EquivalencePreAnalysisIn, EquivalencePreAnalysisOut, InterviewBookingIn, InterviewOut,
-                       InterviewSlotBatchIn, InterviewSlotIn, InterviewSlotOut)
-from ..storage import StorageError, absolute_path, save_upload
+                       InterviewSlotBatchIn, InterviewSlotIn, InterviewSlotOut, NotificationOut,
+                       StatusHistoryOut)
+from ..storage import (INLINE_TYPES, SAFE_FILE_HEADERS, StorageError, UploadTooLarge, absolute_path,
+                       is_within, read_upload, save_upload)
 from .applications import can_access_application
 
 logger = logging.getLogger("smartcampus.candidate_services")
@@ -114,9 +117,11 @@ async def upload_application_document(application_id: uuid.UUID, file: UploadFil
     app_obj = db.get(Application, application_id)
     if not app_obj or not can_access_application(user, app_obj):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Candidature introuvable")
-    data = await file.read()
     try:
+        data = await read_upload(file)
         stored = save_upload(data, file.filename or "piece", folder=f"applications/{application_id}")
+    except UploadTooLarge as exc:
+        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, str(exc))
     except StorageError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
     doc = Document(application_id=app_obj.id, user_id=app_obj.user_id, document_type=document_type,
@@ -140,9 +145,11 @@ async def upload_document_version(document_id: uuid.UUID, file: UploadFile = Fil
     doc = db.get(Document, document_id)
     if not doc or (user.role != Role.admin and doc.user_id != user.id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document introuvable")
-    data = await file.read()
     try:
+        data = await read_upload(file)
         stored = save_upload(data, file.filename or doc.filename, folder=f"applications/{doc.application_id}")
+    except UploadTooLarge as exc:
+        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, str(exc))
     except StorageError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
     doc.current_version += 1
@@ -164,7 +171,9 @@ def download_document_file(document_id: uuid.UUID, user: User = Depends(get_curr
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document introuvable")
     allowed = doc.user_id == user.id or user.role == Role.admin or (
         doc.application is not None and can_access_application(user, doc.application))
-    if not allowed:
+    # Seuls les fichiers réellement déposés dans le dossier de CETTE candidature sont servis : un chemin saisi à la
+    # main (ancienne API JSON) ne peut pas désigner le fichier d'un autre candidat.
+    if not allowed or doc.application_id is None or not is_within(doc.file_path, f"applications/{doc.application_id}"):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document introuvable")
     try:
         path = absolute_path(doc.file_path)
@@ -172,7 +181,8 @@ def download_document_file(document_id: uuid.UUID, user: User = Depends(get_curr
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Fichier introuvable")
     if not path.exists():
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Fichier introuvable (dépôt sans fichier)")
-    return FileResponse(path, media_type=doc.mime_type, filename=doc.filename)
+    return FileResponse(path, media_type=doc.mime_type, filename=doc.filename, headers=SAFE_FILE_HEADERS,
+                        content_disposition_type="inline" if doc.mime_type in INLINE_TYPES else "attachment")
 
 
 # ---------------------------------------------------------------------------
@@ -220,3 +230,43 @@ def get_competence_report(user: User = Depends(require_candidat), db: Session = 
     if last is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Aucun rapport de compétences : passe d'abord l'entretien")
     return CompetenceTurnOut(status="completed", message=competence.report_markdown(last.report), report=last.report)
+
+
+# ---------------------------------------------------------------------------
+# SA-68 : confirmations, rappels et historique du dossier
+# ---------------------------------------------------------------------------
+@router.get("/users/me/notifications", response_model=list[NotificationOut])
+def my_notifications(user: User = Depends(require_candidat), db: Session = Depends(get_db)):
+    """Messages reçus par le candidat (confirmation, rappel, annulation d'entretien, statut du dossier)."""
+    notifications.dispatch_due(db)
+    return db.scalars(select(Notification).where(Notification.user_id == user.id,
+                                                 Notification.status.in_(("envoye", "echec")))
+                      .order_by(Notification.created_at.desc()).limit(100)).all()
+
+
+@router.get("/applications/{application_id}/history", response_model=list[StatusHistoryOut])
+def application_history(application_id: uuid.UUID, user: User = Depends(get_current_user),
+                        db: Session = Depends(get_db)):
+    """Historique des changements de statut de la candidature (candidat propriétaire ou personnel autorisé)."""
+    app_obj = db.get(Application, application_id)
+    if not app_obj or not can_access_application(user, app_obj):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Candidature introuvable")
+    return db.scalars(select(ApplicationStatusHistory).where(ApplicationStatusHistory.application_id == app_obj.id)
+                      .order_by(ApplicationStatusHistory.created_at)).all()
+
+
+@router.get("/admin/notifications", response_model=list[NotificationOut])
+def notification_log(status_filter: Optional[str] = Query(None, alias="status", max_length=20),
+                     limit: int = Query(100, ge=1, le=500), staff: User = Depends(require_interview_staff),
+                     db: Session = Depends(get_db)):
+    """Journal d'envoi (US-034) : tous les messages, y compris les rappels programmés."""
+    stmt = select(Notification).order_by(Notification.created_at.desc()).limit(limit)
+    if status_filter:
+        stmt = stmt.where(Notification.status == status_filter)
+    return db.scalars(stmt).all()
+
+
+@router.post("/admin/notifications/dispatch")
+def dispatch_notifications(admin: User = Depends(require_roles(Role.admin)), db: Session = Depends(get_db)):
+    """Envoie maintenant les rappels arrivés à échéance (aussi fait automatiquement en arrière-plan)."""
+    return {"sent": notifications.dispatch_due(db)}

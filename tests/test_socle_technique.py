@@ -203,7 +203,7 @@ def test_sync_errors_are_recorded_retried_and_superseded_versions_skipped(c):
     class Broken:
         name = "local-hashing-v2-512"
 
-        def embed(self, texts):
+        def embed_documents(self, texts):
             raise embeddings.EmbeddingError("service d'embeddings indisponible")
 
     with patch("app.doc_sync.get_embedder", return_value=Broken()):

@@ -97,6 +97,12 @@ class LocalEmbedder:
                 out[row] /= norm
         return out
 
+    def embed_documents(self, texts: Sequence[str]) -> np.ndarray:
+        return self.embed(texts)
+
+    def embed_queries(self, texts: Sequence[str]) -> np.ndarray:
+        return self.embed(texts)
+
 
 class OllamaEmbedder:
     def __init__(self, model: str | None = None):
@@ -105,8 +111,11 @@ class OllamaEmbedder:
 
     def embed(self, texts: Sequence[str]) -> np.ndarray:
         try:
-            r = httpx.post(f"{settings.ollama_base_url.rstrip('/')}/api/embed",
-                           json={"model": self.model, "input": list(texts)}, timeout=120)
+            payload: dict = {"model": self.model, "input": list(texts), "keep_alive": settings.ollama_keep_alive}
+            if not settings.ollama_embed_use_gpu:
+                # Sur CPU : le modèle d'embeddings ne chasse pas le modèle de conversation de la mémoire du GPU
+                payload["options"] = {"num_gpu": 0}
+            r = httpx.post(f"{settings.ollama_base_url.rstrip('/')}/api/embed", json=payload, timeout=120)
         except httpx.HTTPError as exc:
             raise EmbeddingError(f"Ollama injoignable pour les embeddings : {exc}") from exc
         if r.status_code != 200:
@@ -117,9 +126,44 @@ class OllamaEmbedder:
         norms = np.linalg.norm(vecs, axis=1, keepdims=True)
         return vecs / np.where(norms == 0, 1, norms)
 
+    # nomic-embed-text est entraîné avec des préfixes de tâche : sans eux, la recherche est nettement moins bonne
+    def _prefix(self, kind: str) -> str:
+        return f"search_{kind}: " if "nomic" in self.model else ""
+
+    def embed_documents(self, texts: Sequence[str]) -> np.ndarray:
+        return self.embed([self._prefix("document") + t for t in texts])
+
+    def embed_queries(self, texts: Sequence[str]) -> np.ndarray:
+        return self.embed([self._prefix("query") + t for t in texts])
+
+
+class HybridEmbedder:
+    """Concaténation pondérée [√w · local, √(1−w) · Ollama] : le cosinus vaut w·cos_local + (1−w)·cos_ollama.
+    Mesuré sur data/eval_embeddings.json (44 questions FR / Arabizi / arabe) : meilleur que chaque méthode seule —
+    le local reconnaît les mots exacts et l'Arabizi, nomic-embed-text les synonymes et paraphrases."""
+
+    def __init__(self, weight: float | None = None):
+        self.local = LocalEmbedder()
+        self.ollama = OllamaEmbedder()
+        self.w = settings.hybrid_local_weight if weight is None else weight
+        self.name = f"hybrid-{self.local.name}+{self.ollama.model}-w{self.w:g}"[:100]
+
+    def _join(self, a: np.ndarray, b: np.ndarray) -> np.ndarray:
+        return np.hstack([np.sqrt(self.w) * a, np.sqrt(1 - self.w) * b]).astype(np.float32)
+
+    def embed_documents(self, texts: Sequence[str]) -> np.ndarray:
+        return self._join(self.local.embed_documents(texts), self.ollama.embed_documents(texts))
+
+    def embed_queries(self, texts: Sequence[str]) -> np.ndarray:
+        return self._join(self.local.embed_queries(texts), self.ollama.embed_queries(texts))
+
+    embed = embed_documents
+
 
 def get_embedder():
     backend = (settings.embedding_backend or "local").strip().lower()
     if backend == "ollama":
         return OllamaEmbedder()
+    if backend == "hybrid":
+        return HybridEmbedder()
     return LocalEmbedder()

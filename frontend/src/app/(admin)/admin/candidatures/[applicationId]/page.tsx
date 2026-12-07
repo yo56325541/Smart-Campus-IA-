@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ClipboardList } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { DocumentsPanel, InterviewPanel } from "@/components/applications/ApplicationPanels";
+import { ApplicationFollowUp } from "@/components/applications/ApplicationFollowUp";
 import { useCampus } from "@/components/providers/CampusProvider";
 import { Alert } from "@/components/ui/Alert";
 import { StatusBadge } from "@/components/ui/Badge";
@@ -210,6 +211,12 @@ export default function StaffApplicationDetailPage() {
               applicationId={application.id}
               accessToken={accessToken}
               canManage={can.manageInterviews(role)}
+            />
+            <ApplicationFollowUp
+              key={`${application.status}-${application.updated_at}`}
+              applicationId={application.id}
+              accessToken={accessToken}
+              showMessages={false}
             />
           </div>
 

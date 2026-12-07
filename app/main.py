@@ -46,7 +46,11 @@ async def lifespan(app: FastAPI):
     else:
         with SessionLocal() as db:
             bootstrap_documents(db)
+    # Envoi des rappels d'entretien arrivés à échéance (SA-68)
+    from .notifications import start_dispatcher, stop_dispatcher
+    start_dispatcher()
     yield
+    stop_dispatcher()
 
 
 app = FastAPI(
@@ -64,6 +68,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# En-têtes de sécurité sur toutes les réponses de l'API
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
 
 
 # Middleware Request-ID et Observabilité

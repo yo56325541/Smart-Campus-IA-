@@ -20,7 +20,8 @@ from ..deps import get_optional_user, require_admin, verify_llm_access
 from ..models import DocumentChunk, OfficialDocument, Role, User
 from ..schemas import (DocumentChunkOut, OfficialDocumentIn, OfficialDocumentOut, OfficialDocumentUpdate,
                        SemanticHitOut, VectorSyncRunOut, VectorSyncStatusOut)
-from ..storage import StorageError, absolute_path, save_upload
+from ..storage import (SAFE_FILE_HEADERS, StorageError, UploadTooLarge, absolute_path, read_upload,
+                       save_upload)
 from ..text_extraction import extract_text
 
 logger = logging.getLogger("smartcampus.official_documents")
@@ -106,8 +107,10 @@ def download_official_file(slug: str, db: Session = Depends(get_db)):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Fichier introuvable")
     if not path.exists():
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Fichier introuvable")
+    # Fichier source servi en téléchargement, jamais exécuté par le navigateur (HTML déposé, etc.)
     return FileResponse(path, media_type=doc.mime_type or "application/octet-stream",
-                        filename=doc.original_filename or path.name)
+                        filename=doc.original_filename or path.name, headers=SAFE_FILE_HEADERS,
+                        content_disposition_type="attachment")
 
 
 # ---------------------------------------------------------------------------
@@ -149,9 +152,11 @@ async def upload_official_document(
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Identifiant invalide (minuscules, chiffres, tirets)")
     if verification_status not in ("non_verifie", "verifie"):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Statut de vérification invalide")
-    data = await file.read()
     try:
+        data = await read_upload(file)
         stored = save_upload(data, file.filename or "document", folder=f"official/{slug}")
+    except UploadTooLarge as exc:
+        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, str(exc))
     except StorageError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
     extraction = extract_text(data, stored.filename, stored.mime_type)

@@ -11,6 +11,7 @@ import { CenteredSpinner } from "@/components/ui/Spinner";
 import { useCampus } from "@/components/providers/CampusProvider";
 import { getMyApplication, submitApplication } from "@/lib/api/campus";
 import { DocumentsPanel, InterviewPanel } from "@/components/applications/ApplicationPanels";
+import { ApplicationFollowUp } from "@/components/applications/ApplicationFollowUp";
 import { Button } from "@/components/ui/Button";
 import { getPrograms } from "@/lib/api/programs";
 import {
@@ -231,6 +232,12 @@ export default function CandidateApplicationDetailPage() {
                 accessToken={accessToken}
                 canManage={false}
                 canBook={application.status === "submitted" || application.status === "under_review"}
+              />
+              <ApplicationFollowUp
+                key={`${application.status}-${application.updated_at}`}
+                applicationId={application.id}
+                accessToken={accessToken}
+                showMessages
               />
             </>
           )}

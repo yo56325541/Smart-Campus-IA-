@@ -12,7 +12,7 @@ import numpy as np
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from .embeddings import get_embedder
+from .embeddings import EmbeddingError, LocalEmbedder, get_embedder
 from .models import DocumentChunk, OfficialDocument
 
 _lock = threading.Lock()
@@ -28,8 +28,10 @@ def invalidate() -> None:
 
 def replace_chunks(db: Session, doc: OfficialDocument, texts: Sequence[str], vectors: np.ndarray,
                    model: str, content_hash: str) -> int:
-    """Remplace les extraits d'un document (idempotent : un document = un jeu d'extraits à jour)."""
-    db.execute(delete(DocumentChunk).where(DocumentChunk.official_document_id == doc.id))
+    """Remplace les extraits d'un document pour CE modèle d'embeddings (idempotent). Les extraits d'un autre modèle
+    sont conservés : l'index local reste disponible en secours pendant et après un changement de modèle."""
+    db.execute(delete(DocumentChunk).where(DocumentChunk.official_document_id == doc.id,
+                                           DocumentChunk.embedding_model == model))
     for i, (text, vec) in enumerate(zip(texts, vectors)):
         db.add(DocumentChunk(official_document_id=doc.id, chunk_index=i, text=text,
                              embedding=[round(float(x), 6) for x in vec], embedding_model=model,
@@ -64,7 +66,9 @@ def _load(db: Session, model: str):
                OfficialDocument.institution, OfficialDocument.verification_status, OfficialDocument.source_url)
         .join(OfficialDocument, OfficialDocument.id == DocumentChunk.official_document_id)
         .where(OfficialDocument.is_published.is_(True), OfficialDocument.deleted_at.is_(None),
-               DocumentChunk.embedding_model == model)
+               DocumentChunk.embedding_model == model,
+               # jamais d'extrait d'une ancienne version du document (index de secours d'un autre modèle)
+               DocumentChunk.content_hash == OfficialDocument.content_hash)
         .order_by(OfficialDocument.position, DocumentChunk.chunk_index)
     ).all()
     matrix = np.asarray([r[0] for r in rows], dtype=np.float32) if rows else np.zeros((0, 1), dtype=np.float32)
@@ -76,12 +80,23 @@ def _load(db: Session, model: str):
 
 def search(db: Session, query: str, k: int = 5, institution: Optional[str] = None,
            min_score: float = 0.0) -> List[Hit]:
+    if not (query or "").strip():
+        return []
     embedder = get_embedder()
     matrix, meta = _load(db, embedder.name)
-    if not meta or not (query or "").strip():
-        return []
-    q = embedder.embed([query])[0]
-    if matrix.shape[1] != q.shape[0]:
+    q = None
+    if meta:
+        try:
+            q = embedder.embed_queries([query])[0]
+        except EmbeddingError:
+            q = None  # Ollama indisponible : repli ci-dessous
+    if q is None and not isinstance(embedder, LocalEmbedder):
+        # Index du modèle configuré pas encore construit, ou service d'embeddings indisponible : l'index local
+        # existant reste utilisable (il n'est remplacé qu'une fois la nouvelle indexation réussie)
+        embedder = LocalEmbedder()
+        matrix, meta = _load(db, embedder.name)
+        q = embedder.embed_queries([query])[0] if meta else None
+    if q is None or matrix.shape[1] != q.shape[0]:
         return []
     scores = matrix @ q
     order = np.argsort(-scores)

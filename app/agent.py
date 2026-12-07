@@ -41,8 +41,9 @@ _DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 
 
 def fr_date(dt: datetime) -> str:
-    dt = dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    return f"{_DAYS[dt.weekday()]} {dt.day} {_MONTHS[dt.month - 1]} {dt.year} à {dt:%H:%M} (UTC)"
+    """Date dans le fuseau affiché aux candidats (heure de Tunis par défaut, SA-68 / US-032)."""
+    from .notifications import format_local
+    return format_local(dt)
 
 
 @dataclass

@@ -1,8 +1,10 @@
 services:
   # ============================================================================
   # SmartCampus AI - Backend API
-  # NOTE IMPORTANTE : La base de données PostgreSQL N'EST PAS conteneurisée.
-  # Elle s'exécute nativement sur la machine hôte (port 5433).
+  # Base de données : par défaut, l'instance PostgreSQL déjà en place sur l'hôte, port 5433 (en pratique le
+  # conteneur « smartcampus_pg », qui garde vos données). Pour une installation neuve, lancez la base fournie :
+  #   docker compose --profile db up -d    puis DATABASE_URL=...@db:5432/... (voir README).
+  # Ollama (modèle fine-tuné + embeddings) tourne sur l'hôte : http://host.docker.internal:11434
   # ============================================================================
   backend:
     build:
@@ -12,14 +14,22 @@ services:
     restart: unless-stopped
     ports:
       - "8000:8000"
+    # Secrets et réglages (JWT_SECRET, ADMIN_PASSWORD, LLM_MODEL_CHOICE…) lus dans .env, jamais copiés dans l'image
+    env_file:
+      - .env
     environment:
-      - ENVIRONMENT=production
-      # Connexion à l'instance PostgreSQL native sur l'hôte (port 5433)
-      - DATABASE_URL=postgresql+psycopg://smartcampus:smartcampus@host.docker.internal:5433/smartcampus?connect_timeout=5
+      # production par défaut : l'API refuse alors les secrets de développement (JWT_SECRET, ADMIN_PASSWORD).
+      # Essai local avec les secrets de dev : DOCKER_ENVIRONMENT=dev docker compose up -d
+      - ENVIRONMENT=${DOCKER_ENVIRONMENT:-production}
+      - DATABASE_URL=${DOCKER_DATABASE_URL:-postgresql+psycopg://smartcampus:smartcampus@host.docker.internal:5433/smartcampus?connect_timeout=5}
+      - OLLAMA_BASE_URL=${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       - REDIS_URL=redis://redis:6379/0
-      - JWT_SECRET=${JWT_SECRET}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - STORAGE_DIR=/app/storage
+      - WEB_CONCURRENCY=${WEB_CONCURRENCY:-2}
       - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000"]}
+    volumes:
+      # Fichiers déposés (documents officiels, pièces de candidature) conservés entre les redémarrages
+      - smartcampus_storage:/app/storage
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -55,3 +65,27 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+
+  # Base PostgreSQL fournie, pour une installation neuve uniquement (profil « db ») — volume nommé persistant.
+  db:
+    image: postgres:16
+    profiles: ["db"]
+    container_name: smartcampus_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=smartcampus
+      - POSTGRES_PASSWORD=smartcampus
+      - POSTGRES_DB=smartcampus
+    ports:
+      - "5434:5432"
+    volumes:
+      - smartcampus_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartcampus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  smartcampus_storage:
+  smartcampus_pgdata:

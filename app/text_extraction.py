@@ -5,6 +5,7 @@ Le résultat est normalisé (espaces, lignes vides) ; un échec est signalé, ja
 """
 from __future__ import annotations
 
+import base64
 import html
 import io
 import re
@@ -114,17 +115,60 @@ def _docx_text(data: bytes) -> str:
 _OBJ = re.compile(rb"(\d+)\s+0\s+obj(.*?)endobj", re.S)
 
 
-def _stream(body: bytes) -> Optional[bytes]:
-    m = re.search(rb"stream\r?\n(.*?)\r?\n?endstream", body, re.S)
-    if not m:
-        return None
-    raw = m.group(1)
-    if b"FlateDecode" in body:
+def _filters(body: bytes) -> List[bytes]:
+    """Filtres du flux, dans l'ordre d'application : /Filter /FlateDecode ou /Filter [ /ASCII85Decode /FlateDecode ]."""
+    dico = body[:body.find(b"stream")] if b"stream" in body else body
+    m = re.search(rb"/Filter\s*(\[[^\]]*\]|/\w+)", dico)
+    return re.findall(rb"/(\w+)", m.group(1)) if m else []
+
+
+def _decode_filter(name: bytes, raw: bytes) -> bytes:
+    if name in (b"FlateDecode", b"Fl"):
         try:
             return zlib.decompress(raw)
         except zlib.error:
             return zlib.decompressobj().decompress(raw)
-    return raw
+    if name in (b"ASCII85Decode", b"A85"):
+        data = re.sub(rb"\s", b"", raw)
+        data = data[2:] if data.startswith(b"<~") else data
+        data = data.split(b"~>")[0]
+        return base64.a85decode(data)
+    if name in (b"ASCIIHexDecode", b"AHx"):
+        data = re.sub(rb"[^0-9A-Fa-f]", b"", raw.split(b">")[0])
+        return bytes.fromhex(data.decode() + ("0" if len(data) % 2 else ""))
+    raise ValueError(f"Filtre PDF non pris en charge : {name.decode(errors='replace')}")
+
+
+def _stream(body: bytes) -> Optional[bytes]:
+    m = re.search(rb"stream\r?\n(.*?)\r?\n?endstream", body, re.S)
+    if not m:
+        return None
+    data = m.group(1)
+    for name in _filters(body):
+        if name in (b"DCTDecode", b"JPXDecode", b"CCITTFaxDecode", b"JBIG2Decode"):
+            return None  # image : pas de texte
+        data = _decode_filter(name, data)
+    return data
+
+
+def _object_stream_objects(objs: Dict[int, bytes]) -> Dict[int, bytes]:
+    """Objets compressés dans des flux /Type /ObjStm (PDF 1.5 et plus)."""
+    extra: Dict[int, bytes] = {}
+    for body in list(objs.values()):
+        if not re.search(rb"/Type\s*/ObjStm", body[:300]):
+            continue
+        try:
+            data = _stream(body) or b""
+            n = int(re.search(rb"/N\s+(\d+)", body).group(1))
+            first = int(re.search(rb"/First\s+(\d+)", body).group(1))
+        except (AttributeError, ValueError, zlib.error):
+            continue
+        header = [int(x) for x in data[:first].split()]
+        pairs = list(zip(header[0::2], header[1::2]))[:n]
+        for i, (num, off) in enumerate(pairs):
+            end = pairs[i + 1][1] if i + 1 < len(pairs) else len(data) - first
+            extra.setdefault(num, data[first + off:first + end])
+    return extra
 
 
 def _cmap(text: bytes) -> Dict[int, str]:
@@ -169,6 +213,8 @@ def _literal(s: bytes) -> str:
 
 def _pdf_text(data: bytes) -> str:
     objs = {int(m.group(1)): m.group(2) for m in _OBJ.finditer(data)}
+    for num, body in _object_stream_objects(objs).items():
+        objs.setdefault(num, body)
 
     def ref(body: bytes, key: bytes) -> Optional[int]:
         m = re.search(rb"/" + key + rb"\s+(\d+)\s+0\s+R", body)

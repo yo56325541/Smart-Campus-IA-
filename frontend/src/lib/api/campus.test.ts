@@ -13,6 +13,9 @@ import {
   getMessages,
   sendMessage,
   startOrientation,
+  getApplicationHistory,
+  getMyNotifications,
+  uploadApplicationFile,
   submitApplication,
   getMyApplication,
   getMyApplications,
@@ -101,6 +104,31 @@ describe("visitor, conversation and authentication API", () => {
       expect(headers.get("X-Session-Token")).toBeNull();
       expect(headers.get("Authorization")).toBe("Bearer candidate-token");
     }
+  });
+
+  it("reads the application history and the candidate's messages with the candidate token", async () => {
+    fetchMock.mockImplementation(async () => new Response("[]", { status: 200 }));
+
+    await getApplicationHistory("app/1", "jwt-2");
+    await getMyNotifications("jwt-2");
+
+    const [historyUrl, historyOptions] = fetchMock.mock.calls[0];
+    expect(String(historyUrl)).toContain("/applications/app%2F1/history");
+    expect(new Headers(historyOptions?.headers).get("Authorization")).toBe("Bearer jwt-2");
+    expect(String(fetchMock.mock.calls[1][0])).toContain("/users/me/notifications");
+  });
+
+  it("uploads application files as multipart without forcing a JSON content type", async () => {
+    fetchMock.mockResolvedValue(new Response("{}", { status: 201 }));
+    const file = new File(["%PDF-1.4"], "releve.pdf", { type: "application/pdf" });
+
+    await uploadApplicationFile("app-9", file, "releve_notes", "jwt-3");
+
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(String(url)).toContain("/applications/app-9/documents/upload");
+    expect(options?.body).toBeInstanceOf(FormData);
+    expect(new Headers(options?.headers).get("Content-Type")).toBeNull();
+    expect((options?.body as FormData).get("document_type")).toBe("releve_notes");
   });
 
   it("starts the orientation interview with the candidate credentials", async () => {

@@ -8,6 +8,7 @@ from typing import List, Optional
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from . import notifications
 from .models import (Application, ApplicationStatus, InterviewAppointment, InterviewSlot, InterviewStatus, User)
 
 BOOKABLE_STATUSES = (ApplicationStatus.submitted, ApplicationStatus.under_review)
@@ -73,6 +74,7 @@ def book(db: Session, user: User, app_obj: Application, slot_id: uuid.UUID) -> I
         db.add(interview)
     slot.booked_application_id = app_obj.id
     slot.booked_at = _now()
+    notifications.interview_booked(db, app_obj, interview)  # SA-68 : confirmation + rappel
     db.commit()
     db.refresh(interview)
     return interview
@@ -91,6 +93,7 @@ def cancel(db: Session, user: User, app_obj: Application) -> InterviewAppointmen
         slot.booked_application_id = None
         slot.booked_at = None
     interview.status = InterviewStatus.annule
+    notifications.interview_cancelled(db, app_obj, interview)  # SA-68
     db.commit()
     db.refresh(interview)
     return interview

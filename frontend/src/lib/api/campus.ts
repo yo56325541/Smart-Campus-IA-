@@ -31,6 +31,8 @@ import type {
   InterviewSlotOut,
   EquivalencePreAnalysis,
   CompetenceTurnOut,
+  NotificationOut,
+  StatusHistoryOut,
   RegisterIn,
   RoleInfoOut,
   SessionInfo,
@@ -677,4 +679,16 @@ export async function openDocumentFile(documentId: string, accessToken: string) 
   const url = URL.createObjectURL(await response.blob());
   window.open(url, "_blank", "noopener");
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+// ─── Confirmations, rappels et historique du dossier (SA-68) ─────────────────
+
+export function getMyNotifications(accessToken: string) {
+  return request<NotificationOut[]>("/users/me/notifications", { accessToken });
+}
+
+export function getApplicationHistory(applicationId: string, accessToken: string) {
+  return request<StatusHistoryOut[]>(`/applications/${encodeURIComponent(applicationId)}/history`, {
+    accessToken,
+  });
 }

@@ -79,11 +79,22 @@ class Settings(BaseSettings):
     # "ollama" : modèle d'embeddings servi par Ollama (OLLAMA_EMBED_MODEL, ex. nomic-embed-text après `ollama pull`)
     embedding_backend: str = "local"
     ollama_embed_model: str = "nomic-embed-text"
+    ollama_embed_use_gpu: bool = False          # CPU par défaut : GPU de 4 Go réservé au modèle fine-tuné
+    # Backend "hybrid" : poids de la partie locale (mesures : scripts/embedding_eval.py, reports/embeddings_eval.json)
+    hybrid_local_weight: float = 0.35
     embedding_dimensions: int = 512                 # backend local
     rag_chunk_chars: int = 700
     rag_chunk_overlap: int = 120
     vector_sync_max_attempts: int = 3
     vector_sync_on_startup: bool = True             # détecte les changements et indexe au démarrage
+
+    # ---- Confirmations et rappels d'entretien (SA-68) ----
+    # Fuseau horaire des créneaux affichés aux candidats (la base stocke en UTC)
+    display_timezone: str = "Africa/Tunis"
+    # "demo" : messages journalisés dans la table notifications (aucun e-mail réel envoyé)
+    notification_channel: str = "demo"
+    interview_reminder_hours: int = 24           # rappel envoyé N heures avant l'entretien
+    notification_dispatch_seconds: int = 300     # vérification des rappels à envoyer (0 = désactivé)
 
     # ---- Modèle fine-tuné optionnel (pipeline Colab QLoRA : notebooks/colab_training) ----
     # "default"   : OLLAMA_MODEL (comportement actuel, inchangé)

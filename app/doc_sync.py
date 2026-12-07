@@ -22,7 +22,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .config import settings
-from .embeddings import EmbeddingError, chunk_text, get_embedder
+from .embeddings import EmbeddingError, LocalEmbedder, chunk_text, get_embedder
 from .models import (DocumentChunk, OfficialDocument, SyncLog, SyncStatus, VectorSyncAction, VectorSyncStatus,
                      VectorSyncTask)
 from . import vector_store
@@ -114,12 +114,14 @@ def needed_action(doc: OfficialDocument, model: str) -> Optional[VectorSyncActio
 def detect_changes(db: Session) -> List[Tuple[OfficialDocument, VectorSyncAction]]:
     model = get_embedder().name
     changes = []
-    indexed_models = dict(db.execute(select(DocumentChunk.official_document_id, DocumentChunk.embedding_model)
-                                     .distinct()).all())
+    indexed_models: Dict[Any, set] = {}
+    for doc_id, chunk_model in db.execute(select(DocumentChunk.official_document_id, DocumentChunk.embedding_model)
+                                          .distinct()).all():
+        indexed_models.setdefault(doc_id, set()).add(chunk_model)
     for doc in db.scalars(select(OfficialDocument).order_by(OfficialDocument.position)).all():
         action = needed_action(doc, model)
         # Changement de modèle d'embeddings : tout est réindexé avec le nouveau modèle
-        if action is None and doc.indexed_hash is not None and indexed_models.get(doc.id) not in (None, model) \
+        if action is None and doc.indexed_hash is not None and model not in indexed_models.get(doc.id, set()) \
                 and doc.is_published and doc.deleted_at is None:
             action = VectorSyncAction.upsert
         if action is not None:
@@ -187,8 +189,12 @@ def _process(db: Session, task: VectorSyncTask, report: SyncReport) -> None:
             texts = chunk_text(doc.content, title=doc.title)
             if not texts:
                 raise ValueError("Document sans texte exploitable : extraction à refaire.")
-            vectors = embedder.embed(texts)
+            vectors = embedder.embed_documents(texts)
             n = vector_store.replace_chunks(db, doc, texts, vectors, embedder.name, doc.content_hash)
+            if not isinstance(embedder, LocalEmbedder):
+                # Index local tenu à jour en parallèle : recherche de secours si Ollama est indisponible
+                local = LocalEmbedder()
+                vector_store.replace_chunks(db, doc, texts, local.embed_documents(texts), local.name, doc.content_hash)
             doc.indexed_hash = doc.content_hash
             doc.indexed_at = _now()
             task.chunk_count = n
@@ -234,8 +240,29 @@ def retry_failed(db: Session) -> int:
     return len(tasks)
 
 
+_SYNC_LOCK_ID = 74210001  # verrou consultatif PostgreSQL : une seule synchronisation à la fois (plusieurs workers)
+
+
 def run_sync(db: Session, retry: bool = True) -> SyncReport:
-    """Détection des changements + traitement de la file + journal de synchronisation."""
+    """Détection des changements + traitement de la file + journal de synchronisation. Si une autre instance de
+    l'API synchronise déjà (plusieurs workers au démarrage), celle-ci n'en lance pas une seconde : le verrou
+    consultatif est tenu sur une connexion dédiée pendant tout le traitement."""
+    bind = db.get_bind()
+    if bind.dialect.name != "postgresql":
+        return _run_sync(db, retry)
+    from sqlalchemy import text
+    with bind.connect() as lock_conn:
+        if not lock_conn.execute(text("SELECT pg_try_advisory_lock(:k)"), {"k": _SYNC_LOCK_ID}).scalar():
+            logger.info("Synchronisation déjà en cours dans un autre processus : ignorée.")
+            return SyncReport()
+        try:
+            return _run_sync(db, retry)
+        finally:
+            lock_conn.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": _SYNC_LOCK_ID})
+            lock_conn.commit()
+
+
+def _run_sync(db: Session, retry: bool = True) -> SyncReport:
     log = SyncLog(entity_type="rag_embeddings", status=SyncStatus.in_progress)
     db.add(log)
     db.commit()
@@ -285,7 +312,11 @@ def status(db: Session) -> Dict[str, Any]:
 def bootstrap(db: Session) -> None:
     """Démarrage : import du corpus historique si besoin, puis indexation des changements."""
     try:
-        seed_from_json(db)
+        try:
+            seed_from_json(db)
+        except Exception as exc:  # autre worker en train d'importer le même corpus (identifiants uniques)
+            db.rollback()
+            logger.info(f"Import du corpus déjà fait par un autre processus : {type(exc).__name__}")
         if settings.vector_sync_on_startup:
             report = run_sync(db)
             if report.processed:
