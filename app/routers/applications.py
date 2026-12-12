@@ -35,6 +35,7 @@ from ..models import (
 from ..schemas import (
     AcademicProfileIn,
     AcademicProfileOut,
+    OrientationStatusOut,
     ApplicationIn,
     ApplicationOut,
     ApplicationStatusUpdate,
@@ -134,6 +135,9 @@ def create_application(
     )
     db.add(app_obj)
     try:
+        db.flush()
+        from ..notifications import record_status
+        record_status(db, app_obj, None, ApplicationStatus.draft.value, user, notify=False)  # SA-68 : historique
         db.commit()
         db.refresh(app_obj)
         logger.info(f"AUDIT: Candidat '{user.email}' a créé la candidature '{app_obj.id}' pour le programme '{program.slug}'")
@@ -222,6 +226,29 @@ def update_application(
     return app_obj
 
 
+@router.post("/applications/{application_id}/submit", response_model=ApplicationOut)
+def submit_application(
+    application_id: uuid.UUID,
+    user: User = Depends(require_candidat),
+    db: Session = Depends(get_db)
+):
+    """Soumission (préinscription) d'un dossier en brouillon par son candidat propriétaire."""
+    app_obj = db.get(Application, application_id)
+    if not app_obj or app_obj.user_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Candidature introuvable")
+    if app_obj.status != ApplicationStatus.draft:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Seule une candidature en brouillon peut être soumise")
+
+    app_obj.status = ApplicationStatus.submitted
+    app_obj.updated_at = datetime.now(timezone.utc)
+    from ..notifications import record_status
+    record_status(db, app_obj, ApplicationStatus.draft.value, ApplicationStatus.submitted.value, user)
+    db.commit()
+    db.refresh(app_obj)
+    logger.info(f"AUDIT: Candidat '{user.email}' a soumis la candidature '{application_id}'")
+    return app_obj
+
+
 @router.patch("/applications/{application_id}/status", response_model=ApplicationOut)
 def update_application_status(
     application_id: uuid.UUID,
@@ -240,6 +267,10 @@ def update_application_status(
     old_status = app_obj.status.value
     app_obj.status = body.status
     app_obj.updated_at = datetime.now(timezone.utc)
+    if old_status != body.status.value:
+        # SA-68 : historique du dossier et message au candidat
+        from ..notifications import record_status
+        record_status(db, app_obj, old_status, body.status.value, user)
     db.commit()
     db.refresh(app_obj)
     logger.info(f"AUDIT: Utilisateur '{user.email}' ({user.role.value}) a changé le statut de la candidature '{application_id}' : {old_status} -> {body.status.value}")
@@ -458,6 +489,16 @@ def get_my_academic_profile(
     return prof
 
 
+@router.get("/users/me/orientation", response_model=OrientationStatusOut)
+def get_my_orientation(
+    user: User = Depends(require_candidat),
+    db: Session = Depends(get_db)
+):
+    """Avancement de l'entretien d'orientation du chatbot et licences recommandées (slugs)."""
+    from .. import orientation
+    return orientation.status(db, user)
+
+
 @router.post("/users/me/academic-profile", response_model=AcademicProfileOut)
 def upsert_my_academic_profile(
     body: AcademicProfileIn,
@@ -498,6 +539,9 @@ def create_equivalence_request(
         requested_level=body.requested_level.strip(),
         status=EquivalenceStatus.pending
     )
+    # SA-69 : pré-analyse indicative jointe à la demande (aide au responsable académique, jamais une décision)
+    from ..equivalence_analysis import analyze
+    eq.pre_analysis = analyze(prog, eq.source_diploma, eq.source_institution, eq.source_country, eq.requested_level)
     db.add(eq)
     db.commit()
     db.refresh(eq)
@@ -575,6 +619,9 @@ def schedule_interview(
         notes=body.notes
     )
     db.add(interview)
+    # SA-68 : confirmation immédiate et rappel programmé pour le candidat
+    from ..notifications import interview_booked
+    interview_booked(db, app_obj, interview)
     db.commit()
     db.refresh(interview)
     logger.info(f"AUDIT: Entretien programmé pour la candidature '{application_id}' par '{interviewer.email}' le {body.scheduled_at}")

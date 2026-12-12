@@ -1,0 +1,668 @@
+﻿n;id;langue;type_question;comportement_attendu;question;reponse_du_modele;reponse_de_reference;fiches_ciblees;comportement_detecte_auto;langue_naturelle (1-5);comprehensible (oui/non);fidele_au_document (oui/non/?);comportement_adapte (oui/non);erreurs_relevees;correction_proposee;relecteur
+1;v2::clarif::comment-faire::ar_tn::p1;ar_tn;clarification;CLARIFY;نحب نسجّل، كيفاش؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;باش نعطيك جواب دقيق ورسمي : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?;;CLARIFY;;;;;;;
+2;v2::cmp::mastere-comptabilite-isb|mastere-marketing-digital-fr-isb::ar_tn::p0;ar_tn;complexe_comparaison;ANSWER;شنوّة الفرق بين Mastère Professionnel en Comptabilité و Mastère Marketing Digital (en français)؟;"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Préparation au CES de révision comptable (concours national).
+- Normes IFRS, fiscalité des sociétés, audit financier et organisationnel.
+
+**Mastère Marketing Digital** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Approche CréaDataIA : 70 % d'enseignants experts du digital, 50 % d'intégration de l'IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Débouchés : Auditeur interne, contrôleur de gestion, expert-comptable.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";mastere-comptabilite-isb, mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+3;v2::licence-mecatronique-iit::multi::frais::ar_tn;ar_tn;conversationnelle;ANSWER;و قدّاش الفلوس متاعها؟;"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Frais : 567 DT / 9 mois (5103 DT) + 800 DT inscription.
+
+> ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/";"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Frais : 567 DT / 9 mois (5103 DT) + 800 DT inscription.
+
+> ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";licence-mecatronique-iit;ANSWER;;;;;;;
+4;v2::master-mba-isb::prerequis::ar_tn::p1;ar_tn;factuelle;ANSWER;شنوّة الباك اللي يلزم باش ندخل Master of Business Administration (MBA)؟;"حسب الوثيقة الرسمية `[master-mba-isb]` (ISB) على **Master of Business Administration (MBA)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Prérequis : Licence ou maîtrise en gestion ou ingénierie, maîtrise de l'anglais et du français, entretien.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"حسب الوثيقة الرسمية `[master-mba-isb]` (ISB) على **Master of Business Administration (MBA)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Prérequis : Licence ou maîtrise en gestion ou ingénierie, maîtrise de l'anglais et du français, entretien.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";master-mba-isb;ANSWER;;;;;;;
+5;v2::offtopic::cuisine::ar_tn::p0;ar_tn;hors_sujet;REFUSE;عطيني روسات كسكسي.;"باش نعطيك جواب دقيق ورسمي : Pour obtenir une fiche officielle d'une formation, vous devez vous rapprocher directement de l'établissement. Les informations sont régulièrement vérifiées et peuvent varier sans préavis.
+
+**IIT (Institut International de Technologie)**  
+Ameni Trigui  
+74 465 020 / ameni.trigui@iit.ens.tn / https://iit.tn/
+
+**ISB (International School of Business)**  
+contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+> ℹ️ Les frais indicatifs sont à obligatoirement revalidés auprès de l'administration.
+
+**Sources :**  
+- IIT : https://iit.tn/  
+- ISB : https://isb.tn/";"سامحني، ما نجّمش نجاوبك على هاذي.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";;ANSWER;;;;;;;
+6;ORI-AR-002;ar_tn;ouverte;ANSWER;نحب نقرا ماركيتينغ، شنوّة الخيارات في ISB؟;"حسب الوثيقة الرسمية `[licence-business-intelligence-isb]` (ISB) على **Business Intelligence**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Préparation aux certifications NVIDIA Generative AI et Microsoft PL-300 (Power BI).
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";(question ouverte : pas de réponse de référence);;ANSWER;;;;;;;
+7;v2::noinfo::nombre-places::ISB::ar_tn::p0;ar_tn;sans_reponse;ABSTAIN;قدّاش من بلاصة فمّا العام هذا في ISB؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;"للأسف، المعلومة هاذي موش موجودة في المصادر الرسمية المتوفّرة.
+
+Cette information n'est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/";;CLARIFY;;;;;;;
+8;v22::clarif::c-est-combien::ar_tn::p2;ar_tn;clarification;CLARIFY;قدّاش الحق؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;باش نعطيك جواب دقيق ورسمي : Pourriez-vous préciser de quelle formation vous souhaitez connaître les frais de scolarité ou d'inscription (IIT ou ISB) ?;;CLARIFY;;;;;;;
+9;v2::cmp::mastere-droit-affaires-co-construit-isb|mastere-marketing-digital-fr-isb::ar_tn::p0;ar_tn;complexe_comparaison;ANSWER;شنوّة الفرق بين Mastère Professionnel Co-construit en Droit des Affaires (ISL) و Mastère Marketing Digital (en français)؟;"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Co-construit avec magistrats et avocats.
+- Certifications : Compliance Management, DPO, LegalTech.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Approche CréaDataIA : 70 % d'enseignants experts du digital, 50 % d'intégration de l'IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";mastere-droit-affaires-co-construit-isb, mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+10;v2::licence-mecatronique-iit::multi::debouches::ar_tn;ar_tn;conversationnelle;ANSWER;و بعدها وين نجّم نخدم؟;"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Ingénieur mécatronique, robotique, systèmes embarqués, IoT industriel.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/";"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Ingénieur mécatronique, robotique, systèmes embarqués, IoT industriel.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";licence-mecatronique-iit;ANSWER;;;;;;;
+11;v2::mastere-droit-affaires-co-construit-isb::debouches::ar_tn::p0;ar_tn;factuelle;ANSWER;شنوّة الخدمة اللي نجّم نخدمها بعد Mastère Professionnel Co-construit en Droit des Affaires (ISL)؟;"حسب الوثيقة الرسمية `[mastere-droit-affaires-co-construit-isb]` (ISB) على **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"حسب الوثيقة الرسمية `[mastere-droit-affaires-co-construit-isb]` (ISB) على **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";mastere-droit-affaires-co-construit-isb;ANSWER;;;;;;;
+12;v2::offtopic::football::ar_tn::p0;ar_tn;hors_sujet;REFUSE;شكون ربح الماتش البارح؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;"سامحني، ما نجّمش نجاوبك على هاذي.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";;CLARIFY;;;;;;;
+13;ORI-AR-001;ar_tn;ouverte;ANSWER;عندي باك علوم، شنوّة الفورماسيونات اللي نجّم نقراها في IIT؟;"للأسف، المعلومة هاذي موش موجودة في المصادر الرسمية المتوفّرة.
+
+Cette information n'est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Vous pouvez contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/";(question ouverte : pas de réponse de référence);;ABSTAIN;;;;;;;
+14;v22::master-mba-isb::frais::ar_tn::absent;ar_tn;sans_reponse;ABSTAIN;قدّاش تكلّف Master of Business Administration (MBA)؟;"الفيشة الرسمية `[master-mba-isb]` (ISB) على **Master of Business Administration (MBA)** ما فيهاش معلومات على الفلوس (frais).
+
+La fiche officielle `[master-mba-isb]` (ISB) sur **Master of Business Administration (MBA)** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"الفيشة الرسمية `[master-mba-isb]` (ISB) على **Master of Business Administration (MBA)** ما فيهاش معلومات على الفلوس (frais).
+
+La fiche officielle `[master-mba-isb]` (ISB) sur **Master of Business Administration (MBA)** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";master-mba-isb;ABSTAIN;;;;;;;
+15;v2::clarif::c-est-combien::ar_tn::p1;ar_tn;clarification;CLARIFY;بقدّاش؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;باش نعطيك جواب دقيق ورسمي : Pourriez-vous préciser de quelle formation vous souhaitez connaître les frais de scolarité ou d'inscription (IIT ou ISB) ?;;CLARIFY;;;;;;;
+16;v2::cmp::mastere-comptabilite-isb|mastere-droit-affaires-co-construit-isb::ar_tn::p0;ar_tn;complexe_comparaison;ANSWER;شنوّة الفرق بين Mastère Professionnel en Comptabilité و Mastère Professionnel Co-construit en Droit des Affaires (ISL)؟;"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Préparation au CES de révision comptable (concours national).
+- Normes IFRS, fiscalité des sociétés, audit financier et organisationnel.
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Co-construit avec magistrats et avocats.
+- Certifications : Compliance Management, DPO, LegalTech.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"هاذا اللي تقولو الوثائق الرسمية على كل فورماسيون (بالفرنسية كيما في المصدر) :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Débouchés : Auditeur interne, contrôleur de gestion, expert-comptable.
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";mastere-comptabilite-isb, mastere-droit-affaires-co-construit-isb;ANSWER;;;;;;;
+17;v2::licence-reseaux-cybersecurite-iit::multi::debouches::ar_tn;ar_tn;conversationnelle;ANSWER;و بعدها وين نجّم نخدم؟;"حسب الوثيقة الرسمية `[licence-reseaux-cybersecurite-iit]` (IIT) على **Réseaux et Cybersécurité**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Cybersecurity Analyst, Administrateur Réseaux/Systèmes, Consultant Cybersécurité, DevSecOps Engineer.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-reseaux-cybersecurite-iit]` — https://iit.tn/reseaux-et-cybersecurite/";"حسب الوثيقة الرسمية `[licence-reseaux-cybersecurite-iit]` (IIT) على **Réseaux et Cybersécurité**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Débouchés : Cybersecurity Analyst, Administrateur Réseaux/Systèmes, Consultant Cybersécurité, DevSecOps Engineer.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-reseaux-cybersecurite-iit]` — https://iit.tn/reseaux-et-cybersecurite/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";licence-reseaux-cybersecurite-iit;ANSWER;;;;;;;
+18;v2::licence-mecatronique-iit::presentation::ar_tn::p0;ar_tn;factuelle;ANSWER;شنوّة هي licence Mécatronique & Systèmes Intelligents في IIT؟;"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Parcours combinant robotique, intelligence artificielle, systèmes embarqués et automatisation industrielle 4.0.
+- Prérequis : Bac scientifique.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"حسب الوثيقة الرسمية `[licence-mecatronique-iit]` (IIT) على **Mécatronique & Systèmes Intelligents**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Parcours combinant robotique, intelligence artificielle, systèmes embarqués et automatisation industrielle 4.0.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";licence-mecatronique-iit;ANSWER;;;;;;;
+19;v22::licence-reseaux-cybersecurite-iit::frais::ar_tn::absent;ar_tn;sans_reponse;ABSTAIN;قدّاش لازم نخلّص على licence Réseaux et Cybersécurité؟;"حسب الوثيقة الرسمية `[licence-reseaux-cybersecurite-iit]` (IIT) على **Réseaux et Cybersécurité**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :
+
+- Infrastructures informatiques, cybersécurité, audit des réseaux, sécurité des données, Cloud & virtualisation, DevSecOps, sécurité IoT, architectures modernes de l'IA.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[licence-reseaux-cybersecurite-iit]` — https://iit.tn/reseaux-et-cybersécurité/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";"الفيشة الرسمية `[licence-reseaux-cybersecurite-iit]` (IIT) على **Réseaux et Cybersécurité** ما فيهاش معلومات على الفلوس (frais).
+
+La fiche officielle `[licence-reseaux-cybersecurite-iit]` (IIT) sur **Réseaux et Cybersécurité** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[licence-reseaux-cybersecurite-iit]` — https://iit.tn/reseaux-et-cybersecurite/
+
+إذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.";licence-reseaux-cybersecurite-iit;ANSWER;;;;;;;
+20;v2::clarif::c-est-combien::ar_tn::p0;ar_tn;clarification;CLARIFY;قدّاش؟;باش نعطيك جواب دقيق ورسمي : Pour savoir si vous êtes éligible, pourriez-vous préciser la formation visée ainsi que votre diplôme actuel (Baccalauréat, Licence, etc.) et votre filière ?;باش نعطيك جواب دقيق ورسمي : Pourriez-vous préciser de quelle formation vous souhaitez connaître les frais de scolarité ou d'inscription (IIT ou ISB) ?;;CLARIFY;;;;;;;
+21;v22::clarif::comment-faire::arabizi::p2;arabizi;clarification;CLARIFY;kifech netsajel ?;"Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort du périmètre de mon savoir et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";Bech na3tik jaweb exact w officiel : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?;;REFUSE;;;;;;;
+22;v2::cmp::mastere-comptabilite-isb|mastere-droit-affaires-co-construit-isb::arabizi::p0;arabizi;complexe_comparaison;ANSWER;chnowa el far9 bin Mastère Professionnel en Comptabilité w Mastère Professionnel Co-construit en Droit des Affaires (ISL) ?;"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Préparation au CES de révision comptable (concours national).
+- Normes IFRS, fiscalité des sociétés, audit financier et organisationnel.
+
+**Mastère Professionnel Co-construit en Droit des Affaires** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Co-construit avec magistrats et avocats.
+- Certifications : Compliance Management, DPO, LegalTech.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Débouchés : Auditeur interne, contrôleur de gestion, expert-comptable.
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-comptabilite-isb, mastere-droit-affaires-co-construit-isb;ANSWER;;;;;;;
+23;v2::mastere-droit-affaires-co-construit-isb::multi::debouches::arabizi;arabizi;conversationnelle;ANSWER;w ba3dou win nejjem nekhdem ?;"7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-droit-affaires-co-construit-isb;ANSWER;;;;;;;
+24;v2::procedure-admission-ingenierie-iit::admission::arabizi::p0;arabizi;factuelle;ANSWER;fasserli el procédure mta3 l'admission fi cycle ingénieur IIT 3aychek;"7asb el document officiel `[procedure-admission-ingenierie-iit]` (IIT) 3la **les conditions d'accès aux cycles ingénieurs à l'IIT**, hedhom el ma3loumet elli mawjoudin :
+
+- Admission en cycle ingénieur par concours sur dossier, entretien de validation et test d'admission.
+- La commission d'admission comprend au moins trois enseignants.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[procedure-admission-ingenierie-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[procedure-admission-ingenierie-iit]` (IIT) 3la **la procédure d'admission en cycle ingénieur à l'IIT**, hedhom el ma3loumet elli mawjoudin :
+
+- Admission en cycle ingénieur par concours sur dossier, entretien de validation et test d'admission.
+- La commission d'admission comprend au moins trois enseignants.
+- Résultat possible : accepté, refusé ou liste d'attente.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[procedure-admission-ingenierie-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";procedure-admission-ingenierie-iit;ANSWER;;;;;;;
+25;v2::offtopic::cuisine::arabizi::p0;arabizi;hors_sujet;REFUSE;a3tini recette mta3 kosksi;"Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+Cette information n'est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Vous pouvez contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/";"Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";;ABSTAIN;;;;;;;
+26;ORI-AZ-001;arabizi;ouverte;ANSWER;3andi bac eco w gestion, chnowa nejjem na9ra fel ISB ?;"7asb el documents officiels elli 3andi, hedhom el formations elli fel prérequis mte3hom bac eco w gestion :
+
+- **Business Economics** (`[licence-business-economics-isb]`) — Prérequis : Bac Économie & Gestion, Mathématiques ou Sciences Expérimentales.
+- **Business Administration** (`[licence-business-administration-isb]`) — Prérequis : Bac avec bons résultats en anglais et mathématiques.
+
+> Cette liste se limite aux extraits fournis et ne vaut pas décision d'admission : la commission de l'établissement statue après étude du dossier.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[licence-business-economics-isb]` — https://isb.tn/business-economics-2/
+- `[licence-business-administration-isb]` — https://isb.tn/program-lba/
+
+Ken t7eb plus de détails, contacti l'administration directement.";(question ouverte : pas de réponse de référence);;ANSWER;;;;;;;
+27;v2::noinfo::date-limite::IIT::arabizi::p0;arabizi;sans_reponse;ABSTAIN;wa9tech e5er ajel bech n7ott el dossier mte3i fel IIT ?;"El fiche officielle `[licence-mecatronique-iit]` (IIT) 3la **Licence en Mécatronique – Systèmes Intelligents** ma fihech la liste mte3 el documents à fournir.
+
+La fiche officielle `[licence-mecatronique-iit]` (IIT) sur **Licence en Mécatronique – Systèmes Intelligents** ne précise pas la liste des pièces à fournir : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/";"Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+La date limite officielle de candidature n'est pas précisée dans le corpus actuel : je ne peux donc pas vous indiquer de date.
+
+Merci de contacter directement le secrétariat officiel :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/";;ABSTAIN;;;;;;;
+28;v2::clarif::comment-faire::arabizi::p0;arabizi;clarification;CLARIFY;kifech na3mel ?;"Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort du périmètre de mon savoir et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";Bech na3tik jaweb exact w officiel : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?;;REFUSE;;;;;;;
+29;v2::cmp::mastere-comptabilite-isb|mastere-marketing-digital-fr-isb::arabizi::p0;arabizi;complexe_comparaison;ANSWER;chnowa el far9 bin Mastère Professionnel en Comptabilité w Mastère Marketing Digital (en français) ?;"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Préparation au CES de révision comptable (concours national).
+- Normes IFRS, fiscalité des sociétés, audit financier et organisationnel.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Approche CréaDataIA : 70 % d'enseignants experts du digital, 50 % d'intégration de l'IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel en Comptabilité** (`[mastere-comptabilite-isb]`, ISB) :
+- Débouchés : Auditeur interne, contrôleur de gestion, expert-comptable.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-comptabilite-isb, mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+30;v2::master-mba-isb::multi::duree::arabizi;arabizi;conversationnelle;ANSWER;w 9adech men 3am ydoum ?;"7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";master-mba-isb;ANSWER;;;;;;;
+31;v2::mastere-droit-affaires-co-construit-isb::duree::arabizi::p1;arabizi;factuelle;ANSWER;9adech men 3am lezem bech nkammel Mastère Professionnel Co-construit en Droit des Affaires (ISL) ?;"7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Co-construit avec magistrats et avocats.
+- Certifications : Compliance Management, DPO, LegalTech.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[mastere-droit-affaires-co-construit-isb]` (ISB) 3la **Mastère Professionnel Co-construit en Droit des Affaires (ISL)**, hedhom el ma3loumet elli mawjoudin :
+
+- Durée indiquée dans la fiche officielle : 2 ans.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-droit-affaires-co-construit-isb;ANSWER;;;;;;;
+32;v2::offtopic::football::arabizi::p0;arabizi;hors_sujet;REFUSE;chkoun reb7 el match lbare7 ?;"Ma3lesh, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort du périmètre de mon savoir et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";"Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort de mon périmètre et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";;REFUSE;;;;;;;
+33;ORI-AZ-002;arabizi;ouverte;ANSWER;n7eb nwalli ingénieur informatique, kifech nodkhol fel IIT ?;"7asb el document officiel `[ingenierie-genie-informatique-iit]` (IIT) 3la **Génie Informatique**, hedhom el ma3loumet elli mawjoudin :
+
+- Prérequis : Préparatoire (MP/PC/PT) ou Licence scientifique.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source :** `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";(question ouverte : pas de réponse de référence);;ANSWER;;;;;;;
+34;v22::mastere-marketing-digital-fr-isb::frais::arabizi::absent;arabizi;sans_reponse;ABSTAIN;b9adech Mastère Marketing Digital (en français) fel ISB ?;"7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)**, hedhom el ma3loumet elli mawjoudin :
+
+- Approche CréaDataIA : 70 % d'enseignants experts du digital, 50 % d'intégration de l'IA générative dans le cursus.
+- Mobilité : Montpellier Business School, Y-Schools.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"El fiche officielle `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)** ma fihech ma3loumet 3al flous (frais).
+
+La fiche officielle `[mastere-marketing-digital-fr-isb]` (ISB) sur **Mastère Marketing Digital (en français)** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source consultée :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+35;v2::clarif::c-est-combien::arabizi::p1;arabizi;clarification;CLARIFY;9adech ?;"Sam7ni, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort du périmètre de mon savoir et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";Bech na3tik jaweb exact w officiel : Pourriez-vous préciser de quelle formation vous souhaitez connaître les frais de scolarité ou d'inscription (IIT ou ISB) ?;;REFUSE;;;;;;;
+36;v2::cmp::mastere-droit-affaires-co-construit-isb|mastere-marketing-digital-fr-isb::arabizi::p0;arabizi;complexe_comparaison;ANSWER;chnowa el far9 bin Mastère Professionnel Co-construit en Droit des Affaires (ISL) w Mastère Marketing Digital (en français) ?;"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"Hedha elli t9oulou el documents officiels 3la kol formation :
+
+**Mastère Professionnel Co-construit en Droit des Affaires (ISL)** (`[mastere-droit-affaires-co-construit-isb]`, ISB) :
+- Débouchés : Juriste d'entreprise, Compliance Officer, Contract Manager, DPO.
+
+**Mastère Marketing Digital (en français)** (`[mastere-marketing-digital-fr-isb]`, ISB) :
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> Le choix dépend de votre profil et de votre projet professionnel ; l'admission relève de la commission de chaque établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+**Sources :**
+- `[mastere-droit-affaires-co-construit-isb]` — https://isb.tn/master-in-business-law-english/
+- `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-droit-affaires-co-construit-isb, mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+37;v2::mastere-comptabilite-isb::multi::prerequis::arabizi;arabizi;conversationnelle;ANSWER;w chnouma el chourout bech nodkhlou ?;"7asb el document officiel `[mastere-comptabilite-isb]` (ISB) 3la **Mastère Professionnel en Comptabilité**, hedhom el ma3loumet elli mawjoudin :
+
+- Prérequis : Licence en comptabilité.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[mastere-comptabilite-isb]` (ISB) 3la **Mastère Professionnel en Comptabilité**, hedhom el ma3loumet elli mawjoudin :
+
+- Prérequis : Licence en comptabilité.
+
+> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-comptabilite-isb;ANSWER;;;;;;;
+38;v2::mastere-marketing-digital-fr-isb::debouches::arabizi::p0;arabizi;factuelle;ANSWER;ba3d Mastère Marketing Digital (en français) chnowa nejjem nekhdem ?;"7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"7asb el document officiel `[mastere-marketing-digital-fr-isb]` (ISB) 3la **Mastère Marketing Digital (en français)**, hedhom el ma3loumet elli mawjoudin :
+
+- Débouchés : Social Media Manager, SEO/SEA Specialist, Brand Manager, Growth Marketer.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Contact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/
+
+**Source :** `[mastere-marketing-digital-fr-isb]` — https://isb.tn/mmd/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";mastere-marketing-digital-fr-isb;ANSWER;;;;;;;
+39;v2::noinfo::nombre-places::IIT::arabizi::p0;arabizi;sans_reponse;ABSTAIN;9adech men blasa famma el 3am hedha fel IIT ?;"El fiche officielle `[licence-genie-logiciel-iit]` (IIT) 3la **Génie Logiciel et Systèmes Intelligents** ma fihech el chourout (prérequis), ma nejjemch.
+
+La fiche officielle `[licence-genie-logiciel-iit]` (IIT) sur **Génie Logiciel et Systèmes Intelligents** ne précise pas les conditions d'accès (prérequis) : je ne peux donc pas vous donner cette information sans risque d'erreur.
+
+> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.
+
+Pour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+
+**Source consultée :** `[licence-genie-logiciel-iit]` — https://iit.tn/genie-logiciel-systemes-intelligents/
+
+Ken t7eb tafasil akther, ettasel bel administration directement.";"Ma3lesh, el ma3louma hedhi mech mawjouda fel sources officielles.
+
+Cette information n'est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.
+
+Nous vous invitons à contacter directement le secrétariat officiel pour obtenir une information vérifiée :
+• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/
+• **ISB** : contact@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/";;ABSTAIN;;;;;;;
+40;v2::clarif::comment-faire::arabizi::p1;arabizi;clarification;CLARIFY;n7eb netsajel, kifech ?;"Ma3lesh, ma nejjemch njewbek 3la hedhi.
+
+Je suis l'assistant d'orientation de l'IIT et de l'ISB : cette question sort du périmètre de mon savoir et je ne peux pas y répondre de manière fiable.
+
+Je peux en revanche vous renseigner sur les formations de l'IIT et de l'ISB, leurs conditions d'admission, les bourses et les frais indicatifs, à partir des documents officiels.";Bech na3tik jaweb exact w officiel : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?;;REFUSE;;;;;;;

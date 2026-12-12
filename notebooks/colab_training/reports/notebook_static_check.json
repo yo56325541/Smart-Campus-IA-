@@ -1,0 +1,44 @@
+[
+ {
+  "notebook": "01_environment_setup.ipynb",
+  "code_cells": 7,
+  "gpu": true,
+  "problems": []
+ },
+ {
+  "notebook": "02_dataset_preparation.ipynb",
+  "code_cells": 6,
+  "gpu": false,
+  "problems": []
+ },
+ {
+  "notebook": "03_model_loading.ipynb",
+  "code_cells": 9,
+  "gpu": true,
+  "problems": []
+ },
+ {
+  "notebook": "04_qlora_training.ipynb",
+  "code_cells": 8,
+  "gpu": true,
+  "problems": []
+ },
+ {
+  "notebook": "05_model_evaluation.ipynb",
+  "code_cells": 9,
+  "gpu": true,
+  "problems": []
+ },
+ {
+  "notebook": "06_save_to_drive.ipynb",
+  "code_cells": 6,
+  "gpu": false,
+  "problems": []
+ },
+ {
+  "notebook": "07_export_gguf.ipynb",
+  "code_cells": 11,
+  "gpu": false,
+  "problems": []
+ }
+]

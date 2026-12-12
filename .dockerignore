@@ -1,0 +1,16 @@
+# Contexte de construction de l'image backend : uniquement le code nécessaire
+.git
+.env
+.env.*
+!.env.example
+.claude/
+gguf/
+notebooks/
+frontend/
+storage/
+reports/
+tests/
+.pytest_cache/
+**/__pycache__/
+*.db
+.coverage

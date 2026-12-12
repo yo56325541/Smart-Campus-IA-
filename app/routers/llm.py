@@ -11,6 +11,7 @@ import time
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -18,9 +19,10 @@ from ..deps import verify_llm_access
 from ..schemas import (LLMEvalQuestionOut, LLMEvalResultItem, LLMEvalSummary,
                        LLMHealthResponse, LLMModelItem, LLMQueryRequest,
                        LLMQueryResponse)
-from ..services_llm import (LLMConnectionError, LLMError, LLMModelNotFoundError,
-                            LLMTimeoutError, evaluate_response_criteria,
-                            llm_connector, load_sa32_questions)
+from ..services_llm import (SSE_HEADERS, LLMConnectionError, LLMError,
+                            LLMModelNotFoundError, LLMTimeoutError,
+                            evaluate_response_criteria, llm_connector,
+                            load_sa32_questions, to_sse)
 
 logger = logging.getLogger("smartcampus.routers.llm")
 
@@ -100,6 +102,40 @@ def chat_with_llm(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Une erreur interne est survenue lors de l'interaction avec le modèle.",
         )
+
+
+@router.post(
+    "/chat/stream",
+    summary="Interroger le modèle LLM local avec affichage progressif de la réponse (Server-Sent Events)",
+    response_class=StreamingResponse,
+)
+def chat_with_llm_stream(
+    body: LLMQueryRequest,
+    authorized: bool = Depends(verify_llm_access),
+    db: Session = Depends(get_db),
+):
+    """Même entrée et même logique que POST /llm/chat, mais la réponse arrive au fil de la génération :
+    - `event: token` → `{"content": "..."}` : morceau de texte à ajouter à l'affichage ;
+    - `event: done` → `{"response", "model", "latency_ms", "ttft_ms", "fallback_used", "sources_cited"}` :
+      texte final (peut inclure la réserve financière), à substituer au texte affiché ;
+    - `event: error` → `{"message", "status_code"}`.
+    """
+    conv_hist = None
+    if body.conversation_history:
+        conv_hist = [{"role": m.role, "content": m.content} for m in body.conversation_history]
+    events = llm_connector.stream_direct(
+        query=body.query,
+        db=db,
+        conversation_id=body.conversation_id,
+        system_prompt=body.system_prompt,
+        conversation_history=conv_hist,
+        temperature=body.temperature,
+        top_p=body.top_p,
+        max_tokens=body.max_tokens,
+        inject_academic_context=body.inject_academic_context,
+        fallback_on_error=True,
+    )
+    return StreamingResponse(to_sse(events), media_type="text/event-stream", headers=SSE_HEADERS)
 
 
 @router.get(

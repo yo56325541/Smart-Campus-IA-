@@ -1,0 +1,42 @@
+{
+  "total": 3043,
+  "exact_duplicates": 0,
+  "unique_ids": true,
+  "unique_answers": 968,
+  "answer_reuse_max": 8,
+  "severity_counts": {
+    "info": 868,
+    "moyenne": 10,
+    "basse": 25
+  },
+  "issue_codes": {
+    "DETECT": 868,
+    "LING:AR-REGISTRE": 10,
+    "COURT": 25
+  },
+  "leakage": {
+    "groupes_partages": [],
+    "conversations_identiques": 0,
+    "docs_eval_dans_contexte_train": [],
+    "sa32_dans_train": []
+  },
+  "near_duplicates_cross_split": 0,
+  "human_validation_formulations": 1994,
+  "linguistic_rules": [
+    {
+      "code": "AR-REGISTRE",
+      "severity": "moyenne",
+      "category": "registre littéraire (arabe standard)",
+      "count": 10,
+      "example": "القبول",
+      "suggestion": "ex. « كيفاش يصير الادميسيون » ; « كلّم الإدارة »",
+      "explanation": "Tournure d'arabe standard, peu naturelle à l'oral tunisien."
+    }
+  ],
+  "verdict": [
+    "VALIDÉ TECHNIQUEMENT — VALIDATION LINGUISTIQUE HUMAINE REQUISE",
+    [
+      "1994 formulations derja/Arabizi/mixtes jamais relues par un locuteur natif"
+    ]
+  ]
+}

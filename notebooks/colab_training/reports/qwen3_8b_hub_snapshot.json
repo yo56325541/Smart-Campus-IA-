@@ -1,0 +1,117 @@
+{
+ "checked_at": "2026-11-26",
+ "repo": "Qwen/Qwen3-8B",
+ "sha": "b968826d9c46dd6066d109eabc6255188de91218",
+ "gated": false,
+ "private": false,
+ "license": "apache-2.0",
+ "library_name": "transformers",
+ "files": [
+  [
+   ".gitattributes",
+   1570
+  ],
+  [
+   "LICENSE",
+   11343
+  ],
+  [
+   "README.md",
+   16660
+  ],
+  [
+   "config.json",
+   728
+  ],
+  [
+   "generation_config.json",
+   239
+  ],
+  [
+   "merges.txt",
+   1671853
+  ],
+  [
+   "model-00001-of-00005.safetensors",
+   3996250744
+  ],
+  [
+   "model-00002-of-00005.safetensors",
+   3993160032
+  ],
+  [
+   "model-00003-of-00005.safetensors",
+   3959604768
+  ],
+  [
+   "model-00004-of-00005.safetensors",
+   3187841392
+  ],
+  [
+   "model-00005-of-00005.safetensors",
+   1244659840
+  ],
+  [
+   "model.safetensors.index.json",
+   32878
+  ],
+  [
+   "tokenizer.json",
+   11422654
+  ],
+  [
+   "tokenizer_config.json",
+   9732
+  ],
+  [
+   "vocab.json",
+   2776833
+  ]
+ ],
+ "weights_total_gb": 15.26,
+ "config": {
+  "architectures": [
+   "Qwen3ForCausalLM"
+  ],
+  "model_type": "qwen3",
+  "hidden_size": 4096,
+  "num_hidden_layers": 36,
+  "num_attention_heads": 32,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "intermediate_size": 12288,
+  "vocab_size": 151936,
+  "max_position_embeddings": 40960,
+  "torch_dtype": "bfloat16",
+  "tie_word_embeddings": false,
+  "transformers_version": "4.51.0",
+  "rope_theta": 1000000,
+  "use_sliding_window": false
+ },
+ "tokenizer": {
+  "tokenizer_class": "Qwen2Tokenizer",
+  "eos_token": "<|im_end|>",
+  "pad_token": "<|endoftext|>",
+  "model_max_length": 131072,
+  "bos_token": null
+ },
+ "chat_template": {
+  "present": true,
+  "md5": "ae518d20e400c6e67716982491e5c37d",
+  "supports_enable_thinking": true,
+  "has_think_block": true
+ },
+ "generation_config": {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+   151645,
+   151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95,
+  "transformers_version": "4.51.0"
+ }
+}

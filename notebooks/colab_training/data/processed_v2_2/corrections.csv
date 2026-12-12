@@ -1,0 +1,31 @@
+﻿règle,code_audit,langues,genre,exemples_corrigés,justification
+C01-YDOUM,AZ-TODHOM,"arabizi,mixed",m,12,"« todhom » n'existe pas ; « يدوم » (masculin : cycle, master)."
+C02-TDOUM,AZ-TODHOM,"arabizi,mixed",f,0,"« todhom » n'existe pas ; « تدوم » (féminin : licence, formation)."
+C03-HEDHI,MX-HAD,mixed,,8,« had » n'est pas tunisien.
+C04-HOU-AR,AR-GENRE-HIA,ar_tn,m,70,« هو » pour cycle / master / mastère.
+C05-HOUWA,AZ-GENRE-HIYA,arabizi,m,72,« houwa » pour cycle / master / mastère.
+C06-MTE3OU,GENRE-SUIVI,"arabizi,mixed",m,6,accord masculin
+C07-NODKHLOU,GENRE-SUIVI,"arabizi,mixed",m,12,accord masculin
+C08-BA3DOU,GENRE-SUIVI,"arabizi,mixed",m,38,accord masculin
+C09-FIH,GENRE-SUIVI,"arabizi,mixed",m,46,accord masculin
+C10-AR-MASC,GENRE-SUIVI,ar_tn,m,6,accord masculin
+C11-AR-MASC,GENRE-SUIVI,ar_tn,m,12,accord masculin
+C12-AR-MASC,GENRE-SUIVI,ar_tn,m,19,accord masculin
+C13-AR-MASC,GENRE-SUIVI,ar_tn,m,16,accord masculin
+C14-AR-MASC,GENRE-SUIVI,ar_tn,m,28,accord masculin
+C15-AR-KHEDMA,AR-LITTERAL,ar_tn,,29,calque du français remplacé par une tournure orale
+C16-MX-KIFECH,MX-KIFECH-NOM,mixed,,4,« kifech + nom » sans verbe
+C17-MX-REDONDANT,MX-REDONDANT,mixed,,1,redondance FR/derja
+C18-AR-FOYER,AR-FOYER,ar_tn,,2,transcription inhabituelle
+C19-PROGRAMME,Q-PROGRAMME,mixed,,145,« programme » réservé à l'intention modules (y compris variante fautive)
+C20-T9OLLI,AZ-T9OLI,"arabizi,mixed",,36,orthographe (l doublé)
+C21-3AM,AZ-SNA,arabizi,,16,« 3am » plus courant pour une durée d'études
+C22-3AM-MX,AZ-SNA,mixed,,14,« 3am » plus courant
+C23-ORIENT-AZ,AZ-REGISTRE,"arabizi,mixed",,12,« yodhkor » = arabe standard
+C24-ORIENT-AR,AR-REGISTRE,ar_tn,,6,« تذكر » = arabe standard
+C25-OFFTOPIC-AZ,AZ-REGISTRE,arabizi,,8,« ikhtisas » = arabe standard
+C26-OFFTOPIC-AR,AR-REGISTRE,ar_tn,,8,registre littéraire
+C27-DU,FR-CONTRACTION,"fr,mixed",,49,« de le » → « du »
+C28-AU,FR-CONTRACTION,"fr,mixed",,17,« à le » → « au »
+C29-DES,FR-CONTRACTION,"fr,mixed",,0,« de les » → « des »
+C30-AUX,FR-CONTRACTION,"fr,mixed",,0,« à les » → « aux »

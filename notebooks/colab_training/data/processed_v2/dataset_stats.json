@@ -1,0 +1,180 @@
+{
+  "total": 2656,
+  "by_split": {
+    "train": 2048,
+    "validation": 312,
+    "test": 296
+  },
+  "split_share": {
+    "train": 0.771,
+    "validation": 0.117,
+    "test": 0.111
+  },
+  "groups_by_split": {
+    "train": 84,
+    "validation": 10,
+    "test": 8
+  },
+  "by_language": {
+    "train": {
+      "fr": 587,
+      "ar_tn": 487,
+      "arabizi": 483,
+      "mixed": 491
+    },
+    "validation": {
+      "fr": 87,
+      "ar_tn": 75,
+      "arabizi": 75,
+      "mixed": 75
+    },
+    "test": {
+      "fr": 83,
+      "ar_tn": 71,
+      "arabizi": 71,
+      "mixed": 71
+    }
+  },
+  "language_total": {
+    "fr": 757,
+    "ar_tn": 633,
+    "arabizi": 629,
+    "mixed": 637
+  },
+  "language_share": {
+    "train": {
+      "fr": 0.287,
+      "ar_tn": 0.238,
+      "arabizi": 0.236,
+      "mixed": 0.24
+    },
+    "validation": {
+      "fr": 0.279,
+      "ar_tn": 0.24,
+      "arabizi": 0.24,
+      "mixed": 0.24
+    },
+    "test": {
+      "fr": 0.28,
+      "ar_tn": 0.24,
+      "arabizi": 0.24,
+      "mixed": 0.24
+    }
+  },
+  "by_task": {
+    "qa_grounded": 2005,
+    "multi_turn": 299,
+    "comparison": 202,
+    "orientation": 30,
+    "no_info": 64,
+    "clarification": 28,
+    "off_topic": 20,
+    "greeting": 8
+  },
+  "by_intent": {
+    "bourses": 15,
+    "admission": 44,
+    "presentation": 875,
+    "prerequis": 372,
+    "frais": 203,
+    "debouches": 623,
+    "modules": 34,
+    "duree": 138,
+    "comparaison_prerequis": 30,
+    "comparaison_frais": 10,
+    "comparaison_debouches": 142,
+    "comparaison_presentation": 20,
+    "orientation_bac": 30,
+    "no_info": 32,
+    "not_offered": 16,
+    "ambiguous": 28,
+    "hors_sujet": 20,
+    "greeting": 8,
+    "date_limite": 16
+  },
+  "by_task_split": {
+    "train": {
+      "qa_grounded": 1549,
+      "multi_turn": 218,
+      "comparison": 185,
+      "orientation": 30,
+      "no_info": 32,
+      "clarification": 14,
+      "off_topic": 12,
+      "greeting": 8
+    },
+    "validation": {
+      "qa_grounded": 226,
+      "multi_turn": 44,
+      "comparison": 15,
+      "no_info": 16,
+      "clarification": 7,
+      "off_topic": 4
+    },
+    "test": {
+      "qa_grounded": 230,
+      "multi_turn": 37,
+      "comparison": 2,
+      "no_info": 16,
+      "clarification": 7,
+      "off_topic": 4
+    }
+  },
+  "by_origin": {
+    "template_corpus": 1621,
+    "template_corpus_typo": 384,
+    "multi_turn_corpus": 299,
+    "comparison_corpus": 202,
+    "orientation_corpus": 30,
+    "backend_rules": 100,
+    "offtopic_policy": 20
+  },
+  "by_answer_source": {
+    "verbatim_corpus": 2536,
+    "backend_rules": 100,
+    "authored_policy": 20
+  },
+  "multi_turn": 299,
+  "multi_turn_by_turns": {
+    "2": 244,
+    "3": 55
+  },
+  "synthetic_questions": 2656,
+  "real_user_examples": 0,
+  "typo_variants": 384,
+  "grounded_verbatim_answers": 2536,
+  "answers_from_verified_docs": 0,
+  "review_status": {
+    "non_relu": 757,
+    "à_relire_natif": 1899
+  },
+  "unique_answers": 622,
+  "unique_final_questions": 2377,
+  "no_reliable_answer_examples": 84,
+  "sa32_answerability": {
+    "partielle_via_rag": 6,
+    "sans_reponse_verifiable": 5,
+    "clarification_attendue": 8
+  },
+  "language_detector_agreement": 0.724,
+  "chars": {
+    "mean": 2534,
+    "max": 3300
+  },
+  "tokens": {
+    "p50": 794,
+    "p95": 960,
+    "max": 1095,
+    "share_le_1024": 0.9876,
+    "share_le_512": 0.0166
+  },
+  "quality_counts": {
+    "input": 2672,
+    "invalid": 0,
+    "duplicates": 16,
+    "contradiction_removed": 0,
+    "kept": 2656
+  },
+  "dropped_too_long": 111,
+  "excluded_sa32_overlap": 4
+}

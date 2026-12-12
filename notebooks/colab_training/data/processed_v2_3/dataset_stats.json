@@ -1,0 +1,233 @@
+{
+  "total": 3147,
+  "by_split": {
+    "train": 2483,
+    "validation": 350,
+    "test": 314
+  },
+  "split_share": {
+    "train": 0.789,
+    "validation": 0.111,
+    "test": 0.1
+  },
+  "groups_by_split": {
+    "train": 99,
+    "validation": 10,
+    "test": 8
+  },
+  "by_language": {
+    "train": {
+      "fr": 696,
+      "ar_tn": 595,
+      "arabizi": 593,
+      "mixed": 599
+    },
+    "validation": {
+      "fr": 96,
+      "ar_tn": 85,
+      "arabizi": 84,
+      "mixed": 85
+    },
+    "test": {
+      "fr": 86,
+      "ar_tn": 76,
+      "arabizi": 76,
+      "mixed": 76
+    }
+  },
+  "language_total": {
+    "fr": 878,
+    "ar_tn": 756,
+    "arabizi": 753,
+    "mixed": 760
+  },
+  "language_share": {
+    "train": {
+      "fr": 0.28,
+      "ar_tn": 0.24,
+      "arabizi": 0.239,
+      "mixed": 0.241
+    },
+    "validation": {
+      "fr": 0.274,
+      "ar_tn": 0.243,
+      "arabizi": 0.24,
+      "mixed": 0.243
+    },
+    "test": {
+      "fr": 0.274,
+      "ar_tn": 0.242,
+      "arabizi": 0.242,
+      "mixed": 0.242
+    }
+  },
+  "by_task": {
+    "qa_grounded": 2021,
+    "multi_turn": 299,
+    "comparison": 202,
+    "orientation": 30,
+    "no_info": 78,
+    "clarification": 99,
+    "off_topic": 80,
+    "greeting": 8,
+    "absence_in_doc": 330
+  },
+  "by_intent": {
+    "bourses": 15,
+    "admission": 44,
+    "presentation": 875,
+    "prerequis": 380,
+    "frais": 203,
+    "debouches": 623,
+    "modules": 38,
+    "duree": 142,
+    "comparaison_prerequis": 30,
+    "comparaison_frais": 10,
+    "comparaison_debouches": 142,
+    "comparaison_presentation": 20,
+    "orientation_bac": 30,
+    "no_info": 48,
+    "not_offered": 16,
+    "ambiguous": 99,
+    "hors_sujet": 80,
+    "greeting": 8,
+    "debouches_absent": 28,
+    "duree_absent": 56,
+    "frais_absent": 112,
+    "modules_absent": 66,
+    "prerequis_absent": 68,
+    "date_limite": 14
+  },
+  "by_task_split": {
+    "train": {
+      "qa_grounded": 1565,
+      "multi_turn": 218,
+      "comparison": 185,
+      "orientation": 30,
+      "no_info": 48,
+      "clarification": 77,
+      "off_topic": 72,
+      "greeting": 8,
+      "absence_in_doc": 280
+    },
+    "validation": {
+      "qa_grounded": 226,
+      "multi_turn": 44,
+      "comparison": 15,
+      "no_info": 16,
+      "clarification": 11,
+      "off_topic": 4,
+      "absence_in_doc": 34
+    },
+    "test": {
+      "qa_grounded": 230,
+      "multi_turn": 37,
+      "comparison": 2,
+      "no_info": 14,
+      "clarification": 11,
+      "off_topic": 4,
+      "absence_in_doc": 16
+    }
+  },
+  "by_origin": {
+    "template_corpus": 1629,
+    "template_corpus_typo": 384,
+    "multi_turn_corpus": 299,
+    "comparison_corpus": 202,
+    "orientation_corpus": 30,
+    "backend_rules": 129,
+    "offtopic_policy": 80,
+    "absence_corpus": 346,
+    "crossdoc_corpus": 8,
+    "clarification_policy": 40
+  },
+  "by_answer_source": {
+    "verbatim_corpus": 2552,
+    "backend_rules": 145,
+    "authored_policy": 120,
+    "corpus_absence": 330
+  },
+  "multi_turn": 299,
+  "multi_turn_by_turns": {
+    "2": 244,
+    "3": 55
+  },
+  "synthetic_questions": 3147,
+  "real_user_examples": 0,
+  "typo_variants": 384,
+  "grounded_verbatim_answers": 2552,
+  "answers_from_verified_docs": 0,
+  "review_status": {
+    "non_relu": 878,
+    "à_relire_natif": 2269
+  },
+  "unique_answers": 988,
+  "unique_final_questions": 2875,
+  "no_reliable_answer_examples": 158,
+  "sa32_answerability": {
+    "partielle_via_rag": 6,
+    "sans_reponse_verifiable": 5,
+    "clarification_attendue": 8
+  },
+  "language_detector_agreement": 0.718,
+  "chars": {
+    "mean": 2478,
+    "max": 3300
+  },
+  "quality_counts": {
+    "input": 3163,
+    "invalid": 0,
+    "duplicates": 16,
+    "contradiction_removed": 0,
+    "kept": 3147
+  },
+  "dropped_too_long": 110,
+  "excluded_sa32_overlap": 8,
+  "v23_additions": {
+    "total": 104,
+    "by_task": {
+      "clarification": 56,
+      "off_topic": 48
+    },
+    "by_language": {
+      "fr": 26,
+      "ar_tn": 26,
+      "arabizi": 26,
+      "mixed": 26
+    },
+    "excluded_sa32_similarity": [],
+    "comparison_with_v22": {
+      "train": {
+        "v22": 2379,
+        "v23": 2483,
+        "removed": 0,
+        "added": 104,
+        "changed": 0
+      },
+      "validation": {
+        "v22": 350,
+        "v23": 350,
+        "removed": 0,
+        "added": 0,
+        "changed": 0
+      },
+      "test": {
+        "v22": 314,
+        "v23": 314,
+        "removed": 0,
+        "added": 0,
+        "changed": 0
+      }
+    },
+    "train_task_counts_v22_to_v23": {
+      "clarification": [
+        21,
+        77
+      ],
+      "off_topic": [
+        24,
+        72
+      ]
+    }
+  }
+}

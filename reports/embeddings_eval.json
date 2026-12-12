@@ -1,0 +1,203 @@
+[
+  {
+    "methode": "local-hashing-v2-512",
+    "hit@1": 0.841,
+    "hit@3": 0.864,
+    "mrr": 0.861,
+    "encodage_corpus_s": 0.03,
+    "encodage_question_ms": 0.1,
+    "extraits": 42,
+    "questions": 44,
+    "echecs_top3": [
+      {
+        "q": "travailler dans une banque ou la bourse",
+        "rang": 18,
+        "top3": [
+          "bourses-iit",
+          "licence-big-data-iit",
+          "licence-reseaux-cybersecurite-iit"
+        ]
+      },
+      {
+        "q": "construire des ponts et des bâtiments",
+        "rang": 16,
+        "top3": [
+          "mastere-marketing-distribution-relation-client-isb",
+          "licence-genie-logiciel-iit",
+          "ingenierie-genie-procedes-iit"
+        ]
+      },
+      {
+        "q": "classes préparatoires maths physique",
+        "rang": 5,
+        "top3": [
+          "criteres-admission-ingenierie-iit-pdf",
+          "mastere-finance-entreprise-isb",
+          "ingenierie-genie-civil-iit"
+        ]
+      },
+      {
+        "q": "aide financière pour payer mes études",
+        "rang": 8,
+        "top3": [
+          "licence-finance-isb",
+          "mastere-finance-entreprise-isb",
+          "licence-systemes-embarques-iot-iit"
+        ]
+      },
+      {
+        "q": "شنوة نقرا باش نولي محامي",
+        "rang": 11,
+        "top3": [
+          "mastere-audit-interne-isb",
+          "licence-reseaux-cybersecurite-iit",
+          "licence-ressources-humaines-isb"
+        ]
+      },
+      {
+        "q": "khidma fil banque",
+        "rang": 27,
+        "top3": [
+          "licence-transport-logistique-isb",
+          "master-marketing-digital-anglais-isb",
+          "licence-seier-iit"
+        ]
+      }
+    ]
+  },
+  {
+    "methode": "ollama:nomic-embed-text",
+    "hit@1": 0.773,
+    "hit@3": 0.932,
+    "mrr": 0.845,
+    "encodage_corpus_s": 4.37,
+    "encodage_question_ms": 25.4,
+    "extraits": 42,
+    "questions": 44,
+    "echecs_top3": [
+      {
+        "q": "travailler dans une banque ou la bourse",
+        "rang": 4,
+        "top3": [
+          "bourses-iit",
+          "licence-transport-logistique-isb",
+          "licence-business-administration-isb"
+        ]
+      },
+      {
+        "q": "aide financière pour payer mes études",
+        "rang": 24,
+        "top3": [
+          "mastere-finance-entreprise-isb",
+          "licence-finance-isb",
+          "master-science-finance-isb"
+        ]
+      },
+      {
+        "q": "شنوة نقرا باش نولي محامي",
+        "rang": 17,
+        "top3": [
+          "licence-ressources-humaines-isb",
+          "mastere-comptabilite-isb",
+          "licence-comptabilite-isb"
+        ]
+      }
+    ]
+  },
+  {
+    "methode": "hybrid-local-hashing-v2-512+nomic-embed-text-w0.35",
+    "hit@1": 0.886,
+    "hit@3": 0.932,
+    "mrr": 0.91,
+    "encodage_corpus_s": 4.88,
+    "encodage_question_ms": 25.5,
+    "extraits": 42,
+    "questions": 44,
+    "echecs_top3": [
+      {
+        "q": "travailler dans une banque ou la bourse",
+        "rang": 9,
+        "top3": [
+          "bourses-iit",
+          "licence-transport-logistique-isb",
+          "licence-business-administration-isb"
+        ]
+      },
+      {
+        "q": "aide financière pour payer mes études",
+        "rang": 14,
+        "top3": [
+          "mastere-finance-entreprise-isb",
+          "licence-finance-isb",
+          "master-science-finance-isb"
+        ]
+      },
+      {
+        "q": "شنوة نقرا باش نولي محامي",
+        "rang": 25,
+        "top3": [
+          "licence-ressources-humaines-isb",
+          "licence-reseaux-cybersecurite-iit",
+          "licence-business-administration-isb"
+        ]
+      }
+    ]
+  },
+  {
+    "methode": "fusion RRF (comparaison)",
+    "hit@1": 0.864,
+    "hit@3": 0.886,
+    "mrr": 0.888,
+    "encodage_corpus_s": 0.0,
+    "encodage_question_ms": 0.0,
+    "extraits": 0,
+    "questions": 44,
+    "echecs_top3": [
+      {
+        "q": "travailler dans une banque ou la bourse",
+        "rang": 10,
+        "top3": [
+          "bourses-iit",
+          "licence-droit-prive-isb",
+          "mastere-comptabilite-isb"
+        ]
+      },
+      {
+        "q": "construire des ponts et des bâtiments",
+        "rang": 4,
+        "top3": [
+          "ingenierie-genie-procedes-iit",
+          "licence-mecatronique-iit",
+          "ingenierie-genie-industriel-iit"
+        ]
+      },
+      {
+        "q": "aide financière pour payer mes études",
+        "rang": 11,
+        "top3": [
+          "licence-finance-isb",
+          "mastere-finance-entreprise-isb",
+          "master-science-finance-isb"
+        ]
+      },
+      {
+        "q": "شنوة نقرا باش نولي محامي",
+        "rang": 21,
+        "top3": [
+          "licence-ressources-humaines-isb",
+          "licence-reseaux-cybersecurite-iit",
+          "mastere-marketing-distribution-relation-client-isb"
+        ]
+      },
+      {
+        "q": "khidma fil banque",
+        "rang": 12,
+        "top3": [
+          "licence-transport-logistique-isb",
+          "licence-informatique-presentation-generale-iit",
+          "frais-et-conditions-generales-iit"
+        ]
+      }
+    ]
+  }
+]

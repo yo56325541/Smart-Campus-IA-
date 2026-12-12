@@ -1,0 +1,184 @@
+{
+  "total": 2656,
+  "exact_duplicates": 0,
+  "unique_ids": true,
+  "unique_answers": 622,
+  "answer_reuse_max": 8,
+  "severity_counts": {
+    "moyenne": 461,
+    "info": 733,
+    "basse": 76,
+    "haute": 17
+  },
+  "issue_codes": {
+    "LING:MX-KIFECH-NOM": 4,
+    "DETECT": 733,
+    "LING:AR-REGISTRE": 16,
+    "LING:FR-CONTRACTION": 52,
+    "LING:AR-GENRE-HIA": 70,
+    "LING:GENRE-SUIVI": 145,
+    "LING:AZ-GENRE-HIYA": 56,
+    "LING:Q-PROGRAMME": 71,
+    "LING:AZ-T9OLI": 36,
+    "LING:AR-LITTERAL": 28,
+    "LING:AZ-SNA": 14,
+    "LING:AZ-TODHOM": 12,
+    "LING:AZ-REGISTRE": 17,
+    "LING:AR-FOYER": 2,
+    "LING:MX-HAD": 5,
+    "COURT": 25,
+    "LING:MX-REDONDANT": 1
+  },
+  "leakage": {
+    "groupes_partages": [],
+    "conversations_identiques": 0,
+    "docs_eval_dans_contexte_train": [],
+    "sa32_dans_train": []
+  },
+  "near_duplicates_cross_split": 0,
+  "human_validation_formulations": 1695,
+  "linguistic_rules": [
+    {
+      "code": "AZ-TODHOM",
+      "severity": "haute",
+      "category": "erreur d'écriture Arabizi",
+      "count": 12,
+      "example": "todhom",
+      "suggestion": "w 9adech men 3am tdoum ?",
+      "explanation": "« تدوم » (durer) ne s'écrit pas « todhom » : ce mot n'existe pas en Arabizi."
+    },
+    {
+      "code": "MX-HAD",
+      "severity": "haute",
+      "category": "dialecte non tunisien",
+      "count": 5,
+      "example": "had",
+      "suggestion": "Désolé, el question hedhi hors de mon périmètre.",
+      "explanation": "« had » est marocain/algérien ; en tunisien : « hedha / hedhi »."
+    },
+    {
+      "code": "GENRE-SUIVI",
+      "severity": "moyenne",
+      "category": "accord de genre",
+      "count": 145,
+      "example": "فيها",
+      "suggestion": "-ou / -h (mte3ou, fih, ba3dou) pour cycle / master",
+      "explanation": "Pronom féminin (« -ha ») pour une formation masculine : acceptable si l'on pense « el formation », maladroit avec « cycle » / « master »."
+    },
+    {
+      "code": "Q-PROGRAMME",
+      "severity": "moyenne",
+      "category": "réponse décalée",
+      "count": 71,
+      "example": "programme",
+      "suggestion": "Réserver « programme » à l'intention modules.",
+      "explanation": "Question sur « le programme » associée à la réponse « présentation » (pas aux modules) : le modèle peut apprendre une réponse partielle."
+    },
+    {
+      "code": "AR-GENRE-HIA",
+      "severity": "moyenne",
+      "category": "accord de genre",
+      "count": 70,
+      "example": "شنوّة هي",
+      "suggestion": "شنوّة هو {fb} …؟",
+      "explanation": "« هي » (féminin) avec une formation masculine (cycle, master, mastère)."
+    },
+    {
+      "code": "AZ-GENRE-HIYA",
+      "severity": "moyenne",
+      "category": "accord de genre",
+      "count": 56,
+      "example": "chnowa hiya",
+      "suggestion": "chnowa houwa {fb} … ?",
+      "explanation": "« hiya » (féminin) avec une formation masculine."
+    },
+    {
+      "code": "FR-CONTRACTION",
+      "severity": "moyenne",
+      "category": "grammaire française",
+      "count": 52,
+      "example": "de le",
+      "suggestion": "du / au / des / aux (« les frais du cycle ingénieur », « l'accès au cycle »)",
+      "explanation": "Article non contracté issu des gabarits (« de le cycle », « à le cycle »)."
+    },
+    {
+      "code": "AR-LITTERAL",
+      "severity": "moyenne",
+      "category": "traduction littérale",
+      "count": 28,
+      "example": "وين توصّل في الخدمة",
+      "suggestion": "« شنوّة الخدمة اللي فيها بعد {fb}؟ »",
+      "explanation": "Calque du français, sens flou (« où arrive-t-elle dans le travail ? »)."
+    },
+    {
+      "code": "AZ-REGISTRE",
+      "severity": "moyenne",
+      "category": "registre littéraire transcrit",
+      "count": 17,
+      "example": "yodhkor",
+      "suggestion": "« elli fih bac … » ; « mech men ikhtisasi » -> « ma na3rafch nja3wbek 3la hedha »",
+      "explanation": "Mot d'arabe standard transcrit en latin, peu naturel en Arabizi."
+    },
+    {
+      "code": "AR-REGISTRE",
+      "severity": "moyenne",
+      "category": "registre littéraire (arabe standard)",
+      "count": 16,
+      "example": "القبول",
+      "suggestion": "ex. « كيفاش يصير الادميسيون » ; « كلّم الإدارة »",
+      "explanation": "Tournure d'arabe standard, peu naturelle à l'oral tunisien."
+    },
+    {
+      "code": "MX-KIFECH-NOM",
+      "severity": "moyenne",
+      "category": "question incomplète / artificielle",
+      "count": 4,
+      "example": "kifech les",
+      "suggestion": "« kifech nekhou bourse ? » / « chnouma les bourses ? »",
+      "explanation": "« kifech les bourses ? » = « comment les bourses ? » : la question n'a pas de verbe."
+    },
+    {
+      "code": "AR-FOYER",
+      "severity": "moyenne",
+      "category": "transcription inhabituelle",
+      "count": 2,
+      "example": "فواييه",
+      "suggestion": "« فمّا مبيت ؟ » / « فمّا فوايي ؟ »",
+      "explanation": "Transcription peu courante de « foyer »."
+    },
+    {
+      "code": "AZ-T9OLI",
+      "severity": "basse",
+      "category": "orthographe Arabizi",
+      "count": 36,
+      "example": "t9oli",
+      "suggestion": "t9olli",
+      "explanation": "« تقلّي » s'écrit plutôt « t9olli » (l doublé)."
+    },
+    {
+      "code": "AZ-SNA",
+      "severity": "basse",
+      "category": "variante lexicale",
+      "count": 14,
+      "example": "men sna",
+      "suggestion": "9adech men 3am …",
+      "explanation": "« sna » existe, mais « 3am » est plus courant pour une durée d'études."
+    },
+    {
+      "code": "MX-REDONDANT",
+      "severity": "basse",
+      "category": "formulation artificielle",
+      "count": 1,
+      "example": "comment faire, kifech",
+      "suggestion": "« kifech na3mel ? »",
+      "explanation": "Redondance français/derja traduite mot à mot."
+    }
+  ],
+  "verdict": [
+    "À CORRIGER AVANT ENTRAÎNEMENT",
+    [
+      "17 problèmes de gravité haute",
+      "1695 formulations derja/Arabizi/mixtes jamais relues par un locuteur natif"
+    ]
+  ]
+}

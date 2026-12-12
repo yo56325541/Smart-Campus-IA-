@@ -1,0 +1,24 @@
+{
+  "invalid": [],
+  "duplicates": [],
+  "contradictions": [],
+  "counts": {
+    "input": 457,
+    "invalid": 0,
+    "duplicates": 0,
+    "contradiction_removed": 0,
+    "kept": 457
+  },
+  "excluded_sa32_overlap": [
+    "rules::clarif::c-est-combien::fr",
+    "rules::clarif::est-ce-que-je-peux-y-acceder::fr",
+    "rules::clarif::quelle-est-la-meilleure-formation::fr"
+  ],
+  "warnings": [],
+  "leakage": {
+    "group_overlap": [],
+    "prompt_overlap": [],
+    "test_doc_in_train_context": [],
+    "validation_doc_in_train_context": []
+  }
+}

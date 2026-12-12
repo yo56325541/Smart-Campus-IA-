@@ -13,7 +13,8 @@ from .config import settings
 from .database import Base, SessionLocal, engine
 from .deps import require_admin
 from .models import User
-from .routers import admin, applications, auth, conversations, dashboard, llm, programs, sessions
+from .routers import (admin, applications, auth, candidate_services, conversations, dashboard, llm,
+                      official_documents, programs, sessions)
 from .services import bootstrap_admin, cleanup_expired_sessions
 
 logging.basicConfig(
@@ -32,7 +33,24 @@ async def lifespan(app: FastAPI):
         Base.metadata.create_all(engine)
     with SessionLocal() as db:
         bootstrap_admin(db)
+    # Documents officiels : import du corpus historique si besoin, détection des changements et indexation
+    # vectorielle (SA-46 à SA-49). Avec un modèle d'embeddings Ollama, l'indexation se fait en arrière-plan.
+    from .doc_sync import bootstrap as bootstrap_documents
+    if settings.embedding_backend.strip().lower() == "ollama":
+        import threading
+
+        def _bg():
+            with SessionLocal() as bg_db:
+                bootstrap_documents(bg_db)
+        threading.Thread(target=_bg, daemon=True, name="rag-indexing").start()
+    else:
+        with SessionLocal() as db:
+            bootstrap_documents(db)
+    # Envoi des rappels d'entretien arrivés à échéance (SA-68)
+    from .notifications import start_dispatcher, stop_dispatcher
+    start_dispatcher()
     yield
+    stop_dispatcher()
 
 
 app = FastAPI(
@@ -50,6 +68,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# En-têtes de sécurité sur toutes les réponses de l'API
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
 
 
 # Middleware Request-ID et Observabilité
@@ -105,7 +133,8 @@ async def sqlalchemy_error_handler(request: Request, exc: SQLAlchemyError):
 
 
 # Enregistrement des routeurs
-for r in (auth.router, sessions.router, conversations.router, programs.router, admin.router, admin.roles_router, applications.router, dashboard.router, llm.router):
+for r in (auth.router, sessions.router, conversations.router, programs.router, admin.router, admin.roles_router,
+          applications.router, dashboard.router, llm.router, official_documents.router, candidate_services.router):
     app.include_router(r)
 
 

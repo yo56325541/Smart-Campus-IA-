@@ -1,0 +1,27 @@
+﻿règle,code_audit,cible,langues,genre,exemples_corrigés,justification,motif,remplacement
+C01-YDOUM,AZ-TODHOM,question,"arabizi,mixed",m,12,"« todhom » n'existe pas ; « يدوم » (masculin : cycle, master).",\btodhom\b,ydoum
+C02-TDOUM,AZ-TODHOM,question,"arabizi,mixed",f,0,"« todhom » n'existe pas ; « تدوم » (féminin : licence, formation).",\btodhom\b,tdoum
+C03-HEDHI,MX-HAD,answer,mixed,,5,« had » n'est pas tunisien.,"Désolé, had el question hors de mon périmètre\.","Désolé, el question hedhi hors de mon périmètre."
+C04-HOU-AR,AR-GENRE-HIA,question,ar_tn,m,70,« هو » pour cycle / master / mastère.,(شنو(?:ّ)?[ةا]) هي(?![ء-يٱ-ۓ]),\1 هو
+C05-HOUWA,AZ-GENRE-HIYA,question,arabizi,m,72,« houwa » pour cycle / master / mastère.,\b(chno(?:wa|ua)) hiya\b,\1 houwa
+C06-MTE3OU,GENRE-SUIVI,question,"arabizi,mixed",m,6,accord masculin,\bmte3ha\b,mte3ou
+C07-NODKHLOU,GENRE-SUIVI,question,"arabizi,mixed",m,12,accord masculin,\bnodkholha\b,nodkhlou
+C08-BA3DOU,GENRE-SUIVI,question,"arabizi,mixed",m,38,accord masculin,\bba3dha\b,ba3dou
+C09-FIH,GENRE-SUIVI,question,"arabizi,mixed",m,44,accord masculin,\bfiha\b,fih
+C10-AR-MASC,GENRE-SUIVI,question,ar_tn,m,6,accord masculin,(?<![ء-يٱ-ۓ])متاعها(?![ء-يٱ-ۓ]),متاعو
+C11-AR-MASC,GENRE-SUIVI,question,ar_tn,m,12,accord masculin,(?<![ء-يٱ-ۓ])ندخلها(?![ء-يٱ-ۓ]),ندخلو
+C12-AR-MASC,GENRE-SUIVI,question,ar_tn,m,19,accord masculin,(?<![ء-يٱ-ۓ])بعدها(?![ء-يٱ-ۓ]),بعدو
+C13-AR-MASC,GENRE-SUIVI,question,ar_tn,m,16,accord masculin,(?<![ء-يٱ-ۓ])فيها(?![ء-يٱ-ۓ]),فيه
+C14-AR-MASC,GENRE-SUIVI,question,ar_tn,m,26,accord masculin,(?<![ء-يٱ-ۓ])تدوم(?![ء-يٱ-ۓ]),يدوم
+C15-AR-KHEDMA,AR-LITTERAL,question,ar_tn,,28,calque du français remplacé par une tournure orale,^(.+?) وين توصّل في الخدمة؟$,شنوّة الخدمة اللي نلقاها بعد \1؟
+C16-MX-KIFECH,MX-KIFECH-NOM,question,mixed,,4,« kifech + nom » sans verbe,"^svp, kifech (.+?) \?$","svp, n7eb nefhem \1"
+C17-MX-REDONDANT,MX-REDONDANT,question,mixed,,1,redondance FR/derja,"^comment faire, kifech \?$","kifech na3mel, svp ?"
+C18-AR-FOYER,AR-FOYER,question,ar_tn,,2,transcription inhabituelle,فواييه,مبيت
+C19-PROGRAMME,Q-PROGRAMME,question,mixed,,145,« programme » réservé à l'intention modules (y compris variante fautive),"^([Ss]alut), (chno(?:wa|ua)) le programme (?:mta3|mtaa) (.+?)(?: \?)?$","\1, n7eb nefhem \2 \3"
+C20-T9OLLI,AZ-T9OLI,question,"arabizi,mixed",,36,orthographe (l doublé),\bt9oli\b,t9olli
+C21-3AM,AZ-SNA,question,arabizi,,7,« 3am » plus courant pour une durée d'études,^9adech men sna (.+?) \?$,9adech men 3am lezem bech nkammel \1 ?
+C22-3AM-MX,AZ-SNA,question,mixed,,7,« 3am » plus courant,9adech men sna \?,9adech men 3am ?
+C23-ORIENT-AZ,AZ-REGISTRE,answer,"arabizi,mixed",,12,« yodhkor » = arabe standard,elli el prérequis mte3hom yodhkor bac,elli fel prérequis mte3hom bac
+C24-ORIENT-AR,AR-REGISTRE,answer,ar_tn,,6,« تذكر » = arabe standard,اللي الشروط متاعها تذكر باك,اللي في الشروط متاعها باك
+C25-OFFTOPIC-AZ,AZ-REGISTRE,answer,arabizi,,5,« ikhtisas » = arabe standard,"Sam7ni, el so2el hedha kharej 3la el ikhtisas mte3i\.","Sam7ni, ma nejjemch njewbek 3la hedhi."
+C26-OFFTOPIC-AR,AR-REGISTRE,answer,ar_tn,,5,registre littéraire,سامحني، السؤال هذا خارج على الاختصاص متاعي\.,سامحني، ما نجّمش نجاوبك على هاذي.

@@ -1,0 +1,159 @@
+{
+  "total": 457,
+  "splits": {
+    "train": {
+      "examples": 370,
+      "groups": 39,
+      "by_language": {
+        "fr": 91,
+        "ar_tn": 93,
+        "arabizi": 93,
+        "mixed": 93
+      },
+      "language_share": {
+        "ar_tn": 0.251,
+        "arabizi": 0.251,
+        "fr": 0.246,
+        "mixed": 0.251
+      },
+      "by_task": {
+        "qa_grounded": 344,
+        "no_info": 16,
+        "clarification": 6,
+        "greeting": 4
+      },
+      "by_intent": {
+        "bourses": 4,
+        "admission": 8,
+        "presentation": 120,
+        "prerequis": 52,
+        "frais": 28,
+        "debouches": 100,
+        "modules": 8,
+        "duree": 24,
+        "no_info": 8,
+        "not_offered": 8,
+        "ambiguous": 6,
+        "greeting": 4
+      },
+      "by_origin": {
+        "template_corpus": 344,
+        "backend_rules": 26
+      },
+      "by_institution": {
+        "IIT": 160,
+        "ISB": 192,
+        "None": 18
+      },
+      "avg_chars": {
+        "system": 1839,
+        "user": 68,
+        "assistant": 577
+      },
+      "language_detector_agreement": 0.727
+    },
+    "validation": {
+      "examples": 39,
+      "groups": 6,
+      "by_language": {
+        "fr": 9,
+        "ar_tn": 10,
+        "arabizi": 10,
+        "mixed": 10
+      },
+      "language_share": {
+        "ar_tn": 0.256,
+        "arabizi": 0.256,
+        "fr": 0.231,
+        "mixed": 0.256
+      },
+      "by_task": {
+        "qa_grounded": 28,
+        "no_info": 8,
+        "clarification": 3
+      },
+      "by_intent": {
+        "admission": 4,
+        "presentation": 12,
+        "prerequis": 4,
+        "debouches": 8,
+        "no_info": 8,
+        "ambiguous": 3
+      },
+      "by_origin": {
+        "template_corpus": 28,
+        "backend_rules": 11
+      },
+      "by_institution": {
+        "IIT": 16,
+        "ISB": 20,
+        "None": 3
+      },
+      "avg_chars": {
+        "system": 1666,
+        "user": 48,
+        "assistant": 502
+      },
+      "language_detector_agreement": 0.897
+    },
+    "test": {
+      "examples": 48,
+      "groups": 6,
+      "by_language": {
+        "fr": 12,
+        "ar_tn": 12,
+        "arabizi": 12,
+        "mixed": 12
+      },
+      "language_share": {
+        "ar_tn": 0.25,
+        "arabizi": 0.25,
+        "fr": 0.25,
+        "mixed": 0.25
+      },
+      "by_task": {
+        "qa_grounded": 36,
+        "no_info": 8,
+        "clarification": 4
+      },
+      "by_intent": {
+        "frais_general": 4,
+        "presentation": 12,
+        "prerequis": 4,
+        "frais": 4,
+        "debouches": 8,
+        "duree": 4,
+        "date_limite": 8,
+        "ambiguous": 4
+      },
+      "by_origin": {
+        "template_corpus": 36,
+        "backend_rules": 12
+      },
+      "by_institution": {
+        "IIT": 20,
+        "ISB": 24,
+        "None": 4
+      },
+      "avg_chars": {
+        "system": 1917,
+        "user": 68,
+        "assistant": 631
+      },
+      "language_detector_agreement": 0.708
+    }
+  },
+  "language_overall": {
+    "fr": 112,
+    "ar_tn": 115,
+    "arabizi": 115,
+    "mixed": 115
+  },
+  "language_share_overall": {
+    "ar_tn": 0.252,
+    "arabizi": 0.252,
+    "fr": 0.245,
+    "mixed": 0.252
+  },
+  "max_language_share_deviation": 0.014
+}

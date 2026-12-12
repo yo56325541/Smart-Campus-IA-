@@ -1,0 +1,5 @@
+﻿♻️  smartcampus-derja-qwen3-4b : 65 réponses importées de ollama_eval_smartcampus-derja-qwen3-4b-v1
+Benchmark : 659 questions × 3 modèles ; 1903 générations restantes.
+[lot 1/22] smartcampus-derja-qwen3-4b   24/1903 faites · reste ~9.1 h
+[lot 1/22] qwen3-4b-original            53/1903 faites · reste ~8.6 h
+[lot 1/22] qwen2.5:3b                   82/1903 faites · reste ~6.3 h

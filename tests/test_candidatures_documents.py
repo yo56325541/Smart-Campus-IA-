@@ -147,3 +147,35 @@ def test_sync_catalog_and_logs(c):
     assert len(logs) >= 1
     assert logs[0]["entity_type"] == "catalog_demo_seed"
     assert logs[0]["status"] == "success"
+
+
+def test_candidate_submit_application_and_enriched_fields(c):
+    """Le candidat soumet son brouillon (draft -> submitted) ; la réponse expose formation et candidat."""
+    adm = _admin(c)
+    r_prog = c.post("/programs", json={
+        "slug": "licence-submit-isb", "institution": "ISB", "level": "licence", "name": "Licence Gestion",
+    }, headers=H(adm))
+    assert r_prog.status_code == 201
+    prog_id = r_prog.json()["id"]
+
+    owner = _candidate(c, "submit_owner@test.tn")
+    other = _candidate(c, "submit_other@test.tn")
+    r_app = c.post("/applications", json={"program_id": prog_id, "academic_year": "2027-2028"},
+                   headers=H(owner["access_token"]))
+    assert r_app.status_code == 201
+    body = r_app.json()
+    assert body["program_name"] == "Licence Gestion"
+    assert body["program_institution"] == "ISB"
+    assert body["applicant_email"] == "submit_owner@test.tn"
+    app_id = body["id"]
+
+    # Un autre candidat ou un admin ne peut pas soumettre ce dossier
+    assert c.post(f"/applications/{app_id}/submit", headers=H(other["access_token"])).status_code == 404
+    assert c.post(f"/applications/{app_id}/submit", headers=H(adm)).status_code == 403
+
+    r_sub = c.post(f"/applications/{app_id}/submit", headers=H(owner["access_token"]))
+    assert r_sub.status_code == 200, r_sub.text
+    assert r_sub.json()["status"] == "submitted"
+
+    # Une seconde soumission est refusée
+    assert c.post(f"/applications/{app_id}/submit", headers=H(owner["access_token"])).status_code == 409

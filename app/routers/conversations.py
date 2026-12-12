@@ -1,18 +1,23 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..database import get_db
+from ..database import SessionLocal, get_db
 from ..deps import get_optional_session, get_optional_user, get_session
 from ..models import Conversation, Message, MessageRole, Role, User, VisitorSession
 from ..schemas import (ChatResponse, ConversationIn, ConversationOut,
-                       MessageIn, MessageOut)
+                       MessageIn, MessageOut, OrientationStartOut)
+import logging
+
+from .. import agent, orientation
 from ..services import link_session_to_user
-from ..services_llm import LLMConnectionError, LLMTimeoutError, llm_connector
+from ..services_llm import SSE_HEADERS, LLMConnectionError, LLMTimeoutError, llm_connector, to_sse
 
 router = APIRouter(prefix="/conversations", tags=["Conversations"])
+logger = logging.getLogger("smartcampus.conversations")
 
 
 def _check_consistent(vs: VisitorSession | None, user: User | None) -> None:
@@ -60,6 +65,10 @@ def create_conversation(
     db.add(conv)
     db.commit()
     db.refresh(conv)
+    if user:
+        # Mode étudiant : l'entretien d'orientation commence dès la création (profil incomplet)
+        orientation.opening_message(db, user, conv)
+        db.refresh(conv)
     return conv
 
 
@@ -176,13 +185,20 @@ def send_message(
     db.commit()
     db.refresh(user_msg)
 
-    # 2. Générer la réponse du LLM en injectant le contexte et la mémoire (SA-36)
-    try:
-        assistant_reply_text = llm_connector.generate_reply(db, conv, body.content)
-    except LLMConnectionError as exc:
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=exc.message)
-    except LLMTimeoutError as exc:
-        raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, detail=exc.message)
+    # 2. L'agent choisit l'outil (SA-60) : entretien, dossier, suggestions… ou RAG + modèle
+    plan = agent.plan_turn(db, user, conv, body.content)
+    logger.info(f"Agent : outil={plan.tool} trace={plan.trace}")
+    if plan.reply is not None:
+        assistant_reply_text = plan.reply
+    else:
+        # Générer la réponse du LLM en injectant le contexte et la mémoire (SA-36)
+        try:
+            assistant_reply_text = llm_connector.generate_reply(db, conv, body.content)
+        except LLMConnectionError as exc:
+            raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=exc.message)
+        except LLMTimeoutError as exc:
+            raise HTTPException(status.HTTP_504_GATEWAY_TIMEOUT, detail=exc.message)
+        assistant_reply_text = plan.finish(assistant_reply_text)
 
     # 3. Enregistrer la réponse de l'assistant dans la mémoire
     assistant_msg = Message(
@@ -195,6 +211,86 @@ def send_message(
     db.refresh(assistant_msg)
 
     return ChatResponse(user_message=user_msg, assistant_message=assistant_msg)
+
+
+@router.post("/{conversation_id}/messages/stream", response_class=StreamingResponse)
+def send_message_stream(
+    conversation_id: uuid.UUID,
+    body: MessageIn,
+    vs: VisitorSession | None = Depends(get_optional_session),
+    user: User | None = Depends(get_optional_user),
+    db: Session = Depends(get_db)
+):
+    """Comme POST /{id}/messages, avec affichage progressif (Server-Sent Events) :
+    `event: user_message` (message enregistré), `event: token` ({"content"}) au fil de la génération,
+    puis `event: done` ({"response", "assistant_message_id", ...}) une fois la réponse enregistrée,
+    ou `event: error`. Le texte de `done` est la version finale à afficher.
+    """
+    _check_consistent(vs, user)
+    conv = db.get(Conversation, conversation_id)
+    if not conv:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation introuvable")
+    is_owner = bool(user and conv.user_id == user.id) or bool(
+        not user and vs and conv.session_id == vs.id and conv.user_id is None and vs.user_id is None)
+    if not is_owner:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation introuvable")
+
+    user_msg = Message(conversation_id=conv.id, role=MessageRole.user, content=body.content)
+    db.add(user_msg)
+    if not conv.title or conv.title.strip() == "":
+        conv.title = body.content[:50].strip()
+    db.commit()
+    db.refresh(user_msg)
+    user_out = MessageOut.model_validate(user_msg).model_dump(mode="json")
+    conv_id = conv.id
+
+    plan = agent.plan_turn(db, user, conv, body.content)
+    logger.info(f"Agent : outil={plan.tool} trace={plan.trace}")
+    if plan.reply is not None:
+        events = orientation.immediate_events(plan.reply)
+    else:
+        # Contexte (mémoire + RAG) préparé maintenant, avec la session de la requête
+        events = orientation.transform_events(llm_connector.stream_reply(db, conv, body.content), plan.finish)
+
+    def run():
+        yield {"type": "user_message", **user_out}
+        for ev in events:
+            if ev["type"] == "done":
+                ev = {**ev, "tool": plan.tool, "trace": plan.trace}
+                # Session dédiée : celle de la requête peut être fermée pendant la diffusion du flux
+                with SessionLocal() as sdb:
+                    msg = Message(conversation_id=conv_id, role=MessageRole.assistant, content=ev["response"])
+                    sdb.add(msg)
+                    sdb.commit()
+                    sdb.refresh(msg)
+                    ev = {**ev, "assistant_message": MessageOut.model_validate(msg).model_dump(mode="json")}
+            yield ev
+
+    return StreamingResponse(to_sse(run()), media_type="text/event-stream", headers=SSE_HEADERS)
+
+
+def _owned(conv: Conversation | None, vs: VisitorSession | None, user: User | None) -> bool:
+    return bool(conv and (bool(user and conv.user_id == user.id) or bool(
+        not user and vs and conv.session_id == vs.id and conv.user_id is None and vs.user_id is None)))
+
+
+@router.post("/{conversation_id}/orientation/start", response_model=OrientationStartOut)
+def start_orientation(
+    conversation_id: uuid.UUID,
+    vs: VisitorSession | None = Depends(get_optional_session),
+    user: User | None = Depends(get_optional_user),
+    db: Session = Depends(get_db)
+):
+    """Mode étudiant : pose la question d'orientation en attente dans cette conversation (idempotent).
+    Visiteur : aucune question académique (mode « visitor », message nul)."""
+    _check_consistent(vs, user)
+    conv = db.get(Conversation, conversation_id)
+    if not _owned(conv, vs, user):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation introuvable")
+    if not orientation.is_student(user, conv):
+        return OrientationStartOut(mode="visitor", message=None, status=None)
+    msg = orientation.opening_message(db, user, conv)
+    return OrientationStartOut(mode="student", message=msg, status=orientation.status(db, user))
 
 
 @router.get("/{conversation_id}/messages", response_model=list[MessageOut])

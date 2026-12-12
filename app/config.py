@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     admin_email: str = "admin@smartcampus.tn"
     admin_password: str = _DEV_ADMIN_PASSWORD
-    cors_origins: List[str] = ["http://localhost:3000"]
+    cors_origins: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     # Limitation des tentatives (anti brute-force / abus)
     login_max_attempts: int = 5
@@ -58,6 +58,59 @@ class Settings(BaseSettings):
     ollama_api_key: Optional[str] = None  # Clé API si Ollama est protégé par reverse proxy
     llm_service_api_key: Optional[str] = None  # Clé secrète d'accès à l'API LLM (/llm)
     llm_fallback_enabled: bool = True  # Repli automatique vers corpus RAG si Ollama est indisponible ou timeout
+    # Mode « réflexion » (Qwen3) : désactivé par défaut. Activé, Qwen3 génère des centaines de jetons cachés avant de
+    # répondre (mesuré : 63 s au lieu de 6 s par réponse sur RTX 3050 4 Go). Sans effet sur les modèles sans réflexion.
+    ollama_think: bool = False
+    # Durée de maintien du modèle en mémoire après une requête (évite un rechargement de plusieurs secondes)
+    ollama_keep_alive: Optional[str] = "30m"
+    # Prompt : "auto" = prompt compact d'entraînement pour le modèle fine-tuné, prompt de production sinon ;
+    # "backend" = toujours le prompt de production ; "compact" = toujours le prompt compact.
+    llm_prompt_style: str = "auto"
+    # Jetons max. avec le prompt compact (réponses du fine-tuné : médiane 194, P95 285 au benchmark)
+    llm_compact_max_tokens: int = 512
+    # Contexte Ollama avec le prompt compact : 2048 au lieu de 4096 = +38 % de vitesse mesurée sur RTX 3050 4 Go
+    # (cache plus petit). L'historique est réduit pour que prompt + réponse tiennent toujours dans ce contexte.
+    llm_compact_num_ctx: int = 2048
+
+    # ---- Documents officiels, embeddings et base vectorielle (SA-40 à SA-50) ----
+    storage_dir: str = "storage"                    # fichiers déposés (documents officiels, pièces de candidature)
+    upload_max_bytes: int = 10 * 1024 * 1024
+    # "local" : embeddings calculés sur place (hachage de n-grammes, hors ligne, sans téléchargement)
+    # "ollama" : modèle d'embeddings servi par Ollama (OLLAMA_EMBED_MODEL, ex. nomic-embed-text après `ollama pull`)
+    embedding_backend: str = "local"
+    ollama_embed_model: str = "nomic-embed-text"
+    ollama_embed_use_gpu: bool = False          # CPU par défaut : GPU de 4 Go réservé au modèle fine-tuné
+    # Backend "hybrid" : poids de la partie locale (mesures : scripts/embedding_eval.py, reports/embeddings_eval.json)
+    hybrid_local_weight: float = 0.35
+    embedding_dimensions: int = 512                 # backend local
+    rag_chunk_chars: int = 700
+    rag_chunk_overlap: int = 120
+    vector_sync_max_attempts: int = 3
+    vector_sync_on_startup: bool = True             # détecte les changements et indexe au démarrage
+
+    # ---- Confirmations et rappels d'entretien (SA-68) ----
+    # Fuseau horaire des créneaux affichés aux candidats (la base stocke en UTC)
+    display_timezone: str = "Africa/Tunis"
+    # "demo" : messages journalisés dans la table notifications (aucun e-mail réel envoyé)
+    notification_channel: str = "demo"
+    interview_reminder_hours: int = 24           # rappel envoyé N heures avant l'entretien
+    notification_dispatch_seconds: int = 300     # vérification des rappels à envoyer (0 = désactivé)
+
+    # ---- Modèle fine-tuné optionnel (pipeline Colab QLoRA : notebooks/colab_training) ----
+    # "default"   : OLLAMA_MODEL (comportement actuel, inchangé)
+    # "finetuned" : OLLAMA_FINETUNED_MODEL ; s'il est absent d'Ollama, repli automatique sur OLLAMA_MODEL.
+    # Le RAG, les règles métier et le moteur de repli restent identiques quel que soit le choix.
+    llm_model_choice: str = "default"
+    ollama_finetuned_model: Optional[str] = None
+    llm_finetuned_fallback_to_default: bool = True
+
+    @field_validator("llm_model_choice", mode="before")
+    @classmethod
+    def _validate_llm_model_choice(cls, v: str) -> str:
+        clean = (v or "default").strip().lower() if isinstance(v, str) else v
+        if clean not in ("default", "finetuned"):
+            raise ValueError("LLM_MODEL_CHOICE doit valoir 'default' ou 'finetuned'.")
+        return clean
 
     @field_validator("environment", mode="before")
     @classmethod
