@@ -50,12 +50,16 @@ class Settings(BaseSettings):
 
     # ---- Configuration LLM Local (Ollama - Modèle Gemma) ----
     ollama_base_url: str = "http://127.0.0.1:11434"
-    ollama_model: str = "gemma3:1b"
+    ollama_model: str = "qwen3.5:2b"
     ollama_timeout_seconds: float = 60.0
     ollama_temperature: float = 0.2
     ollama_top_p: float = 0.9
-    ollama_max_tokens: int = 1024
+    ollama_max_tokens: int = 256
     ollama_api_key: Optional[str] = None  # Clé API si Ollama est protégé par reverse proxy
+    # ---- Configuration Embeddings pour le RAG ----
+    embedding_model: str = "qwen3-embedding:0.6b"
+    embedding_dimensions: int = 1024
+    embedding_timeout_seconds: float = 120.0
     llm_service_api_key: Optional[str] = None  # Clé secrète d'accès à l'API LLM (/llm)
     llm_fallback_enabled: bool = True  # Repli automatique vers corpus RAG si Ollama est indisponible ou timeout
 

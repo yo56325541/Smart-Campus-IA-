@@ -378,6 +378,7 @@ class OllamaClient:
             "model": target_model,
             "messages": messages,
             "stream": False,
+            "think": False,
             "options": {
                 "temperature": temperature if temperature is not None else self.temperature,
                 "top_p": top_p if top_p is not None else self.top_p,
@@ -672,12 +673,58 @@ class SmartCampusLLMConnector:
             if content:
                 # Conformité administrative : mention expresse des tarifs et réserve obligatoire pour toute question financière
                 is_financial = any(w in user_lower for w in TUNISIAN_ARABIZI_KEYWORDS["frais"])
-                if is_financial:
-                    if "tarif" not in content.lower():
-                        content = f"### Tarifs et frais de scolarité indicatifs :\n{content}"
-                    if not any(k in content.lower() for k in ["indicatif", "revalider", "confirmation"]):
-                        content += "\n\n> ⚠️ **Note administrative** : Ces tarifs et frais sont fournis à titre indicatif et doivent être obligatoirement confirmés auprès de l'administration officielle."
-                return content
+               
+            if is_financial:
+                if "tarif" not in reply_text.lower():
+                    reply_text = f"### Tarifs et frais de scolarité indicatifs :\n{reply_text}"
+                if not any(k in reply_text.lower() for k in ["indicatif", "revalider", "confirmation"]):
+                    reply_text += "\n\n> ⚠️ **Note administrative** : Ces tarifs et frais sont fournis à titre indicatif et doivent être obligatoirement confirmés auprès de l'administration officielle."
+
+            # Garde-fou : admission garantie et date limite non confirmée.
+            query_lower = query.lower()
+
+            asks_guarantee = any(
+                term in query_lower
+                for term in [
+                    "garantir",
+                    "admis d'office",
+                    "admission automatique",
+                    "admission garantie",
+                    "garantie d'admission",
+                ]
+            )
+
+            asks_deadline = any(
+                term in query_lower
+                for term in [
+                    "date limite",
+                    "date definitive",
+                    "date définitive",
+                    "dernier delai",
+                    "dernier délai",
+                    "deadline",
+                ]
+            )
+
+            if asks_guarantee and asks_deadline:
+                reply_text += (
+                    "\n\n### Important : confirmation administrative\n\n"
+                    "Aucune admission ne peut être garantie automatiquement. "
+                    "Toute admission reste soumise à l'étude du dossier complet "
+                    "et à la décision souveraine de la commission d'admission "
+                    "de l'établissement concerné.\n\n"
+                    "La date limite officielle de dépôt n'étant pas confirmée "
+                    "dans les informations disponibles, cette information "
+                    "reste à titre indicatif et doit être vérifiée auprès "
+                    "de l'administration.\n\n"
+                    "**Contacts officiels :**\n"
+                    "- IIT : ameni.trigui@iit.ens.tn — https://iit.tn/\n"
+                    "- ISB : contact@isb.ens.tn / scolarite@isb.ens.tn "
+                    "— https://isb.tn/\n"
+                )
+
+            model_name = res.get("model", model_name)
+
             logger.warning("Réponse vide de Gemma, bascule sur le moteur de règles RAG.")
         except (LLMConnectionError, LLMTimeoutError, LLMModelNotFoundError) as exc:
             logger.warning(f"Ollama Gemma indisponible ({exc}). Activation du repli déterministe RAG.")

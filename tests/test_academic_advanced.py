@@ -220,8 +220,13 @@ def test_interview_scheduling_and_evaluation_results(c):
     assert r_updated_int.json()["status"] == "effectue"
 
 
-def test_document_versioning_and_vector_sync(c):
+def test_document_versioning_and_vector_sync(c, request):
     """SA-14 & SA-22 : Historique des versions de documents et synchronisation vectorielle."""
+    from pathlib import Path
+    from uuid import uuid4
+
+    from docx import Document as WordDocument
+
     adm = _admin(c)
     cand = _candidate(c, "cand_docver@test.tn")
     cand_tok = cand["access_token"]
@@ -252,9 +257,17 @@ def test_document_versioning_and_vector_sync(c):
     assert r_doc.json()["current_version"] == 1
 
     # 2. Ajout d'une nouvelle version révisée
+    upload_dir = Path(__file__).resolve().parents[1] / "data" / "uploads"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    version_file = upload_dir / f"releve-{uuid4().hex}.docx"
+    version_doc = WordDocument()
+    version_doc.add_paragraph("Relevé signé avec mention officielle")
+    version_doc.save(version_file)
+    request.addfinalizer(lambda: version_file.unlink(missing_ok=True))
+
     ver_data = {
-        "file_path": "/uploads/releve_s1_v2_signe.pdf",
-        "file_size": 165000,
+        "file_path": str(version_file),
+        "file_size": version_file.stat().st_size,
         "change_summary": "Relevé signé avec mention officielle"
     }
     r_ver = c.post(f"/documents/{doc_id}/versions", json=ver_data, headers=H(cand_tok))
@@ -274,10 +287,13 @@ def test_document_versioning_and_vector_sync(c):
     }
     r_sync = c.post(f"/documents/{doc_id}/vector-sync", json=sync_body, headers=H(adm))
     assert r_sync.status_code == 202
-    assert r_sync.json()["status"] == "completed"
-    assert r_sync.json()["chunk_count"] >= 1
+    assert r_sync.json()["status"] == "pending"
 
     # Liste des tâches vectorielles
     r_tasks = c.get("/admin/vector-sync-tasks", headers=H(adm))
     assert r_tasks.status_code == 200
-    assert len(r_tasks.json()) >= 1
+    completed_task = next(
+        task for task in r_tasks.json() if task["id"] == r_sync.json()["id"]
+    )
+    assert completed_task["status"] == "completed"
+    assert completed_task["chunk_count"] >= 1

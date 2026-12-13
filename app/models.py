@@ -540,6 +540,7 @@ class DocumentVersion(Base):
     file_path: Mapped[str] = mapped_column(String(500))
     file_size: Mapped[int] = mapped_column(Integer, default=0)
     change_summary: Mapped[str] = mapped_column(String(255), default="Dépôt initial")
+    sha256_checksum: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     document: Mapped[Document] = relationship(back_populates="versions")
@@ -563,10 +564,10 @@ class VectorSyncTask(Base):
         default=VectorSyncStatus.pending,
         index=True
     )
-    embedding_model: Mapped[str] = mapped_column(String(100), default="text-embedding-3-small")
+    embedding_model: Mapped[str] = mapped_column(String(100), default="qwen3-embedding:0.6b")
     collection_name: Mapped[str] = mapped_column(String(100), default="smartcampus_documents")
     chunk_count: Mapped[int] = mapped_column(Integer, default=0)
-    vector_dimensions: Mapped[int] = mapped_column(Integer, default=1536)
+    vector_dimensions: Mapped[int] = mapped_column(Integer, default=1024)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

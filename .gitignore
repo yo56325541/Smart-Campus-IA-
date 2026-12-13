@@ -6,3 +6,5 @@ test.db
 .pytest_cache/
 
 .coverage
+data/chroma/
+data/uploads/

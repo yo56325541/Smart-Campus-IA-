@@ -2,7 +2,7 @@ import re
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import Any, ClassVar, Dict, Generic, List, Optional, TypeVar
+from typing import Any, ClassVar, Dict, Generic, List, Literal, Optional, TypeVar
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
@@ -359,6 +359,30 @@ class DocumentIn(BaseModel):
     file_size: int = Field(default=0, ge=0)
 
 
+class DocumentUpdate(PatchModel):
+    model_config = ConfigDict(extra="forbid")
+
+    filename: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    document_type: Optional[DocumentType] = None
+    mime_type: Optional[str] = Field(default=None, max_length=100)
+
+    @field_validator("filename", "mime_type", mode="before")
+    @classmethod
+    def _clean_optional_text(cls, value: Optional[str]) -> Optional[str]:
+        if isinstance(value, str):
+            cleaned = value.strip()
+            if not cleaned:
+                raise ValueError("Ce champ ne peut pas être vide.")
+            return cleaned
+        return value
+
+    @model_validator(mode="after")
+    def _require_at_least_one_field(self):
+        if not self.model_fields_set:
+            raise ValueError("Au moins un champ doit être fourni.")
+        return self
+
+
 class DocumentOut(ORM):
     id: uuid.UUID
     application_id: Optional[uuid.UUID]
@@ -383,13 +407,19 @@ class DocumentVersionOut(ORM, DocumentVersionIn):
     id: uuid.UUID
     document_id: uuid.UUID
     version_number: int
+    sha256_checksum: Optional[str]
     created_at: datetime
+
+
+class DocumentVersionUnchangedOut(BaseModel):
+    status: Literal["unchanged"]
+    message: str
 
 
 class VectorSyncTaskIn(BaseModel):
     document_id: Optional[uuid.UUID] = None
     action: VectorSyncAction = VectorSyncAction.upsert
-    embedding_model: str = Field(default="text-embedding-3-small", max_length=100)
+    embedding_model: str = Field(default="qwen3-embedding:0.6b", max_length=100)
     collection_name: str = Field(default="smartcampus_documents", max_length=100)
 
 
