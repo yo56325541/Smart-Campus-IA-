@@ -1,0 +1,52 @@
+=== 23:44:33 python -X utf8 scripts/corpus_coverage_benchmark.py --json reports/reextraction/apres2_couverture.json
+[KO ] cv01 rang=1 ctx=False non_précisé=True (22s)
+[KO ] cv02 rang=1 ctx=False non_précisé=True (17s)
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[KO ] cv03 rang=1 ctx=False non_précisé=False (17s)
+[KO ] cv04 rang=1 ctx=False non_précisé=False (15s)
+[OK ] cv05 rang=1 ctx=True non_précisé=False (11s)
+[OK ] cv06 rang=1 ctx=True non_précisé=True (14s)
+[OK ] cv07 rang=1 ctx=True non_précisé=False (10s)
+[OK ] cv08 rang=1 ctx=True non_précisé=False (11s)
+[OK ] cv09 rang=1 ctx=True non_précisé=False (11s)
+[OK ] cv10 rang=1 ctx=True non_précisé=False (13s)
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] cv11 rang=1 ctx=True non_précisé=False (19s)
+[OK ] cv12 rang=1 ctx=True non_précisé=False (18s)
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[OK ] cv13 rang=1 ctx=True non_précisé=False (10s)
+[KO ] cv14 rang=None ctx=False non_précisé=False (15s)
+[KO ] cv15 rang=1 ctx=True non_précisé=False (14s)
+[KO ] cv16 rang=1 ctx=False non_précisé=False (32s)
+[KO ] cv17 rang=1 ctx=False non_précisé=False (19s)
+[KO ] cv18 rang=1 ctx=False non_précisé=True (12s)
+[KO ] cv19 rang=1 ctx=True non_précisé=True (14s)
+[OK ] cv20 rang=1 ctx=True non_précisé=False (18s)
+[OK ] cv21 rang=1 ctx=True non_précisé=False (12s)
+[KO ] cv22 rang=1 ctx=True non_précisé=False (15s)
+[KO ] cv23 rang=1 ctx=True non_précisé=False (21s)
+[OK ] cv24 rang=1 ctx=True non_précisé=False (15s)
+[OK ] cv25 rang=None ctx=True non_précisé=False (11s)
+[OK ] cv26 rang=1 ctx=True non_précisé=False (13s)
+[OK ] cv27 rang=1 ctx=True non_précisé=False (18s)
+[OK ] cv28 rang=1 ctx=True non_précisé=False (14s)
+[KO ] cv29 rang=1 ctx=False non_précisé=False (16s)
+[OK ] cv30 rang=1 ctx=True non_précisé=False (19s)
+[OK ] cv31 rang=1 ctx=None non_précisé=True (14s)
+[OK ] cv32 rang=1 ctx=None non_précisé=True (15s)
+{
+ "n": 32,
+ "recall@1": 0.938,
+ "recall@3": 0.938,
+ "recall@5": 0.938,
+ "context_recall": 0.7,
+ "context_chars_mean": 776,
+ "clarifications": 0,
+ "accuracy": "19/32",
+ "accuracy_value": "17/30",
+ "not_stated_rate_value": 0.167,
+ "invented_amounts": 0,
+ "latency_p50_s": 14.7,
+ "latency_max_s": 31.6
+}

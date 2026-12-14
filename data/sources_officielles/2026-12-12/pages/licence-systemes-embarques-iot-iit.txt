@@ -1,0 +1,55 @@
+URL: https://iit.tn/systemes-embarques-internet-des-objets-iot/
+HTTP: 200
+TITLE: Licence Systèmes Embarqués à Sfax | IoT – IIT
+
+Pré-requis
+BAC (Math – Sciences – Informatique – économie & Gestion – Technique)
+Frais national
+667DT/9 mois*
+Frais international
+189€/9 mois*
+Contact
+Omar.Khrouf@iit.ens.tn
+Objectif de la formation
+Cette licence forme des ingénieurs techniciens spécialisés dans la conception de systèmes embarqués et d’objets connectés. Les étudiants acquièrent des compétences en électronique, programmation embarquée, Internet des Objets, systèmes temps réel et intelligence artificielle embarquée pour répondre aux besoins de l’Industrie 4.0.
+Plans d'études
+Principaux modules :
+Électronique numérique
+Traitement du signal
+Réseaux industriels
+Architecture IoT
+Systèmes embarqués
+Systèmes Temps Réel (RTOS)
+Système sur Puce (SoC)
+Réseaux sans fil
+Sécurité IoT
+Virtualisation & Cloud
+Big Data
+Architectures modernes de l’IA
+Résultat d'apprentissage
+Compétences clés :
+Développement de systèmes embarqués
+Internet des Objets (IoT)
+Programmation temps réel
+Électronique numérique
+Réseaux de capteurs
+Cloud & IoT
+Intelligence artificielle embarquée
+Industrie 4.0
+Référentiel métiers
+Débouchés professionnels
+Embedded Systems Engineer
+IoT Engineer
+Firmware Developer
+Ingénieur Electronique Embarquée
+Automaticien
+Ingénieur Industrie 4.0
+Edge AI Engineer
+Consultant IoT
+Route de tunis km 10, Technopole El Ons, Sfax
+Route Mharza km 1,5 Sfax, Tunisie
+(+216) 70 28 26 00
+info@iit.tn
+Copyright by IIT Developers © All rights reserved.
+Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site web. Si vous continuez à utiliser ce site, nous supposerons que vous en êtes satisfait.
+OK

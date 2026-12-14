@@ -15,7 +15,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Sequence, Tuple
 
 import httpx
 from sqlalchemy import select
@@ -100,6 +100,15 @@ TUNISIAN_ARABIZI_KEYWORDS = {
 # =====================================================================
 
 _CORPUS_CACHE: List[Dict[str, Any]] = []
+
+
+def conversation_history(db: Session, conversation_id: Any, user_text: str) -> List[Dict[str, str]]:
+    """Mémoire de la conversation (8 derniers messages) sans le message courant s'il y figure déjà. Même historique
+    pour l'agent (appel fusionné) et pour la préparation de la réponse."""
+    raw_history = get_conversation_memory(db, conversation_id, limit=8)
+    if raw_history and raw_history[-1]["content"] == user_text and raw_history[-1]["role"] == "user":
+        return raw_history[:-1]
+    return raw_history or []
 
 
 def semantic_documents(db: Session, query: str, idx: "nlu.CorpusIndex", k: int = 3) -> List[Dict[str, Any]]:
@@ -201,9 +210,9 @@ def find_relevant_academic_context(
     Prend en compte la mémoire temporaire de la session (US-006 / SA-26) pour contextualiser
     les questions de suivi et anaphores ('ses frais', 'cette formation', 'les conditions', etc.).
     """
-    analysis = nlu.analyze(query, nlu_index(), history)
-    docs = nlu.select_documents(nlu_index(), analysis)
-    return build_backend_context(db, analysis, docs, history)
+    from .rag_pipeline import run_pipeline
+    r = run_pipeline(query, history or [], index=nlu_index(), db=db)  # recherche vectorielle dense (pgvector)
+    return build_backend_context(db, r.analysis, r.docs, history)
 
 
 _NLU_INDEX: Optional[nlu.CorpusIndex] = None
@@ -536,6 +545,30 @@ class OllamaClient:
         result["fallback_from_model"] = failed_model
         result["fallback_reason"] = reason
         return result
+
+    def count_prompt_tokens(self, messages: List[Dict[str, str]], num_ctx: Optional[int] = None,
+                            model: Optional[str] = None) -> Optional[int]:
+        """Nombre exact de jetons du prompt (tokenizer et gabarit de chat du modèle, compté par Ollama :
+        prompt_eval_count d'un appel limité à 1 jeton généré). Le prompt reste dans le cache d'Ollama : la génération
+        qui suit ne le réévalue pas. None si Ollama ne répond pas ou ne renvoie pas le compte."""
+        payload = {
+            "model": model or self.model,
+            "messages": messages,
+            "stream": False,
+            **self._think_option(),
+            "options": {"num_predict": 1, **({"num_ctx": num_ctx} if num_ctx else {})},
+            **({"keep_alive": settings.ollama_keep_alive} if settings.ollama_keep_alive else {}),
+        }
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+                resp = client.post(f"{self.base_url}/api/chat", json=payload, headers=self._build_headers())
+            if resp.status_code != 200:
+                return None
+            count = resp.json().get("prompt_eval_count")
+            return int(count) if count else None
+        except Exception as exc:
+            logger.warning(f"Comptage des jetons du prompt impossible : {exc}")
+            return None
 
     def chat_stream(
         self,
@@ -925,13 +958,22 @@ class SmartCampusLLMConnector:
         user_message: str
     ) -> str:
         """Génère la réponse de l'assistant pour le routeur conversations en injectant la mémoire temporaire (US-006) et le RAG."""
+        return self.generate_reply_full(db, conversation, user_message)["response"]
+
+    def generate_reply_full(self, db: Session, conversation: Conversation, user_message: str) -> Dict[str, Any]:
+        """Comme generate_reply, avec les références des documents transmis au modèle :
+        {"response", "sources", "sources_cited", "next_action"}."""
+        def result(text: str, docs=None, next_action: Optional[str] = None) -> Dict[str, Any]:
+            return {"response": text, "sources": source_refs(docs, text),
+                    "sources_cited": self._extract_cited_sources(text), "next_action": next_action}
+
         user_text = user_message.strip()
-        if self._is_short_greeting(user_text):
-            # 0. Réponse immédiate pour les salutations brèves (SA-34)
-            return self._fallback_rule_engine(db, user_text)
+        if settings.nlu_engine != "qwen" and self._is_short_greeting(user_text):
+            # 0. Réponse immédiate pour les salutations brèves (SA-34) ; avec Qwen, rédigée par le modèle
+            return result(self._fallback_rule_engine(db, user_text))
         plan = self._conversation_plan(db, conversation, user_text)
         if plan.clarification:
-            return plan.clarification
+            return result(plan.clarification, next_action=plan.next_action)
 
         # 4. Appel Ollama avec gestion des pannes et fallback automatique
         try:
@@ -939,7 +981,8 @@ class SmartCampusLLMConnector:
             content = res.get("content", "").strip()
             if content:
                 # Conformité : sigles IIT/ISB, montants vérifiés, réserve obligatoire pour toute question financière
-                return self._finalize(user_text, content, plan)
+                text = self._finalize(user_text, content, plan)
+                return result(text, plan.docs, plan.next_action)
             logger.warning("Réponse vide de Gemma, bascule sur le moteur de règles RAG.")
         except (LLMConnectionError, LLMTimeoutError, LLMModelNotFoundError) as exc:
             logger.warning(f"Ollama Gemma indisponible ({exc}). Activation du repli déterministe RAG.")
@@ -950,41 +993,39 @@ class SmartCampusLLMConnector:
             if not settings.llm_fallback_enabled:
                 raise LLMError(f"Erreur LLM : {exc}")
 
-        # 5. Repli déterministe local avec historique
-        return self._fallback_rule_engine(db, user_text, history=plan.history)
+        # 5. Repli déterministe local avec historique (ses propres sources, citées dans le texte)
+        return result(self._fallback_rule_engine(db, user_text, history=plan.history))
 
     @staticmethod
     def _is_short_greeting(user_text: str) -> bool:
         return (any(w in user_text.lower() for w in TUNISIAN_ARABIZI_KEYWORDS["greeting"])
                 and len(user_text.split()) <= 4)
 
-    def _immediate_events(self, text: str, model: str, fallback_used: bool = False) -> Iterator[Dict[str, Any]]:
-        return iter([{"type": "token", "content": text},
-                     {"type": "done", "response": text, "model": model, "latency_ms": 0.0, "ttft_ms": None,
-                      "fallback_used": fallback_used, "sources_cited": self._extract_cited_sources(text)}])
+    def _immediate_events(self, text: str, model: str, fallback_used: bool = False,
+                          route: Optional[str] = None, next_action: Optional[str] = None) -> Iterator[Dict[str, Any]]:
+        done = {"type": "done", "response": text, "model": model, "latency_ms": 0.0, "ttft_ms": None,
+                "fallback_used": fallback_used, "sources_cited": self._extract_cited_sources(text), "sources": []}
+        if route:
+            done["route"] = route
+        if next_action:
+            done["next_action"] = next_action
+        return iter([{"type": "token", "content": text}, done])
 
     def stream_reply(self, db: Session, conversation: Conversation, user_message: str) -> Iterator[Dict[str, Any]]:
         """Version en flux de generate_reply (mêmes messages, même repli). Le contexte est préparé
         immédiatement avec db ; les événements (voir stream_events) sont produits ensuite."""
         user_text = user_message.strip()
-        if self._is_short_greeting(user_text):
+        if settings.nlu_engine != "qwen" and self._is_short_greeting(user_text):
             return self._immediate_events(self._fallback_rule_engine(db, user_text), self.client.model)
         plan = self._conversation_plan(db, conversation, user_text)
         if plan.clarification:
-            return self._immediate_events(plan.clarification, CLARIFICATION_MODEL_LABEL)
+            return self._immediate_events(plan.clarification, _immediate_label(plan), route=plan.route,
+                                          next_action=plan.next_action)
         return self.stream_events(plan.messages, user_text, plan.history, max_tokens=plan.max_tokens, plan=plan)
 
     def _conversation_plan(self, db: Session, conversation: Conversation, user_text: str) -> "_ReplyPlan":
         """Mémoire de la conversation (US-006 / SA-26) puis préparation de la réponse (voir _plan)."""
-        raw_history = get_conversation_memory(db, conversation.id, limit=8)
-        # Retirer le message courant de l'historique s'il y figure déjà pour éviter les doublons
-        history_context: List[Dict[str, str]] = []
-        if raw_history:
-            if raw_history[-1]["content"] == user_text and raw_history[-1]["role"] == "user":
-                history_context = raw_history[:-1]
-            else:
-                history_context = raw_history
-        return self._plan(db, user_text, history_context)
+        return self._plan(db, user_text, conversation_history(db, conversation.id, user_text))
 
     def _compact_prompt(self) -> bool:
         style = settings.llm_prompt_style
@@ -992,6 +1033,61 @@ class SmartCampusLLMConnector:
             return style == "compact"
         ft = (settings.ollama_finetuned_model or "").strip()
         return bool(ft) and self.client.model == ft
+
+    def _fit_compact(self, docs: List[Dict[str, Any]], history: List[Dict[str, str]],
+                     tail: List[Dict[str, str]]) -> Tuple[List[Dict[str, str]], str, List[Dict[str, str]],
+                                                          List[Dict[str, Any]], int]:
+        """Prompt compact qui tient réellement dans num_ctx : jetons du prompt (tokenizer du modèle, compté par
+        Ollama ; estimation prudente si le compte est indisponible) + jetons réservés à la réponse + marge
+        ≤ llm_compact_num_ctx. Au-delà, dans l'ordre : échanges les plus anciens de l'historique retirés, réponse à
+        corriger raccourcie (régénération), extrait le moins similaire à la question du document le plus long
+        (jamais le résumé de la fiche), fin du document le plus long coupée à une fin de phrase (300 caractères
+        gardés au moins), puis dernier document retiré. Renvoie (messages, texte système, historique, documents, jetons du prompt)."""
+        from .rag_pipeline import _first_sentences
+        limit = settings.llm_compact_num_ctx - settings.llm_compact_max_tokens - settings.llm_compact_ctx_margin
+        docs = [dict(d) for d in docs]
+        history = list(history)
+        for _ in range(10):
+            sys_text = nlu.compact_system_message(nlu.format_context(docs))
+            messages = [{"role": "system", "content": sys_text}] + history + list(tail)
+            n = self.client.count_prompt_tokens(messages, num_ctx=settings.llm_compact_num_ctx)
+            if n is None:
+                n = sum(_estimate_tokens(m.get("content", "")) for m in messages) + 8
+            if n <= limit:
+                return messages, sys_text, history, docs, n
+            if history:
+                history = history[2:]  # échange le plus ancien (question + réponse)
+                if history and history[0].get("role") == "assistant":
+                    history = history[1:]
+                continue
+            if len(tail) > 1 and tail[-2].get("role") == "assistant" and len(tail[-2].get("content", "")) > 450:
+                # régénération : la réponse à corriger est réduite à son début (la correction suit)
+                tail = list(tail)
+                tail[-2] = {**tail[-2], "content": tail[-2]["content"][:max(400, len(tail[-2]["content"]) // 2)] + "…"}
+                continue
+            longest = max(range(len(docs)), key=lambda i: len(docs[i].get("content", "")), default=None)
+            parts = docs[longest].get("chunk_scores") if longest is not None else None
+            if parts and len(parts) > 1:
+                # extrait le moins similaire à la question retiré (le résumé, 1er extrait, est gardé)
+                weakest = max(range(1, len(parts)), key=lambda i: -parts[i][1])
+                parts = parts[:weakest] + parts[weakest + 1:]
+                docs[longest]["chunk_scores"] = parts
+                docs[longest]["content"] = "\n".join(text for text, _ in parts)
+                continue
+            if longest is not None and len(docs[longest].get("content", "")) > 300:
+                content = docs[longest]["content"]
+                # ~3,4 caractères par jeton mesurés ; jamais moins de 300 caractères (résumé de la fiche)
+                size = max(300, len(content) - int((n - limit) * 3.5) - 60)
+                cut = _first_sentences(content, size, minimum=150) or content[:content.rfind(" ", 0, size)]
+                if 0 < len(cut) < len(content):
+                    docs[longest]["content"] = cut
+                    continue
+            if len(docs) > 1:
+                docs.pop()
+                continue
+            break
+        logger.warning(f"Prompt compact de {n} jetons au-delà de la limite de {limit} : envoyé tel quel.")
+        return messages, sys_text, history, docs, n
 
     def _plan(self, db: Optional[Session], query: str, history: List[Dict[str, str]],
               system_prompt: Optional[str] = None, inject_academic_context: bool = True) -> "_ReplyPlan":
@@ -1005,18 +1101,39 @@ class SmartCampusLLMConnector:
             sys_text = system_prompt or "Tu es un assistant académique utile et véridique."
             return _ReplyPlan(_chat(sys_text, history, query), history, grounding=None)
         idx = nlu_index()
-        a = nlu.analyze(query, idx, history)
+        pipeline = None
+        if settings.rag_pipeline == "graph":
+            # Compréhension, validation, query builder, recherche vectorielle dense pgvector (LangGraph)
+            try:
+                from .rag_pipeline import run_pipeline
+                pipeline = run_pipeline(query, history, index=idx, db=db)
+                logger.info(f"Pipeline RAG ({pipeline.ms} ms, {pipeline.llm_calls} appel(s) NLU LLM) : "
+                            f"{' → '.join(pipeline.trace)}")
+            except Exception as exc:  # jamais bloquant : sélection d'origine
+                logger.warning(f"Pipeline RAG indisponible, sélection d'origine utilisée : {exc}")
+                pipeline = None
+        a = pipeline.analysis if pipeline is not None else nlu.analyze(query, idx, history)
+        u = pipeline.understanding if pipeline is not None else None
+        if u is not None and pipeline.route == "smalltalk" and system_prompt is None:
+            # Politesse comprise par Qwen : réponse fixe et relue dans la langue comprise (la génération libre donnait
+            # des formulations maladroites en arabe), sans appel au modèle de réponse
+            from . import smalltalk
+            return _ReplyPlan([], history, grounding=None, clarification=smalltalk.polite_reply(
+                query, u.language, u.query_fr), analysis=a, route="smalltalk")
         if a.needs_clarification and system_prompt is None:
             logger.info(f"Question vague ({a.intents}, {a.language}) : demande de précision sans appel au modèle.")
             return _ReplyPlan([], history, grounding=None, clarification=nlu.clarification_reply(a), analysis=a)
-        docs = nlu.select_documents(idx, a)
-        if not docs and db is not None:
-            # Recherche lexicale sans résultat (paraphrase, vocabulaire absent des fiches) : recherche sémantique
-            # dans la base vectorielle des documents officiels (SA-46)
+        docs = pipeline.docs if pipeline is not None else []
+        if pipeline is None and db is not None:
+            # Pipeline indisponible : recherche vectorielle dense directe dans pgvector (SA-46)
             docs = semantic_documents(db, query, idx)
+        # Sources retirées de l'agent par la configuration (tâche 9) : ni dans le contexte, ni dans les faits
+        from .agent_config import blocked_slugs, is_blocked
+        blocked = blocked_slugs(db)
+        if blocked:
+            docs = [d for d in docs if not is_blocked(d.get("document_id"), blocked)]
         compact = self._compact_prompt() and system_prompt is None
         if compact:
-            history = _fit_history(history, docs, settings.llm_compact_num_ctx, settings.llm_compact_max_tokens)
             context = nlu.format_context(docs)
             sys_text = nlu.compact_system_message(context)
         else:
@@ -1027,13 +1144,129 @@ class SmartCampusLLMConnector:
             user_content = f"{query}\n\n(Précision : la question porte sur {nlu.resolved_question(a, idx)}.)"
         elif nlu.multi_programme_note(a, idx):
             user_content = f"{query}\n\n(Précision : {nlu.multi_programme_note(a, idx)}.)"
-        grounding = "\n".join([sys_text, query] + [m.get("content", "") for m in history])
+        if nlu.missing_fees_note(a, idx):
+            user_content = f"{user_content}\n\n(Attention : {nlu.missing_fees_note(a, idx)}.)"
+        # Question factuelle (frais, durée, prérequis, débouchés) sur une formation identifiée : la table des faits
+        # sourcés est la seule référence ; un fait absent est annoncé comme tel au modèle (app/facts.py)
+        from . import facts as fact_table
+        fact_targets = ([d for d in a.anchors if (idx.docs.get(d) or {}).get("formation")
+                         and not is_blocked(d, blocked)][:2] if system_prompt is None else [])
+        fact_kinds = fact_table.kinds_for(a.intents) if fact_targets else []
+        fact_lines = fact_table.context_lines(idx, fact_targets, fact_kinds) if fact_kinds else ""
+        if (not fact_targets and system_prompt is None and "frais" in fact_table.kinds_for(a.intents)
+                and a.institution and not a.resolved_from_history):
+            # Frais sans formation précise (« registration fee at IIT ») : conditions générales de l'établissement
+            fact_lines = "\n".join(f"- Conditions générales {f.institution} : {f.excerpt} [{f.source_id}]"
+                                    for f in fact_table.general(idx, [a.institution])
+                                    if not is_blocked(f.source_id, blocked))
+        if fact_lines:
+            user_content = (f"{user_content}\n\n(Faits officiels, seule référence pour les valeurs ; un fait « non "
+                            f"indiqué » se dit tel quel, sans valeur, en invitant à contacter l'établissement :\n"
+                            f"{fact_lines})")
+        if (system_prompt is None and not docs and not fact_lines
+                and (pipeline is None or pipeline.route == "retrieve")):
+            # Aucun passage retrouvé (publié, version courante, au-dessus du seuil de pertinence) ni fait officiel :
+            # réponse explicite sans appel au modèle, qui n'aurait rien sur quoi s'appuyer
+            lang = u.language if u is not None else a.language
+            logger.info(f"Aucun passage fiable pour « {query[:80]} » : réponse explicite sans appel au modèle.")
+            return _ReplyPlan([], history, grounding=None, clarification=no_passage_reply(lang), analysis=a,
+                              route="no_passage", next_action="escalate_human", language=lang)
+        if system_prompt is None and nlu.asks_calendar(query) and not nlu.docs_have_calendar(docs):
+            # Aucune date du calendrier universitaire dans les documents transmis : le dire, sans en inventer
+            user_content = (f"{user_content}\n\n(Consigne : les documents officiels ne donnent aucune date du "
+                            f"calendrier universitaire (rentrée, début des cours, examens). Commence par « Cette "
+                            f"information n'est pas indiquée dans les documents officiels. » et ne donne aucune date.)")
+        if u is None and pipeline is not None and pipeline.route == "out_of_scope" and a.out_of_offer \
+                and system_prompt is None:
+            near = [d for d in docs[1:] if d.get("formation")]
+            user_content = (f"{user_content}\n\n(Consigne : la formation demandée ({a.out_of_offer}) n'est pas "
+                            f"proposée par l'IIT ni par l'ISB. Commence par le dire clairement, sans proposer "
+                            f"d'école extérieure ; puis "
+                            + (f"propose ces formations proches qui existent : "
+                               f"{', '.join(str(d.get('formation')) + ' [' + d['document_id'] + ']' for d in near)}."
+                               if near else "invite à consulter la liste des formations officielles.") + ")")
+        if u is not None and system_prompt is None:
+            from .understanding import generation_instruction
+            instruction = generation_instruction(u, idx)
+            if instruction:
+                user_content = f"{user_content}\n\n(Consigne : {instruction}.)"
+        if compact:
+            # Prompt complet (règles + documents + historique + question enrichie) compté avec le tokenizer du modèle :
+            # il doit laisser la réponse (llm_compact_max_tokens) et une marge dans num_ctx, sinon Ollama couperait
+            # le début du prompt (règles et documents)
+            history = _fit_history(history, docs, None, settings.llm_compact_max_tokens)
+            _, sys_text, history, docs, _n = self._fit_compact(docs, history, [{"role": "user", "content": user_content}])
+        grounding = "\n".join([sys_text, query, fact_lines] + [m.get("content", "") for m in history])
+        fallback = None
+        if pipeline is not None and pipeline.route == "catalogue":
+            # Question sur l'offre : si le modèle refuse ce contexte (« information non disponible »), la liste
+            # exacte des fiches officielles est donnée à la place
+            from .rag_pipeline import catalogue_reply
+            fallback = catalogue_reply(idx, a.institution, a.language)
         return _ReplyPlan(_chat(sys_text, history, user_content), history, grounding=grounding, analysis=a,
                           max_tokens=settings.llm_compact_max_tokens if compact else None,
-                          num_ctx=settings.llm_compact_num_ctx if compact else None, docs=docs)
+                          num_ctx=settings.llm_compact_num_ctx if compact else None, docs=docs,
+                          refusal_fallback=fallback, fact_targets=fact_targets,
+                          # montants et durées toujours contrôlés quand une formation est identifiée
+                          fact_kinds=list(dict.fromkeys(fact_kinds + ["frais", "duree"])), fact_asked=fact_kinds,
+                          language=u.language if u is not None else a.language)
+
+    def _check_facts(self, text: str, plan: "_ReplyPlan") -> str:
+        """Chaque montant et chaque durée de la réponse doivent appartenir aux faits de la formation visée
+        (app/facts.py). Sinon : une nouvelle génération avec l'erreur signalée ; si l'écart persiste, réponse
+        construite à partir des faits sourcés."""
+        from . import facts as fact_table
+        idx = nlu_index()
+        wrong = fact_table.check(text, idx, plan.fact_targets, plan.fact_kinds)
+        if not wrong:
+            # Fait demandé absent des fiches que la réponse ne signale pas (« قداش معاليم الهندسة الميكانيكية » →
+            # la réponse ne parle que des prérequis) : la mention « non indiqué » est ajoutée
+            absent = fact_table.missing_lines(idx, plan.fact_targets, plan.fact_asked, plan.language)
+            if absent and not _NOT_IN_DOCS.search(text or ""):
+                logger.info(f"Faits demandés absents des fiches, signalés : {absent}")
+                text = f"{text.rstrip()}\n\n" + "\n".join(absent)
+            return text
+        logger.warning(f"Valeurs non attribuables à {plan.fact_targets} : {wrong} — nouvelle génération.")
+        names = ", ".join(str(idx.docs[d].get("formation") or d) for d in plan.fact_targets)
+        correction = (f"Erreur : {', '.join(wrong)} ne correspond pas à {names} d'après les faits officiels. "
+                      f"Réécris ta réponse avec uniquement ces faits (valeur, formation, source) ; un fait NON "
+                      f"INDIQUÉ doit être annoncé comme tel :\n"
+                      f"{fact_table.context_lines(idx, plan.fact_targets, plan.fact_kinds)}")
+        messages = plan.messages + [{"role": "assistant", "content": text}, {"role": "user", "content": correction}]
+        if plan.num_ctx and plan.messages:  # prompt compact : la régénération doit aussi tenir dans num_ctx
+            messages = self._fit_compact(plan.docs, plan.history, messages[-3:])[0]
+        try:
+            res = self.client.chat_completion(messages, max_tokens=plan.max_tokens, num_ctx=plan.num_ctx)
+            retry = (res.get("content") or "").strip()
+        except Exception as exc:
+            logger.warning(f"Nouvelle génération impossible : {exc}")
+            retry = ""
+        if retry and not fact_table.check(retry, idx, plan.fact_targets, plan.fact_kinds):
+            return retry
+        logger.warning("Valeurs toujours mal attribuées : réponse construite à partir des faits sourcés.")
+        # types de faits demandés, plus ceux sur lesquels le modèle s'est trompé
+        wrong_kinds = ["duree" if w.endswith(" ans") else "frais" for w in wrong]
+        kinds = list(dict.fromkeys(plan.fact_asked + wrong_kinds))
+        return fact_table.sourced_answer(idx, plan.fact_targets, kinds, plan.language)
+
+    def _offer_escalation(self, text: str, plan: Optional["_ReplyPlan"]) -> str:
+        """Branche refus : l'information n'est pas dans les documents officiels → refus explicite (déjà rédigé par
+        le modèle) + proposition de transmettre la question à un conseiller (next_action = escalate_human)."""
+        if not _NOT_IN_DOCS.search(text or "") and not _REFUSAL.search(text or ""):
+            return text
+        if plan is not None:
+            plan.next_action = "escalate_human"
+        lang = plan.language if plan is not None else "fr"
+        return f"{text.rstrip()}\n\n{_ESCALATION.get(lang, _ESCALATION['fr'])}"
 
     def _finalize(self, query: str, text: str, plan: Optional["_ReplyPlan"]) -> str:
         """Contrôles de sortie : sigles IIT/ISB, montants absents des documents fournis, réserve financière."""
+        if plan is not None and plan.refusal_fallback and _REFUSAL.search(text or ""):
+            logger.info("Réponse de refus du modèle remplacée par la liste exacte des formations.")
+            return plan.refusal_fallback
+        if plan is not None and plan.fact_targets:
+            text = self._check_facts(text, plan)
+        text = self._offer_escalation(text, plan)
         if plan is not None and plan.analysis is not None and plan.docs:
             text, added = nlu.complete_missing_intents(text, plan.analysis, plan.docs)
             if added:
@@ -1072,9 +1305,10 @@ class SmartCampusLLMConnector:
         plan = self._direct_plan(query, db, conversation_id, system_prompt, conversation_history,
                                  inject_academic_context)
         if plan.clarification:
-            return {"response": plan.clarification, "model": CLARIFICATION_MODEL_LABEL,
+            return {"response": plan.clarification, "model": _immediate_label(plan),
                     "latency_ms": round((time.perf_counter() - start_time) * 1000, 2), "fallback_used": False,
-                    "sources_cited": [], "status": "success"}
+                    "sources_cited": [], "sources": [], "next_action": plan.next_action, "status": "success",
+                    **({"route": plan.route} if plan.route else {})}
 
         fallback_used = False
         reply_text = ""
@@ -1113,6 +1347,8 @@ class SmartCampusLLMConnector:
             "latency_ms": latency_ms,
             "fallback_used": fallback_used,
             "sources_cited": sources_cited,
+            "sources": [] if fallback_used else source_refs(plan.docs, reply_text),
+            "next_action": plan.next_action,
             "status": "success"
         }
 
@@ -1146,7 +1382,8 @@ class SmartCampusLLMConnector:
         plan = self._direct_plan(query, db, conversation_id, system_prompt, conversation_history,
                                  inject_academic_context)
         if plan.clarification:
-            return self._immediate_events(plan.clarification, CLARIFICATION_MODEL_LABEL)
+            return self._immediate_events(plan.clarification, _immediate_label(plan), route=plan.route,
+                                          next_action=plan.next_action)
         return self.stream_events(plan.messages, query, plan.history, temperature=temperature, top_p=top_p,
                                   max_tokens=max_tokens or plan.max_tokens, fallback_on_error=fallback_on_error,
                                   plan=plan)
@@ -1216,11 +1453,85 @@ class SmartCampusLLMConnector:
             "ttft_ms": ttft_ms,
             "fallback_used": fallback_used,
             "sources_cited": self._extract_cited_sources(reply_text),
+            "sources": [] if fallback_used or plan is None else source_refs(plan.docs, reply_text),
+            **({"next_action": plan.next_action} if plan is not None and plan.next_action else {}),
         }
+
+
+# Le modèle dit ne pas avoir l'information alors que le contexte la contient
+_REFUSAL = re.compile(r"mech mawjoud|mich mawjoud|ma famech|ma fammech|n'est pas (?:précisée|disponible|mentionnée|"
+                      r"indiquée)|pas dans (?:le corpus|les documents|les sources)|non disponible|"
+                      r"ma ne?jj?e?mch nj[ae]wbek|ma na?jj?a?mch|je ne (?:peux|suis) pas (?:en mesure de )?"
+                      r"(?:vous )?r[ée]pondre|pas en mesure de r[ée]pondre|"
+                      r"موش موجود|مش موجود|غير متوفر|غير موجود|ما نجمش", re.I)
+
+# Réponse qui annonce que l'information n'est pas dans les documents officiels (branche refus)
+_NOT_IN_DOCS = re.compile(
+    r"ne (?:pr[ée]cise|mentionne|donne|indique|contient) pas|n'(?:est|sont) pas (?:indiqu|pr[ée]cis|mentionn|disponible)"
+    r"|aucun(?:e)? (?:information|montant|indication|donn[ée]e|mention)|non (?:indiqu|indic|pr[ée]cis|mentionn)"
+    r"|je n'ai pas (?:d'|l')?information|(?:don't|do not) have (?:any |specific )?information"
+    r"|ma fih(?:ech|a?ch)|ma mawjoud|mech mawjoud|ma (?:famech|fammech|mdhkourech)|ma tet?7adedech"
+    r"|غير (?:متوفر|مذكور|محدد)|ما (?:فماش|ثماش|تذكرش|مذكورش)|مش مذكور|موش مذكور"
+    r"|not (?:stated|specified|mentioned|indicated|available)|does not (?:state|specify|mention)", re.I)
+
+_ESCALATION = {
+    "fr": "👉 Cette information n'est pas dans les documents officiels. Je peux transmettre votre question à un "
+          "conseiller de l'établissement, ou vous pouvez le contacter directement : IIT : ameni.trigui@iit.ens.tn / "
+          "ISB : contact@isb.ens.tn.",
+    "arabizi": "👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 "
+               "l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.",
+    "ar_tn": "👉 المعلومة هاذي موش في الوثائق الرسمية. نجم نبعث سؤالك لمستشار من المؤسسة، ولا تنجم تتصل بيهم "
+             "مباشرة : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.",
+    "en": "👉 This information is not in the official documents. I can forward your question to an advisor at the "
+          "institution, or you can contact them directly: IIT: ameni.trigui@iit.ens.tn / ISB: contact@isb.ens.tn.",
+}
+
+# Aucun passage fiable retrouvé : réponse explicite, puis la proposition de conseiller (2e phrase de _ESCALATION)
+_NO_PASSAGE = {
+    "fr": "Je n'ai trouvé aucun passage fiable dans les documents officiels publiés pour répondre à cette question.",
+    "arabizi": "Ma l9itech 7atta passage fiable fel documents officiels bech njewbek 3la so2alek.",
+    "ar_tn": "ما لقيتش حتى مقطع موثوق في الوثائق الرسمية باش نجاوبك على سؤالك.",
+    "en": "I could not find any reliable passage in the published official documents to answer this question.",
+}
+
+
+def no_passage_reply(lang: str) -> str:
+    lang = lang if lang in _NO_PASSAGE else "fr"
+    return f"{_NO_PASSAGE[lang]} {_ESCALATION[lang].split('. ', 1)[1]}"
 
 
 # Réponse de clarification produite sans appel au modèle (champ « model » des réponses)
 CLARIFICATION_MODEL_LABEL = "smartcampus-clarification"
+SMALLTALK_MODEL_LABEL = "smartcampus-smalltalk"
+
+
+NO_PASSAGE_MODEL_LABEL = "smartcampus-no-passage"
+
+
+def _immediate_label(plan: "_ReplyPlan") -> str:
+    if plan.route == "no_passage":
+        return NO_PASSAGE_MODEL_LABEL
+    return SMALLTALK_MODEL_LABEL if plan.route == "smalltalk" else CLARIFICATION_MODEL_LABEL
+
+
+def source_refs(docs: Optional[Sequence[Dict[str, Any]]], text: str = "") -> List[Dict[str, Any]]:
+    """Références des documents transmis au modèle pour cette réponse (un par document, ordre du contexte) :
+    identifiant, intitulé, établissement, URL officielle, statut de vérification, similarité cosinus du meilleur
+    extrait et `cited` (identifiant repris dans le texte de la réponse)."""
+    refs: List[Dict[str, Any]] = []
+    seen = set()
+    for d in docs or []:
+        did = d.get("document_id")
+        if not did or did in seen:
+            continue
+        seen.add(did)
+        sim = d.get("similarity")
+        refs.append({"document_id": did, "title": d.get("formation") or d.get("titre") or did,
+                     "institution": d.get("etablissement"), "source_url": d.get("source_url"),
+                     "verification_status": d.get("statut_verification"),
+                     "similarity": round(float(sim), 4) if isinstance(sim, (int, float)) else None,
+                     "cited": bool(text) and did in text})
+    return refs
 
 
 @dataclass
@@ -1234,18 +1545,36 @@ class _ReplyPlan:
     max_tokens: Optional[int] = None
     num_ctx: Optional[int] = None
     docs: List[Dict[str, Any]] = field(default_factory=list)
+    refusal_fallback: Optional[str] = None   # réponse exacte si le modèle refuse (« information non disponible »)
+    fact_targets: List[str] = field(default_factory=list)  # formations dont les valeurs de la réponse sont contrôlées
+    fact_kinds: List[str] = field(default_factory=lambda: ["frais"])  # types de faits contrôlés (app/facts.py)
+    fact_asked: List[str] = field(default_factory=list)  # types de faits demandés par la question
+    language: str = "fr"
+    next_action: Optional[str] = None        # « escalate_human » quand l'information n'est pas dans les documents
+    route: Optional[str] = None              # « smalltalk » : formule de politesse (outil renvoyé au client)
+
+
+_ARABIC_CHAR = re.compile(r"[\u0600-\u06FF]")
+_DIGIT_CHAR = re.compile(r"\d")
 
 
 def _estimate_tokens(text: str) -> int:
-    """Estimation prudente (graphie arabe et Arabizi : peu de caractères par jeton)."""
-    return int(len(text) / 2.5) + 4
+    """Borne haute du nombre de jetons, sans tokenizer (repli quand Ollama ne compte pas). Mesuré avec le tokenizer
+    du modèle (Ollama, 103 textes du corpus et des jeux de dev) : graphie arabe ≥ 1,6 caractère par jeton, chiffres
+    = 1 jeton chacun, reste ≥ 2,5 caractères par jeton ; l'ancienne règle (2,5 pour tout) sous-estimait l'arabe."""
+    arabic = len(_ARABIC_CHAR.findall(text))
+    digits = len(_DIGIT_CHAR.findall(text))
+    return int(arabic / 1.5 + digits + (len(text) - arabic - digits) / 2.4) + 4
 
 
-def _fit_history(history: List[Dict[str, str]], docs: List[Dict[str, Any]], num_ctx: int,
-                 max_tokens: int) -> List[Dict[str, str]]:
-    """Garde les derniers échanges (réponses longues raccourcies) tant que prompt + réponse tiennent dans num_ctx :
-    au-delà, Ollama couperait le début du prompt (règles et documents)."""
-    budget = num_ctx - max_tokens - _estimate_tokens(nlu.COMPACT_SYSTEM_PROMPT + nlu.format_context(docs)) - 120
+def _fit_history(history: List[Dict[str, str]], docs: List[Dict[str, Any]], num_ctx: Optional[int],
+                 max_tokens: int, user_content: str = "") -> List[Dict[str, str]]:
+    """Garde les 6 derniers messages (réponses précédentes réduites à leur 1re ligne). Avec num_ctx : seulement
+    tant que l'estimation prudente de prompt + réponse tient dans num_ctx. Sans num_ctx : aucune coupe ici, le
+    nombre exact de jetons est vérifié ensuite (LLMConnector._fit_compact)."""
+    budget = float("inf") if num_ctx is None else (
+        num_ctx - max_tokens - _estimate_tokens(nlu.COMPACT_SYSTEM_PROMPT + nlu.format_context(docs))
+        - _estimate_tokens(user_content) - 120)
     kept: List[Dict[str, str]] = []
     for m in reversed(history[-6:]):
         content = m.get("content", "")

@@ -188,12 +188,14 @@ def send_message(
     # 2. L'agent choisit l'outil (SA-60) : entretien, dossier, suggestions… ou RAG + modèle
     plan = agent.plan_turn(db, user, conv, body.content)
     logger.info(f"Agent : outil={plan.tool} trace={plan.trace}")
+    sources, next_action = [], None
     if plan.reply is not None:
         assistant_reply_text = plan.reply
     else:
-        # Générer la réponse du LLM en injectant le contexte et la mémoire (SA-36)
+        # Générer la réponse du LLM en injectant le contexte et la mémoire (SA-36), avec les documents utilisés
         try:
-            assistant_reply_text = llm_connector.generate_reply(db, conv, body.content)
+            reply = llm_connector.generate_reply_full(db, conv, body.content)
+            assistant_reply_text, sources, next_action = reply["response"], reply["sources"], reply["next_action"]
         except LLMConnectionError as exc:
             raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=exc.message)
         except LLMTimeoutError as exc:
@@ -210,7 +212,8 @@ def send_message(
     db.commit()
     db.refresh(assistant_msg)
 
-    return ChatResponse(user_message=user_msg, assistant_message=assistant_msg)
+    return ChatResponse(user_message=user_msg, assistant_message=assistant_msg, sources=sources,
+                        next_action=next_action)
 
 
 @router.post("/{conversation_id}/messages/stream", response_class=StreamingResponse)
@@ -256,7 +259,10 @@ def send_message_stream(
         yield {"type": "user_message", **user_out}
         for ev in events:
             if ev["type"] == "done":
-                ev = {**ev, "tool": plan.tool, "trace": plan.trace}
+                # Politesse reconnue par Qwen dans le pipeline (l'agent l'avait laissée au RAG) : outil smalltalk
+                tool = "smalltalk" if ev.get("route") == "smalltalk" else plan.tool
+                ev = {**ev, "tool": tool, "trace": plan.trace + (["politesse"] if tool != plan.tool else []),
+                      "sources": ev.get("sources") or []}
                 # Session dédiée : celle de la requête peut être fermée pendant la diffusion du flux
                 with SessionLocal() as sdb:
                     msg = Message(conversation_id=conv_id, role=MessageRole.assistant, content=ev["response"])

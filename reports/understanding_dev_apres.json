@@ -1,0 +1,989 @@
+{
+ "cases": 60,
+ "intention": "48/60 (80%)",
+ "langue": "59/60 (98%)",
+ "formations": "23/26 (88%)",
+ "parcours": "2/3 (67%)",
+ "etablissement": "11/11 (100%)",
+ "hit@1": 0.818,
+ "hit@3": 0.886,
+ "MRR": 0.852,
+ "latence_p50_ms": 3862,
+ "latence_p95_ms": 6440,
+ "rows": [
+  {
+   "id": "d01",
+   "q": "Quels sont les frais de la licence systèmes embarqués ?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-systemes-embarques-iot-iit",
+    "frais-et-conditions-generales-iit"
+   ],
+   "ms": 9229,
+   "source": "rules"
+  },
+  {
+   "id": "d02",
+   "q": "Combien je dois payer pour le génie industriel ?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-industriel-iit"
+   ],
+   "ms": 3878,
+   "source": "qwen"
+  },
+  {
+   "id": "d03",
+   "q": "Le droit d'inscription à l'IIT, c'est combien ?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 1,
+   "docs": [
+    "frais-et-conditions-generales-iit",
+    "licence-informatique-presentation-generale-iit",
+    "ingenierie-genie-informatique-iit"
+   ],
+   "ms": 6260,
+   "source": "qwen"
+  },
+  {
+   "id": "d04",
+   "q": "Quelles bourses existent pour les étudiants en difficulté ?",
+   "intent": "bourse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "bourses-iit"
+   ],
+   "ms": 4152,
+   "source": "qwen"
+  },
+  {
+   "id": "d05",
+   "q": "Avec un bac lettres, je peux m'inscrire en droit des affaires ?",
+   "intent": "admission",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-droit-des-affaires-isb",
+    "admission-et-preinscription-isb"
+   ],
+   "ms": 4691,
+   "source": "qwen"
+  },
+  {
+   "id": "d06",
+   "q": "Comment se passe le concours d'entrée en cycle ingénieur ?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 1,
+   "docs": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "ms": 4676,
+   "source": "qwen"
+  },
+  {
+   "id": "d07",
+   "q": "Que fait-on comme travail avec un mastère en audit interne ?",
+   "intent": "debouches",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "mastere-audit-interne-isb"
+   ],
+   "ms": 3886,
+   "source": "qwen"
+  },
+  {
+   "id": "d08",
+   "q": "Quels cours en licence business intelligence ?",
+   "intent": "contenu",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-business-intelligence-isb"
+   ],
+   "ms": 3304,
+   "source": "qwen"
+  },
+  {
+   "id": "d09",
+   "q": "Le cycle ingénieur dure combien de temps ?",
+   "intent": "duree",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 1,
+   "docs": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "ms": 3622,
+   "source": "qwen"
+  },
+  {
+   "id": "d10",
+   "q": "Quelle différence entre le génie mécanique et la mécatronique ?",
+   "intent": "comparaison",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-mecanique-iit",
+    "licence-mecatronique-iit"
+   ],
+   "ms": 4957,
+   "source": "qwen"
+  },
+  {
+   "id": "d11",
+   "q": "J'aime les chiffres et l'économie, que me conseillez-vous ?",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-business-economics-isb",
+    "licence-transport-logistique-isb",
+    "licence-informatique-presentation-generale-iit"
+   ],
+   "ms": 2669,
+   "source": "qwen"
+  },
+  {
+   "id": "d12",
+   "q": "Je suis titulaire d'une licence en finance, quel master puis-je faire ?",
+   "intent": "parcours",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": true,
+   "inst_ok": null,
+   "rank": 2,
+   "docs": [
+    "licence-informatique-presentation-generale-iit",
+    "master-science-finance-isb",
+    "master-mba-isb"
+   ],
+   "ms": 3534,
+   "source": "qwen"
+  },
+  {
+   "id": "d13",
+   "q": "Quelles formations propose l'ISB ?",
+   "intent": "catalogue",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-isb"
+   ],
+   "ms": 2566,
+   "source": "qwen"
+  },
+  {
+   "id": "d14",
+   "q": "Vous formez des pilotes de ligne ?",
+   "intent": "hors_offre",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-iit-isb"
+   ],
+   "ms": 2502,
+   "source": "qwen"
+  },
+  {
+   "id": "d15",
+   "q": "Bonsoir",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2353,
+   "source": "qwen"
+  },
+  {
+   "id": "d16",
+   "q": "et les débouchés ?",
+   "intent": "imprecis",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 3788,
+   "source": "qwen"
+  },
+  {
+   "id": "d17",
+   "q": "Je veux travailler dans les chantiers et les ponts",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-civil-iit",
+    "licence-transport-logistique-isb",
+    "mastere-comptabilite-isb"
+   ],
+   "ms": 5465,
+   "source": "qwen"
+  },
+  {
+   "id": "d18",
+   "q": "Une formation pour devenir community manager ?",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 2,
+   "docs": [
+    "licence-management-isb",
+    "mastere-marketing-digital-fr-isb",
+    "licence-marketing-isb"
+   ],
+   "ms": 3322,
+   "source": "qwen"
+  },
+  {
+   "id": "d19",
+   "q": "Le master marketing digital est-il en anglais ?",
+   "intent": "contenu",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "mastere-marketing-digital-fr-isb",
+    "master-marketing-digital-anglais-isb"
+   ],
+   "ms": 3444,
+   "source": "qwen"
+  },
+  {
+   "id": "d20",
+   "q": "Merci pour votre aide, au revoir",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2848,
+   "source": "qwen"
+  },
+  {
+   "id": "d21",
+   "q": "9adech el frais mta3 genie des procedes ?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-procedes-iit"
+   ],
+   "ms": 4263,
+   "source": "qwen"
+  },
+  {
+   "id": "d22",
+   "q": "chnowa el bourses elli fel IIT ?",
+   "intent": "bourse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 1,
+   "docs": [
+    "bourses-iit",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "ms": 3562,
+   "source": "qwen"
+  },
+  {
+   "id": "d23",
+   "q": "kifeh netsajel fel ISB ?",
+   "intent": "catalogue",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-isb"
+   ],
+   "ms": 5335,
+   "source": "qwen"
+  },
+  {
+   "id": "d24",
+   "q": "bech nod5el licence business economics chnowa lazemni ?",
+   "intent": "admission",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-business-economics-isb"
+   ],
+   "ms": 3689,
+   "source": "qwen"
+  },
+  {
+   "id": "d25",
+   "q": "ba3d licence logistique win najem nekhdem ?",
+   "intent": "debouches",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-logistique-production-isb"
+   ],
+   "ms": 3769,
+   "source": "qwen"
+  },
+  {
+   "id": "d26",
+   "q": "chnowa na9raw fel licence reseaux ?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-reseaux-cybersecurite-iit"
+   ],
+   "ms": 4159,
+   "source": "qwen"
+  },
+  {
+   "id": "d27",
+   "q": "9adech 3am el architecture ?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "architecture-iit"
+   ],
+   "ms": 3388,
+   "source": "qwen"
+  },
+  {
+   "id": "d28",
+   "q": "far9 bin finance w comptabilite ?",
+   "intent": "comparaison",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": false,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-finance-isb",
+    "mastere-comptabilite-isb",
+    "licence-comptabilite-isb"
+   ],
+   "ms": 3998,
+   "source": "qwen"
+  },
+  {
+   "id": "d29",
+   "q": "n7eb el programmation w les applications mobiles, chnowa tnasa7ni ?",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "licence-systemes-embarques-iot-iit",
+    "licence-seier-iit",
+    "ingenierie-genie-informatique-iit"
+   ],
+   "ms": 4905,
+   "source": "qwen"
+  },
+  {
+   "id": "d30",
+   "q": "5lest licence big data, najem n3adi lel cycle ingenieur informatique ?",
+   "intent": "parcours",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": true,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-informatique-iit"
+   ],
+   "ms": 5100,
+   "source": "qwen"
+  },
+  {
+   "id": "d31",
+   "q": "chnowa les masters elli 3andkom ?",
+   "intent": "catalogue",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-iit-isb"
+   ],
+   "ms": 4893,
+   "source": "qwen"
+  },
+  {
+   "id": "d32",
+   "q": "3andkom formation fel tamridh ?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "licence-management-isb",
+    "licence-business-administration-isb",
+    "mastere-marketing-digital-fr-isb"
+   ],
+   "ms": 4078,
+   "source": "qwen"
+  },
+  {
+   "id": "d33",
+   "q": "ahla, sba7 el khir",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2440,
+   "source": "qwen"
+  },
+  {
+   "id": "d34",
+   "q": "w kifeh ?",
+   "intent": "imprecis",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2637,
+   "source": "qwen"
+  },
+  {
+   "id": "d35",
+   "q": "n7eb nesta3mel l'IA fel business, fama haja ?",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "master-mba-isb",
+    "licence-business-intelligence-isb",
+    "mastere-marketing-digital-fr-isb"
+   ],
+   "ms": 3845,
+   "source": "qwen"
+  },
+  {
+   "id": "d36",
+   "q": "ena fel prepa tawa, ba3d chnowa el ikhtiyarat ?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "cycle-preparatoire-iit"
+   ],
+   "ms": 4053,
+   "source": "qwen"
+  },
+  {
+   "id": "d37",
+   "q": "mastere droit des affaires chnowa fih ?",
+   "intent": "contenu",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "mastere-droit-affaires-co-construit-isb"
+   ],
+   "ms": 3911,
+   "source": "qwen"
+  },
+  {
+   "id": "d38",
+   "q": "behi merci, bslema",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": false,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2618,
+   "source": "qwen"
+  },
+  {
+   "id": "d39",
+   "q": "قداش معاليم الهندسة الميكانيكية ؟",
+   "intent": "contenu",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "ms": 3753,
+   "source": "qwen"
+  },
+  {
+   "id": "d40",
+   "q": "كيفاش نعمل بري-إنسكريبسيون في ISB ؟",
+   "intent": "procedure",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 2,
+   "docs": [
+    "licence-marketing-isb",
+    "admission-et-preinscription-isb"
+   ],
+   "ms": 4527,
+   "source": "qwen"
+  },
+  {
+   "id": "d41",
+   "q": "شنوة الخدمة بعد ليسانس تسويق ؟",
+   "intent": "debouches",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-marketing-isb"
+   ],
+   "ms": 3625,
+   "source": "qwen"
+  },
+  {
+   "id": "d42",
+   "q": "نحب نقرا الأمن السيبراني",
+   "intent": "contenu",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-reseaux-cybersecurite-iit"
+   ],
+   "ms": 4263,
+   "source": "qwen"
+  },
+  {
+   "id": "d43",
+   "q": "شنية الشروط باش ندخل للتحضيري ؟",
+   "intent": "admission",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "cycle-preparatoire-iit"
+   ],
+   "ms": 4647,
+   "source": "qwen"
+  },
+  {
+   "id": "d44",
+   "q": "الفرق بين الماستر و الماستير المهني في المحاسبة ؟",
+   "intent": "comparaison",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "mastere-comptabilite-isb",
+    "licence-comptabilite-isb"
+   ],
+   "ms": 6440,
+   "source": "qwen"
+  },
+  {
+   "id": "d45",
+   "q": "شنوة الاختصاصات اللي في IIT ؟",
+   "intent": "catalogue",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-iit"
+   ],
+   "ms": 6634,
+   "source": "qwen"
+  },
+  {
+   "id": "d46",
+   "q": "عندكم طب الأسنان ؟",
+   "intent": "hors_offre",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-iit-isb"
+   ],
+   "ms": 2813,
+   "source": "qwen"
+  },
+  {
+   "id": "d47",
+   "q": "عسلامة، لاباس ؟",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2521,
+   "source": "qwen"
+  },
+  {
+   "id": "d48",
+   "q": "قداش ؟",
+   "intent": "politesse",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2543,
+   "source": "qwen"
+  },
+  {
+   "id": "d49",
+   "q": "كملت الباك علوم، شنوة نجم نقرا في ISB ؟",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": 1,
+   "docs": [
+    "admission-et-preinscription-isb",
+    "licence-business-administration-isb"
+   ],
+   "ms": 6829,
+   "source": "qwen"
+  },
+  {
+   "id": "d50",
+   "q": "نحب نخدم في البنك",
+   "intent": "orientation",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "master-science-finance-isb",
+    "mastere-finance-entreprise-isb"
+   ],
+   "ms": 4158,
+   "source": "qwen"
+  },
+  {
+   "id": "d51",
+   "q": "قداش يدوم الماستر MBA ؟",
+   "intent": "duree",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "master-mba-isb"
+   ],
+   "ms": 3844,
+   "source": "qwen"
+  },
+  {
+   "id": "d52",
+   "q": "شنوة نقراو في الطاقات المتجددة ؟",
+   "intent": "contenu",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-seier-iit"
+   ],
+   "ms": 5844,
+   "source": "qwen"
+  },
+  {
+   "id": "d53",
+   "q": "How much does the preparatory cycle cost?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "cycle-preparatoire-iit"
+   ],
+   "ms": 3739,
+   "source": "qwen"
+  },
+  {
+   "id": "d54",
+   "q": "What jobs can I get after the supply chain degree?",
+   "intent": "debouches",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": false,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-transport-logistique-isb"
+   ],
+   "ms": 3949,
+   "source": "qwen"
+  },
+  {
+   "id": "d55",
+   "q": "Do you offer scholarships?",
+   "intent": "bourse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "bourses-iit"
+   ],
+   "ms": 2532,
+   "source": "qwen"
+  },
+  {
+   "id": "d56",
+   "q": "Which programs does IIT offer?",
+   "intent": "catalogue",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-iit"
+   ],
+   "ms": 4341,
+   "source": "qwen"
+  },
+  {
+   "id": "d57",
+   "q": "Hello there!",
+   "intent": "politesse",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [],
+   "ms": 2423,
+   "source": "qwen"
+  },
+  {
+   "id": "d58",
+   "q": "I finished my bachelor in software engineering, can I join the engineering school?",
+   "intent": "admission",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": false,
+   "completed_ok": false,
+   "inst_ok": null,
+   "rank": null,
+   "docs": [
+    "licence-informatique-presentation-generale-iit",
+    "architecture-iit"
+   ],
+   "ms": 5543,
+   "source": "qwen"
+  },
+  {
+   "id": "d59",
+   "q": "Is there a law degree taught at ISB?",
+   "intent": "hors_offre",
+   "intent_ok": false,
+   "lang_ok": true,
+   "prog_ok": null,
+   "completed_ok": null,
+   "inst_ok": true,
+   "rank": null,
+   "docs": [
+    "catalogue-formations-isb"
+   ],
+   "ms": 2843,
+   "source": "qwen"
+  },
+  {
+   "id": "d60",
+   "q": "and the fees?",
+   "intent": "frais",
+   "intent_ok": true,
+   "lang_ok": true,
+   "prog_ok": true,
+   "completed_ok": null,
+   "inst_ok": null,
+   "rank": 1,
+   "docs": [
+    "licence-business-intelligence-isb"
+   ],
+   "ms": 3457,
+   "source": "qwen"
+  }
+ ],
+ "system": "qwen",
+ "dataset": "dev"
+}

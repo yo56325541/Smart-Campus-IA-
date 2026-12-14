@@ -71,22 +71,45 @@ class Settings(BaseSettings):
     # Contexte Ollama avec le prompt compact : 2048 au lieu de 4096 = +38 % de vitesse mesurée sur RTX 3050 4 Go
     # (cache plus petit). L'historique est réduit pour que prompt + réponse tiennent toujours dans ce contexte.
     llm_compact_num_ctx: int = 2048
+    # Marge de sécurité (jetons) : prompt compté par le tokenizer du modèle + réponse + marge ≤ llm_compact_num_ctx
+    llm_compact_ctx_margin: int = 64
 
     # ---- Documents officiels, embeddings et base vectorielle (SA-40 à SA-50) ----
     storage_dir: str = "storage"                    # fichiers déposés (documents officiels, pièces de candidature)
     upload_max_bytes: int = 10 * 1024 * 1024
-    # "local" : embeddings calculés sur place (hachage de n-grammes, hors ligne, sans téléchargement)
-    # "ollama" : modèle d'embeddings servi par Ollama (OLLAMA_EMBED_MODEL, ex. nomic-embed-text après `ollama pull`)
-    embedding_backend: str = "local"
-    ollama_embed_model: str = "nomic-embed-text"
+    # RAG dense : "ollama" = modèle d'embeddings dense servi par Ollama (OLLAMA_EMBED_MODEL, multilingue : français,
+    # arabe, derja), seul backend de production. "local" (hachage de n-grammes, hors ligne) ne sert qu'aux tests.
+    embedding_backend: str = "ollama"
+    ollama_embed_model: str = "qwen3-embedding:0.6b"
     ollama_embed_use_gpu: bool = False          # CPU par défaut : GPU de 4 Go réservé au modèle fine-tuné
-    # Backend "hybrid" : poids de la partie locale (mesures : scripts/embedding_eval.py, reports/embeddings_eval.json)
-    hybrid_local_weight: float = 0.35
-    embedding_dimensions: int = 512                 # backend local
+    embedding_dimensions: int = 512                 # backend local (tests)
     rag_chunk_chars: int = 700
     rag_chunk_overlap: int = 120
     vector_sync_max_attempts: int = 3
     vector_sync_on_startup: bool = True             # détecte les changements et indexe au démarrage
+
+    # ---- Pipeline RAG (app/rag_pipeline.py, orchestré par LangGraph) ----
+    # "graph" : compréhension (Qwen, règles en secours) + validation + recherche vectorielle dense (pgvector)
+    rag_pipeline: str = "graph"
+    # Analyse par le LLM des formulations complexes : "auto" (seulement si les règles sont incertaines),
+    # "off" (règles seules), "always" (évaluation)
+    nlu_llm_mode: str = "auto"
+    # Moteur de compréhension : "qwen" (le modèle analyse chaque question, sortie JSON structurée ; les règles
+    # ne servent qu'en secours) ou "rules" (analyse par règles, LLM d'appoint selon nlu_llm_mode)
+    nlu_engine: str = "qwen"
+    nlu_llm_model: Optional[str] = None             # défaut : le modèle de réponse (déjà chargé en mémoire)
+    nlu_llm_timeout_seconds: float = 8.0
+    # ---- Agent orchestré par LangGraph (app/agent_graph.py) ----
+    # Choix de l'outil : "llm" (décision structurée du modèle, règles en secours seulement), "rules" (règles
+    # historiques) ou "auto" (= "llm" avec le moteur de compréhension Qwen, "rules" sinon)
+    agent_router: str = "auto"
+    agent_router_timeout_seconds: float = 8.0
+    # En dessous de cette confiance, l'outil par défaut (RAG) est utilisé au lieu de l'outil proposé
+    agent_router_min_confidence: float = 0.5
+    rag_candidates_k: int = 8                       # extraits renvoyés par la recherche vectorielle (top-k)
+    # Taille maximale des passages transmis au modèle (le premier document est toujours transmis) : le modèle
+    # fine-tuné tourne avec num_ctx = 2048 (prompt + historique + réponse)
+    rag_context_chars: int = 1100
 
     # ---- Confirmations et rappels d'entretien (SA-68) ----
     # Fuseau horaire des créneaux affichés aux candidats (la base stocke en UTC)

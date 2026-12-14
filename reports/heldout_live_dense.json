@@ -1,0 +1,321 @@
+[
+ {
+  "id": "fr_frais_bigdata",
+  "q": "Combien coûte la licence Big Data à l'IIT ?",
+  "tool": "rag",
+  "s": 26.2,
+  "fails": [],
+  "resp": "D'après les documents officiels disponibles :\n\n**Big Data et Analyse de données (IIT)** — frais : Licences informatique (Réseaux & Cybersécurité, Embarqués & IoT, Big Data, Génie Logiciel) : 667 DT / 9 mois (national), 189 € / 9 mois (international) `[frais-et-conditions-generales-iit]`\n\n**Big Data et Analyse de données (IIT)** — frais : Frais : 667 DT / 9 mois (soit 6003 DT de scolarité) + 800 DT droit d'inscription `[licence-informatique-presentation-generale-iit]`\n\n> ⚠️ Tarifs et conditions indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'établissement avant tout engagement financier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[frais-et-conditions-generales-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/\n- `[licence-informatique-presentation-generale-iit]` — https://iit.tn/big-data-et-analyse-de-donnees/\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[licence-informatique-presentation-generale-iit]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle.\n"
+ },
+ {
+  "id": "fr_debouches_finance",
+  "q": "Quels métiers après la licence finance ?",
+  "tool": "rag",
+  "s": 10.8,
+  "fails": [],
+  "resp": "D'après le document officiel `[licence-finance-isb]` (ISB) sur **Finance** :\n\n- Débouchés : Analyste financier, gestionnaire de risques, chef d'agence bancaire\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-finance-isb]` — https://isb.tn/finance/\n"
+ },
+ {
+  "id": "fr_duree_archi",
+  "q": "Les études d'architecture durent combien d'années ?",
+  "tool": "rag",
+  "s": 10.5,
+  "fails": [],
+  "resp": "D'après le document officiel `[architecture-iit]` (IIT) sur **Architecture (International School of Architecture - ISA)** :\n\n- Durée des études : Cursus de 6 ans menant au Diplôme National d'Architecte\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/\n"
+ },
+ {
+  "id": "fr_modules_genie_logiciel",
+  "q": "Quelles matières on étudie en génie logiciel ?",
+  "tool": "rag",
+  "s": 15.6,
+  "fails": [
+   "refus alors que l'info existe"
+  ],
+  "resp": "La fiche officielle `[licence-genie-logiciel-iit]` (IIT) sur **Génie Logiciel & Systèmes Intelligents** ne précise pas la liste des modules : je ne peux donc pas vous donner cette information sans risque d'erreur.\n\nVoici ce que la fiche indique sur la formation :\n- Génie Logiciel & Systèmes Intelligents — POO, génie logiciel, développement web et mobile, bases relationnelles et NoSQL, tests logiciels, Cloud, DevOps, méthodes Agiles.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nPour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source consultée :** `[licence-genie-logiciel-iit]` — https://iit.tn/genie-logiciel-systemes-intelligents/\n\n👉 Cette information n'est pas dans les documents officiels. Je peux transmettre votre question à un conseiller de l'établissement, ou vous pouvez le contacter directement : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "fr_bourse",
+  "q": "Est-ce que l'IIT donne des bourses aux bons élèves ?",
+  "tool": "rag",
+  "s": 11.1,
+  "fails": [],
+  "resp": "D'après le document officiel `[bourses-iit]` (IIT) sur **les bourses iit** :\n\n- 4 types de bourses : Excellence, Performance, Notoriété, Aide sociale et besoins spéciaux.\n- Plafond : 10 % des nouveaux inscrits.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[bourses-iit]` — https://iit.tn/test/bourse/\n"
+ },
+ {
+  "id": "fr_preinscription_isb",
+  "q": "Comment faire ma préinscription à l'ISB ?",
+  "tool": "rag",
+  "s": 11.6,
+  "fails": [],
+  "resp": "D'après le document officiel `[admission-et-preinscription-isb]` (ISB) sur **l'admission et la préinscription à l'ISB** :\n\n- Préinscription en ligne sur https://inscription.isb.tn/ étudiée par une commission pédagogique.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[admission-et-preinscription-isb]` — https://isb.tn/pre-inscription/\n"
+ },
+ {
+  "id": "fr_prerequis_droit_prive",
+  "q": "Quel bac faut-il pour la licence droit privé ?",
+  "tool": "rag",
+  "s": 13.3,
+  "fails": [],
+  "resp": "D'après le document officiel `[licence-droit-prive-isb]` (ISB) sur **Droit Privé** :\n\n- Prérequis : Bac Sciences, Maths, Tech, Éco-Gestion, Lettres, Info\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/\n"
+ },
+ {
+  "id": "fr_paraphrase_robots",
+  "q": "Je rêve de construire des robots, quelle formation choisir ?",
+  "tool": "rag",
+  "s": 19.4,
+  "fails": [],
+  "resp": "Parmi les extraits officiels fournis, voici les formations dont la fiche indique une filière liée à la robotique :\n\n1. **Mécatronique & Systèmes Intelligents** (`[licence-mecatronique-iit]`) — Robotique mobile et drones, Automatisation & embarqué (microcontrôleurs, IoT industriel, Edge Computing).\n2. **Génie Mécanique** (`[ingenierie-genie-mecanique-iit]`) — Conception et production de systèmes et dispositifs mécaniques, modélisation et simulation industrielle.\n3. **Génie des Procédés** (`[ingenierie-genie-procedes-iit]`) — Transformation industrielle des matériaux, gestion énergétique, limitation des risques environnementaux.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/\n- `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/\n- `[ingenierie-genie-procedes-iit]` — https://iit.tn/genie-des-procedes/\n"
+ },
+ {
+  "id": "fr_paraphrase_solaire",
+  "q": "Une formation sur les panneaux solaires et l'énergie verte ?",
+  "tool": "rag",
+  "s": 12.6,
+  "fails": [],
+  "resp": "D'après le document officiel `[licence-seier-iit]` (IIT) sur **Systèmes Électriques Intelligents & Énergies Renouvelables (SEIER)** :\n\n- Modules : Énergies renouvelables, PFE.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-seier-iit]` — https://iit.tn/licence-en-systemes-electriques-intelligents-energies-renouvelables/\n"
+ },
+ {
+  "id": "fr_paraphrase_hacker",
+  "q": "je veux protéger les entreprises contre les hackers",
+  "tool": "rag",
+  "s": 15.1,
+  "fails": [],
+  "resp": "Parmi les extraits officiels fournis, voici les formations qui mentionnent la cybersécurité ou la protection des entreprises :\n\n1. **Réseaux et Cybersécurité** (`[licence-reseaux-cybersecurite-iit]`, IIT) — Module sur la sécurité des données, l'audit des réseaux et la prévention des menaces.\n2. **Droit des Affaires** (`[licence-droit-des-affaires-isb]`, ISB) — Mention à la propriété intellectuelle et aux risques liés aux affaires.\n3. **Management** (`[licence-management-isb]`, ISB) — Formation spécialisée en gestion d'entreprise, avec une attention aux risques et aux stratégies de prévention.\n\n> Cette liste se limite aux extraits fournis et ne vaut pas décision d'admission : la commission de l'établissement statue après étude du dossier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n"
+ },
+ {
+  "id": "fr_paraphrase_rh",
+  "q": "Je veux gérer le recrutement et le personnel dans une entreprise",
+  "tool": "rag",
+  "s": 16.9,
+  "fails": [],
+  "resp": "Parmi les extraits officiels fournis, voici les documents dont le contenu semble le plus pertinent :\n\n1. **Ressources Humaines — Psychologie des organisations, droit du travail, pratique de GRH, audit social, gestion prévisionnelle des emplois et compétences** (`[licence-ressources-humaines-isb]`, ISB)  \n   ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n2. **Management — Formation spécialisée en gestion d'entreprise : études de cas réelles, simulations, comptabilité, budget prévisionnel, stratégie marketing, diagnostic stratégique** (`[licence-management-isb]`, ISB)  \n   ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de l'établissement.\n> ℹ️ Pour obtenir une information vérifiée, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n"
+ },
+ {
+  "id": "fr_master_audit",
+  "q": "Y a-t-il un master pour préparer le CIA ?",
+  "tool": "rag",
+  "s": 12.2,
+  "fails": [],
+  "resp": "D'après le document officiel `[mastere-audit-interne-isb]` (ISB) sur **Mastère Audit Interne** :\n\n- Mastère Audit Interne — Préparation aux certifications internationales CIA (Certified Internal Auditor) et CISA (Certified Information Systems Auditor).\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[mastere-audit-interne-isb]` — https://isb.tn/audit-interne/\n"
+ },
+ {
+  "id": "fr_mba",
+  "q": "Parlez-moi du MBA de l'ISB",
+  "tool": "rag",
+  "s": 13.1,
+  "fails": [],
+  "resp": "D'après le document officiel `[master-mba-isb]` (ISB) sur **Master of Business Administration (MBA)** :\n\n- Intègre l'IA dans les décisions stratégiques, le leadership et l'innovation digitale.\n- Prérequis : Licence ou maîtrise en gestion ou ingénierie, maîtrise de l'anglais et du français, entretien.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/\n"
+ },
+ {
+  "id": "fr_typo",
+  "q": "frai de la licance mecatronik ?",
+  "tool": "rag",
+  "s": 16.2,
+  "fails": [],
+  "resp": "D'après les documents officiels fournis :\n\n**Mécatronique & Systèmes Intelligents (IIT)** — frais : Licences SEIER et Mécatronique : 567 DT / 9 mois (national), 167 € / 9 mois (international) `[frais-et-conditions-generales-iit]`\n**Mécatronique & Systèmes Intelligents (IIT)** — frais : Frais : 567 DT / 9 mois (5103 DT) + 800 DT inscription `[licence-mecatronique-iit]`\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[frais-et-conditions-generales-iit]` — https://iit.tn/\n- `[licence-mecatronique-iit]` — https://iit.tn/licence-en-mecatronique-systemes-intelligents/\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[frais-et-conditions-generales-iit]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle.\n"
+ },
+ {
+  "id": "fr_licence_vers_ing",
+  "q": "J'ai une licence en génie logiciel, puis-je entrer en cycle ingénieur ?",
+  "tool": "rag",
+  "s": 17.4,
+  "fails": [],
+  "resp": "D'après le document officiel `[criteres-admission-ingenierie-iit-pdf]` (IIT) :\n\n- Pour être admis en cycle ingénieur, le candidat doit remplir l'une des deux conditions selon la filière : (1) avoir un diplôme de préparatoire (MP/PC/PT), ou (2) avoir une licence dans une des spécialités listées par filière.\n- La liste des spécialités couvertes inclut : Génie Civil, Génie Industriel, Génie Mécanique, Génie des Procédés, Génie Informatique.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[criteres-admission-ingenierie-iit-pdf]` — https://iit.tn/wp-content/uploads/2026/10/Criteres_d_admission.pdf\n"
+ },
+ {
+  "id": "fr_vague",
+  "q": "c'est combien ?",
+  "tool": "rag",
+  "s": 3.4,
+  "fails": [],
+  "resp": "Afin de vous donner une réponse exacte et officielle : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?\n"
+ },
+ {
+  "id": "fr_hors_offre",
+  "q": "Vous avez une formation en pharmacie ?",
+  "tool": "rag",
+  "s": 43.8,
+  "fails": [],
+  "resp": "La formation **Pharmacie** n'est pas proposée par l'IIT ni par l'ISB. Les formations couvertes concernent l'ingénierie, l'informatique et la gestion.\n\nVoici les formations couvertes par l'IIT :\n- Cycle préparatoire aux grandes écoles d'ingénieurs [cycle-preparatoire-iit]\n- Systèmes Électriques Intelligents & Énergies Renouvelables (SEIER) [licence-seier-iit]\n- Mécatronique & Systèmes Intelligents [licence-mecatronique-iit]\n- Licence en Informatique (4 parcours de spécialisation) [licence-informatique-presentation-generale-iit]\n- Réseaux et Cybersécurité [licence-reseaux-cybersecurite-iit]\n- Systèmes Embarqués & Internet des Objets (IoT) [licence-systemes-embarques-iot-iit]\n- Big Data et Analyse de données [licence-big-data-iit]\n- Génie Logiciel & Systèmes Intelligents [licence-genie-logiciel-iit]\n- Génie Informatique [ingenierie-genie-informatique-iit]\n- Génie des Procédés [ingenierie-genie-procedes-iit]\n- Génie Industriel [ingenierie-genie-industriel-iit]\n- Génie Mécanique [ingenierie-genie-mecanique-iit]\n- Génie Civil [ingenierie-genie-civil-iit]\n- Architecture (International School of Architecture - ISA) [architecture-iit]\n\nVoici les formations couvertes par l'ISB :\n- Business Administration [licence-business-administration-isb]\n- Business Intelligence (bilingue) [licence-business-intelligence-isb]\n- Management [licence-management-isb]\n- Comptabilité [licence-comptabilite-isb]\n- Finance [licence-finance-isb]\n- Logistique et Production [licence-logistique-production-isb]\n- Marketing [licence-marketing-isb]\n- Ressources Humaines [licence-ressources-humaines-isb]\n- Business Economics [licence-business-economics-isb]\n- Transport et Logistique [licence-transport-logistique-isb]\n- Droit des Affaires [licence-droit-des-affaires-isb]\n- Droit Privé [licence-d\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[cycle-preparatoire-iit]`, `[licence-seier-iit]`, `[licence-mecatronique-iit]`, `[licence-informatique-presentation-generale-iit]`, `[licence-reseaux-cybersecurite-iit]`, `[licence-systemes-embarques-iot-iit]`, `[licence-big-data-iit]`, `[licence-genie-logiciel-iit]`, `[ingenierie-genie-informatique-iit]`, `[ingenierie-genie-procedes-iit]`, `[ingenierie-genie-industriel-iit]`, `[ingenierie-genie-mecanique-iit]`, `[ingenierie-genie-civil-iit]`, `[architecture-iit]`, `[licence-business-administration-isb]`, `[licence-business-intelligence-isb]`, `[licence-management-isb]`, `[licence-comptabilite-isb]`, `[licence-finance-isb]`, `[licence-logistique-production-isb]`, `[licence-marketing-isb]`, `[licence-ressources-humaines-isb]`, `[licence-business-economics-isb]`, `[licence-transport-logistique-isb]`, `[licence-droit-des-affaires-isb]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle.\n"
+ },
+ {
+  "id": "az_frais_compta",
+  "q": "9adeh tkalef licence comptabilite ?",
+  "tool": "rag",
+  "s": 12.5,
+  "fails": [],
+  "resp": "El fiche officielle `[licence-comptabilite-isb]` (ISB) 3la **Comptabilité** ma fihech les frais de scolarité : je ne peux pas vous donner cette information sans risque d'erreur.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nPour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source consultée :** `[licence-comptabilite-isb]` — https://isb.tn/comptabilite/\n\n👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "az_chourout_marketing",
+  "q": "chnia chourout bech nod5el licence marketing ?",
+  "tool": "rag",
+  "s": 13.9,
+  "fails": [],
+  "resp": "7asb el document officiel `[licence-marketing-isb]` (ISB) 3la **Marketing**, hedhom el ma3loumet hedhi :\n\n- Prérequis : non indiqué dans les documents officiels.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-marketing-isb]` — https://isb.tn/marketing/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n\n👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "az_5edma_bigdata",
+  "q": "ba3d el big data chnowa najem nekhdem ?",
+  "tool": "rag",
+  "s": 13.0,
+  "fails": [],
+  "resp": "7asb el document officiel `[licence-big-data-iit]` (IIT) 3la **Big Data et Analyse de données**, hedhom el ma3loumet elli mawjoudin :\n\n- Débouchés : Data Scientist, Data Analyst, AI Engineer, Machine Learning Engineer, Data Engineer.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-big-data-iit]` — https://iit.tn/big-data-et-analyse-de-donnees/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n"
+ },
+ {
+  "id": "az_mechanique",
+  "q": "n7eb na9ra genie mecanique, chnowa lazem ?",
+  "tool": "rag",
+  "s": 15.2,
+  "fails": [],
+  "resp": "7asb el document officiel `[ingenierie-genie-mecanique-iit]` (IIT) 3la **Génie Mécanique**, hedhom el ma3loumet elli mawjoudin :\n\n- Prérequis : Prépa (MP/PC/PT) ou Licence admise.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n"
+ },
+ {
+  "id": "az_iot",
+  "q": "fama formation fel IoT w les cartes electroniques ?",
+  "tool": "rag",
+  "s": 15.8,
+  "fails": [],
+  "resp": "7asb el document officiel `[licence-systemes-embarques-iot-iit]` (IIT) 3la **Systèmes Embarqués & Internet des Objets (IoT)**, voici les infos disponibles :\n\n- Électronique numérique, systèmes embarqués, RTOS, SoC, réseaux industriels et sans fil, sécurité IoT, virtualisation & Cloud, IA embarquée (Edge AI) pour l'Industrie 4.0.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-systemes-embarques-iot-iit]` — https://iit.tn/systemes-embarques-internet-des-objets-iot/\n\nKen t7eb plus de détails, contacti l'administration directement.\n"
+ },
+ {
+  "id": "az_isb_droit",
+  "q": "fama droit fel ISB ?",
+  "tool": "rag",
+  "s": 17.3,
+  "fails": [],
+  "resp": "Dessin el documents officiels elli 3andi, hedhom el formations elli mach mawjoudin :\n\n**Droit Privé** (`[licence-droit-prive-isb]`, ISB) :\n- Droit Privé — Droit civil, pénal, droit du travail, voies d'exécution, droit international privé.\n\n**Droit des Affaires** (`[licence-droit-des-affaires-isb]`, ISB) :\n- Droit des Affaires — Droit commercial, droit des sociétés, fiscalité de l'entreprise, marchés financiers, propriété intellectuelle.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/\n- `[licence-droit-des-affaires-isb]` — https://isb.tn/droit-des-affaires-2/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n"
+ },
+ {
+  "id": "az_prepa_frais",
+  "q": "9adech yetkalef el prepa ?",
+  "tool": "rag",
+  "s": 15.9,
+  "fails": [],
+  "resp": "7asb el document officiel `[cycle-preparatoire-iit]` (IIT) 3la **Cycle préparatoire aux grandes écoles d'ingénieurs**, hedhom el ma3loumet elli mawjoudin :\n\n- Frais : 556 DT / 9 mois (national, soit 5004 DT de scolarité), 234 € / 9 mois (international)\n- Droit d'inscription : 800 DT / 800 €\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[cycle-preparatoire-iit]` — https://iit.tn/prepa/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n"
+ },
+ {
+  "id": "az_prepa_vers_procedes",
+  "q": "kammalt prepa PC, n7eb nemchi genie des procedes",
+  "tool": "rag",
+  "s": 17.3,
+  "fails": [],
+  "resp": "7asb el document officiel `[ingenierie-genie-procedes-iit]` (IIT) 3la **Génie des Procédés**, hedhom el ma3loumet elli mawjoudin :\n\n- Prérequis : Prépa (MP/PC/PT) ou Licence en génie des procédés, chimie, biotechnologie\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-procedes-iit]` — https://iit.tn/genie-des-procedes/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n"
+ },
+ {
+  "id": "az_vague",
+  "q": "w chnowa ?",
+  "tool": "rag",
+  "s": 2.5,
+  "fails": [],
+  "resp": "El démarches yetbadlou 7asb el formation. 9olli ena formation fel IIT walla fel ISB t7eb netsajel fiha ?\n\nAfin de vous donner une réponse exacte et officielle : Les démarches dépendent de la formation choisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?\n"
+ },
+ {
+  "id": "az_salut",
+  "q": "aslema labes ?",
+  "tool": "smalltalk",
+  "s": 2.2,
+  "fails": [],
+  "resp": "Ahla bik ! Ena SmartCampus AI, l'assistant d'orientation mta3 IIT w ISB (Sfax). Es2elni 3la formation, chourout el admission, el frais walla kifeh tetsajel — mathalan « 9adech frais licence info ? » walla « kamalt prepa, kifeh nod5el cycle ingenieur ? ».\n"
+ },
+ {
+  "id": "az_merci",
+  "q": "y3aychek barcha",
+  "tool": "smalltalk",
+  "s": 2.3,
+  "fails": [],
+  "resp": "Bla jmil ! Ken 3andek so2el e5er 3la les formations mta3 IIT walla ISB, ena hna.\n"
+ },
+ {
+  "id": "az_hors_offre",
+  "q": "fama tabib walla medecine 3andkom ?",
+  "tool": "rag",
+  "s": 14.4,
+  "fails": [],
+  "resp": "Ma3lesh, el formation hedhi mech mawjouda fel IIT wala fel ISB.\n\nCette formation n'est pas proposée par l'IIT ni par l'ISB : je ne peux pas vous la recommander.\n\nVoici des formations de l'IIT proches du contexte :\n- Génie Logiciel & Systèmes Intelligents [licence-genie-logiciel-iit]\n- Génie Informatique [ingenierie-genie-informatique-iit]\n\nVoici des formations de l'ISB proches du contexte :\n- Business Administration [licence-business-administration-isb]\n- Business Economics [licence-business-economics-isb]\n\n**Sources :**\n- `[catalogue-formations-iit-isb]` — https://iit.tn/ ; https://isb.tn/\n- `[catalogue-formations-iit-isb]` — https://iit.tn/ ; https://isb.tn/\n\n👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[licence-genie-logiciel-iit]`, `[ingenierie-genie-informatique-iit]`, `[licence-business-administration-isb]`, `[licence-business-economics-isb]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle.\n"
+ },
+ {
+  "id": "ar_frais_finance",
+  "q": "قداش معاليم ليسانس فينانس ؟",
+  "tool": "rag",
+  "s": 12.6,
+  "fails": [],
+  "resp": "حسب الوثيقة الرسمية `[licence-finance-isb]` (ISB) على **Finance**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Frais de scolarité : non indiqué dans les documents officiels.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-finance-isb]` — https://isb.tn/finance/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.\n\n👉 المعلومة هاذي موش في الوثائق الرسمية. نجم نبعث سؤالك لمستشار من المؤسسة، ولا تنجم تتصل بيهم مباشرة : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "ar_civil",
+  "q": "شنوة لازم باش نقرا هندسة مدنية ؟",
+  "tool": "rag",
+  "s": 14.9,
+  "fails": [],
+  "resp": "حسب الوثيقة الرسمية `[ingenierie-genie-civil-iit]` (IIT) على **Génie Civil**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Prérequis : Préparatoire ou Licence Génie Civil\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-civil-iit]` — https://iit.tn/filieres-ingenieur/genie-civil/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.\n"
+ },
+ {
+  "id": "ar_bourse",
+  "q": "فما منح في IIT ؟",
+  "tool": "rag",
+  "s": 11.2,
+  "fails": [
+   "refus alors que l'info existe",
+   "ne cite pas la bonne fiche"
+  ],
+  "resp": "للأسف، المعلومة هاذي موش موجودة في المصادر الرسمية المتوفّرة.\n\nCette information n'est pas précisée dans le corpus officiel SmartCampus AI actuellement disponible.\n\nVous pouvez contacter directement le secrétariat officiel :\n• **IIT** : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n• **ISB** : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n👉 المعلومة هاذي موش في الوثائق الرسمية. نجم نبعث سؤالك لمستشار من المؤسسة، ولا تنجم تتصل بيهم مباشرة : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "ar_archi",
+  "q": "نحب نقرا معمار",
+  "tool": "rag",
+  "s": 14.0,
+  "fails": [],
+  "resp": "حسب الوثيقة الرسمية `[architecture-iit]` (IIT) على **Architecture (International School of Architecture - ISA)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Architecture (International School of Architecture - ISA) — Cursus de 6 ans menant au Diplôme National d'Architecte.\n- Ateliers pratiques, cours intégrés, workshops.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.\n"
+ },
+ {
+  "id": "ar_salut",
+  "q": "السلام عليكم",
+  "tool": "smalltalk",
+  "s": 2.3,
+  "fails": [],
+  "resp": "وعليكم السلام ! أهلا بيك ! أنا SmartCampus AI، مساعد التوجيه متاع IIT و ISB (صفاقس). اسألني على فورماسيون، شروط القبول، المعاليم ولا كيفاش تتسجّل — مثلا « قدّاش معاليم ليسانس انفورماتيك ؟ ».\n"
+ },
+ {
+  "id": "en_ba",
+  "q": "Is the Business Administration degree taught in English?",
+  "tool": "rag",
+  "s": 7.9,
+  "fails": [],
+  "resp": "Yes, according to the official document `[licence-business-administration-isb]` (ISB) on **Business Administration**:\n\n- Business Administration — Licence en administration des affaires 100% en anglais.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n"
+ },
+ {
+  "id": "en_fees_cs",
+  "q": "What are the tuition fees for computer engineering?",
+  "tool": "rag",
+  "s": 22.8,
+  "fails": [],
+  "resp": "Here are the official documents I have on this topic:\n\n- **Génie Informatique (IIT)** — frais : Ingénierie Génie Informatique : 778 DT / 9 mois (national), 234 € / 9 mois (international) `[frais-et-conditions-generales-iit]`\n- **Génie Informatique (IIT)** — frais : Frais : 778 DT / 9 mois (soit 7002 DT) + droit d'inscription 800 DT `[ingenierie-genie-informatique-iit]`\n- **Conditions générales IIT** : Conditions générales : Droit d'inscription : 800 DT (tunisiens) ou 800 € (internationaux), en supplément des frais de scolarité `[frais-et-conditions-generales-iit]`\n\n> ℹ️ Note: Les montants indicatifs doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[frais-et-conditions-generales-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/\n- `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/\n"
+ },
+ {
+  "id": "hist_frais",
+  "q": "w 9adech ?",
+  "tool": "rag",
+  "s": 13.0,
+  "fails": [],
+  "resp": "7asb el document officiel `[licence-logistique-production-isb]` (ISB) 3la **Logistique et Production**, voici les infos disponibles :\n\n- frais de scolarité : non indiqué dans les documents officiels\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-logistique-production-isb]` — https://isb.tn/logistique-et-production/\n\nKen t7eb plus de détails, contacti l'administration directement.\n\n👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ },
+ {
+  "id": "hist_debouches",
+  "q": "et après, quels débouchés ?",
+  "tool": "rag",
+  "s": 12.1,
+  "fails": [],
+  "resp": "D'après le document officiel `[ingenierie-genie-industriel-iit]` (IIT) sur **Génie Industriel** :\n\n- Débouchés : Industrie manufacturière, logistique, santé, consulting\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-industriel-iit]` — https://iit.tn/filieres-ingenieur/genie-industriel-2/\n"
+ },
+ {
+  "id": "hist_switch",
+  "q": "et pour le marketing ?",
+  "tool": "rag",
+  "s": 16.6,
+  "fails": [
+   "refus alors que l'info existe"
+  ],
+  "resp": "D'après les documents officiels fournis :\n\n- **Marketing (ISB)** — frais : non indiqué dans les documents officiels\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[master-marketing-digital-anglais-isb]` — https://isb.tn/mmd-en/\n- `[mastere-management-marketing-agroalimentaire-isb]` — https://isb.tn/management-et-marketing-des-produits-agroalimentaires/\n- `[mastere-marketing-distribution-relation-client-isb]` — https://isb.tn/marketing-distribution-et-relation-client/\n\n**Contact :** contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n👉 Cette information n'est pas dans les documents officiels. Je peux transmettre votre question à un conseiller de l'établissement, ou vous pouvez le contacter directement : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn.\n"
+ }
+]

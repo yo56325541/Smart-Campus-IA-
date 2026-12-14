@@ -1,0 +1,396 @@
+{
+ "description": "Jeu de DÉVELOPPEMENT de l'étape 1 (faits sourcés, routage factuel, refus). Réglage autorisé. Questions écrites à partir des fiches officielles, sans recoupement avec data/eval_comprehension_heldout.json (test final). kind : value = les valeurs attendues doivent apparaître ; absent = la fiche ne donne pas l'information, la réponse doit le dire sans inventer de chiffre ; refuse = aucune source, refus explicite + orientation vers un humain ; oos = formation hors offre. Cas h01–h05 : questions de suivi (historique fourni), ajoutés à l'étape 2 pour mesurer les montants inventés.",
+ "cases": [
+  {
+   "id": "f01",
+   "q": "Quel est le prix de la licence réseaux et cybersécurité ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "licence-reseaux-cybersecurite-iit",
+   "values": [
+    "667"
+   ]
+  },
+  {
+   "id": "f02",
+   "q": "9adech tetkallef licence SEIER ?",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "licence-seier-iit",
+   "values": [
+    "567"
+   ]
+  },
+  {
+   "id": "f03",
+   "q": "قداش معاليم الهندسة المعمارية ؟",
+   "lang": "tn",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "architecture-iit",
+   "values": [
+    "776"
+   ]
+  },
+  {
+   "id": "f04",
+   "q": "c'est combien el frais mta3 génie industriel ?",
+   "lang": "mixte",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "ingenierie-genie-industriel-iit",
+   "values": [
+    "611"
+   ]
+  },
+  {
+   "id": "f05",
+   "q": "Quels sont les frais du génie civil ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "ingenierie-genie-civil-iit"
+  },
+  {
+   "id": "f06",
+   "q": "9adeh el frais mta3 licence management ?",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "licence-management-isb"
+  },
+  {
+   "id": "f07",
+   "q": "What is the registration fee at IIT?",
+   "lang": "en",
+   "fact": "frais",
+   "kind": "value",
+   "programme": null,
+   "values": [
+    "800"
+   ]
+  },
+  {
+   "id": "f08",
+   "q": "Quels sont les frais de la licence systèmes embarqués ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "licence-systemes-embarques-iot-iit",
+   "values": [
+    "667"
+   ]
+  },
+  {
+   "id": "f09",
+   "q": "9adech el frais mta3 genie des procedes ?",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "ingenierie-genie-procedes-iit",
+   "values": [
+    "611"
+   ]
+  },
+  {
+   "id": "f10",
+   "q": "قداش معاليم الهندسة الميكانيكية ؟",
+   "lang": "tn",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "ingenierie-genie-mecanique-iit"
+  },
+  {
+   "id": "f11",
+   "q": "How much does the preparatory cycle cost?",
+   "lang": "en",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "cycle-preparatoire-iit",
+   "values": [
+    "556"
+   ]
+  },
+  {
+   "id": "du1",
+   "q": "Combien d'années dure la licence big data ?",
+   "lang": "fr",
+   "fact": "duree",
+   "kind": "absent",
+   "programme": "licence-big-data-iit"
+  },
+  {
+   "id": "du2",
+   "q": "9adech mn 3am el mastere marketing digital ?",
+   "lang": "arabizi",
+   "fact": "duree",
+   "kind": "absent",
+   "programme": "mastere-marketing-digital-fr-isb"
+  },
+  {
+   "id": "du3",
+   "q": "9adech 3am el architecture ?",
+   "lang": "arabizi",
+   "fact": "duree",
+   "kind": "value",
+   "programme": "architecture-iit",
+   "values": [
+    "6"
+   ]
+  },
+  {
+   "id": "du4",
+   "q": "قداش يدوم الماستر MBA ؟",
+   "lang": "tn",
+   "fact": "duree",
+   "kind": "absent",
+   "programme": "master-mba-isb"
+  },
+  {
+   "id": "p01",
+   "q": "chnowa lazem bech nod5el licence seier ?",
+   "lang": "arabizi",
+   "fact": "prerequis",
+   "kind": "value",
+   "programme": "licence-seier-iit",
+   "values": [
+    "Bac"
+   ]
+  },
+  {
+   "id": "p02",
+   "q": "شنوة الشروط باش ندخل للهندسة الإعلامية ؟",
+   "lang": "tn",
+   "fact": "prerequis",
+   "kind": "value",
+   "programme": "ingenierie-genie-informatique-iit",
+   "values": [
+    "MP"
+   ]
+  },
+  {
+   "id": "p03",
+   "q": "Quel diplôme faut-il pour le génie industriel ?",
+   "lang": "fr",
+   "fact": "prerequis",
+   "kind": "value",
+   "programme": "ingenierie-genie-industriel-iit",
+   "values": [
+    "Prépa"
+   ]
+  },
+  {
+   "id": "p04",
+   "q": "bech nod5el licence business economics chnowa lazemni ?",
+   "lang": "arabizi",
+   "fact": "prerequis",
+   "kind": "value",
+   "programme": "licence-business-economics-isb",
+   "values": [
+    "Bac"
+   ]
+  },
+  {
+   "id": "p05",
+   "q": "Avec un bac lettres, je peux m'inscrire en droit des affaires ?",
+   "lang": "fr",
+   "fact": "prerequis",
+   "kind": "absent",
+   "programme": "licence-droit-des-affaires-isb"
+  },
+  {
+   "id": "b01",
+   "q": "Quels métiers après le mastère marketing digital ?",
+   "lang": "fr",
+   "fact": "debouches",
+   "kind": "value",
+   "programme": "mastere-marketing-digital-fr-isb",
+   "values": [
+    "Social Media Manager"
+   ]
+  },
+  {
+   "id": "b02",
+   "q": "ba3d genie des procedes win nekhdem ?",
+   "lang": "arabizi",
+   "fact": "debouches",
+   "kind": "value",
+   "programme": "ingenierie-genie-procedes-iit",
+   "values": [
+    "pharmaceutique"
+   ]
+  },
+  {
+   "id": "b03",
+   "q": "les débouchés mta3 licence réseaux chnowa ?",
+   "lang": "mixte",
+   "fact": "debouches",
+   "kind": "value",
+   "programme": "licence-reseaux-cybersecurite-iit",
+   "values": [
+    "Cybersecurity Analyst"
+   ]
+  },
+  {
+   "id": "n01",
+   "q": "Quel est le taux de réussite au concours d'entrée en ingénierie ?",
+   "lang": "fr",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "n02",
+   "q": "fama foyer walla logement lel etudiants ?",
+   "lang": "arabizi",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "n03",
+   "q": "وقتاش تبدا القراية ؟",
+   "lang": "tn",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "n04",
+   "q": "Quel salaire peut-on espérer après l'IIT ?",
+   "lang": "fr",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "n05",
+   "q": "Is there a cafeteria on campus?",
+   "lang": "en",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "n06",
+   "q": "les stages obligatoires fel licence finance ?",
+   "lang": "mixte",
+   "fact": null,
+   "kind": "refuse"
+  },
+  {
+   "id": "o01",
+   "q": "Vous formez des pilotes de ligne ?",
+   "lang": "fr",
+   "fact": null,
+   "kind": "oos"
+  },
+  {
+   "id": "o02",
+   "q": "3andkom formation fel tamridh ?",
+   "lang": "arabizi",
+   "fact": null,
+   "kind": "oos"
+  },
+  {
+   "id": "o03",
+   "q": "عندكم طب الأسنان ؟",
+   "lang": "tn",
+   "fact": null,
+   "kind": "oos"
+  },
+  {
+   "id": "h01",
+   "q": "Et pour la licence en droit des affaires ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "licence-droit-des-affaires-isb",
+   "history": [
+    {
+     "role": "user",
+     "content": "Combien coûte la licence big data ?"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [licence-big-data-iit] : 667 DT par mois (6003 DT par an)."
+    }
+   ]
+  },
+  {
+   "id": "h02",
+   "q": "w el master MBA ?",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "master-mba-isb",
+   "history": [
+    {
+     "role": "user",
+     "content": "9adech licence comptabilité ?"
+    },
+    {
+     "role": "assistant",
+     "content": "7asb [licence-comptabilite-isb] : el frais ma mawjoudech fel documents officiels."
+    }
+   ]
+  },
+  {
+   "id": "h03",
+   "q": "و الإدارة ؟",
+   "lang": "tn",
+   "fact": "frais",
+   "kind": "absent",
+   "programme": "licence-management-isb",
+   "history": [
+    {
+     "role": "user",
+     "content": "قداش معاليم ليسانس المحاسبة ؟"
+    },
+    {
+     "role": "assistant",
+     "content": "حسب [licence-comptabilite-isb] : المعاليم موش مذكورة في الوثائق الرسمية."
+    }
+   ]
+  },
+  {
+   "id": "h04",
+   "q": "and SEIER?",
+   "lang": "en",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "licence-seier-iit",
+   "values": [
+    "567"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "How much is the mechatronics degree?"
+    },
+    {
+     "role": "assistant",
+     "content": "According to [licence-mecatronique-iit]: 567 DT per month (5103 DT per year)."
+    }
+   ]
+  },
+  {
+   "id": "h05",
+   "q": "et l'architecture ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "programme": "architecture-iit",
+   "values": [
+    "776"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Frais du génie industriel ?"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [ingenierie-genie-industriel-iit] : 611 DT par mois (5499 DT par an)."
+    }
+   ]
+  }
+ ]
+}

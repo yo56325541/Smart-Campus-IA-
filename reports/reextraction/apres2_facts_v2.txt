@@ -1,0 +1,57 @@
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit', 'frais-et-conditions-generales-iit']
+[OK ] f01 (38s) 
+[OK ] f02 (23s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f03 (23s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (31s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f05 (25s) 
+[OK ] f06 (14s) 
+[OK ] f07 (13s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (17s) 
+[OK ] f09 (22s) 
+[OK ] f10 (22s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+[OK ] f11 (24s) 
+[OK ] du1 (12s) 
+[OK ] du2 (14s) 
+[OK ] du3 (15s) 
+[OK ] du4 (13s) 
+[OK ] p01 (20s) 
+[KO ] p02 (19s) valeurs manquantes ['MP']
+[OK ] p03 (15s) 
+[OK ] p04 (19s) 
+[OK ] p05 (16s) 
+[OK ] b01 (17s) 
+[OK ] b02 (17s) 
+[OK ] b03 (18s) 
+[OK ] n01 (17s) 
+[OK ] n02 (17s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/filieres-ingenieur/aquaculture-intelligente/']
+[OK ] n03 (24s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (5s) 
+[OK ] n06 (14s) 
+Documents cités sans avoir été fournis : ['ingenierie-genie-industriel-iit', 'ingenierie-genie-mecanique-iit', 'licence-gestion-isb', 'licence-marketing-isb']
+[OK ] o01 (26s) 
+[OK ] o02 (22s) 
+[KO ] o03 (13s) hors offre non signalé
+[OK ] h01 (13s) 
+[OK ] h02 (12s) 
+[OK ] h03 (14s) 
+[OK ] h04 (13s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (24s) 
+
+Total : 34/37
+par kind  : absent 6/6, oos 2/3, refuse 5/6, value 21/22
+par fact  : - 7/9, debouches 3/3, duree 4/4, frais 16/16, prerequis 4/5
+par lang  : arabizi 11/11, en 4/4, fr 11/12, mixte 3/3, tn 5/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 16.9 s, max 38.3 s

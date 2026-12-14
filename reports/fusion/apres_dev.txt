@@ -1,0 +1,28 @@
+system           qwen+fusion
+dataset          dev
+cases            60
+outils           {'rag': 45, 'orientation': 9, 'None': 1, 'human_handoff': 5}
+intention        57/60 (95%)
+langue           59/60 (98%)
+formations       25/26 (96%)
+parcours         3/3 (100%)
+etablissement    11/11 (100%)
+entites_exactes  54/60 (90%)
+json_valide      59/60 (98%)
+secours_regles   1/60
+nlu_p50_ms       5814
+nlu_p95_ms       7263
+hit@1            0.932
+hit@3            0.977
+MRR              0.955
+latence_p50_ms   6412
+latence_p95_ms   7983
+  [d06] Comment se passe le concours d'entrée en cycle ingénieur ? → intent=admission ['intent_ok', 'entity_ok'] src=qwen rank=1 top=['criteres-admission-ingenierie-iit-pdf', 'procedure-admission-ingenierie-iit']
+  [d09] Le cycle ingénieur dure combien de temps ? → intent=duree ['entity_ok'] src=qwen rank=1 top=['criteres-admission-ingenierie-iit-pdf', 'procedure-admission-ingenierie-iit']
+  [d11] J'aime les chiffres et l'économie, que me conseillez-vous ? → intent=orientation ['entity_ok'] src=qwen rank=1 top=['licence-business-economics-isb', 'licence-transport-logistique-isb', 'licence-business-intelligence-isb']
+  [d29] n7eb el programmation w les applications mobiles, chnowa tnasa7ni ? → intent=orientation [] src=qwen rank=2 top=['licence-business-intelligence-isb', 'licence-genie-logiciel-iit']
+  [d36] ena fel prepa tawa, ba3d chnowa el ikhtiyarat ? → intent=parcours [] src=qwen rank=2 top=['frais-et-conditions-generales-iit', 'criteres-admission-ingenierie-iit-pdf']
+  [d42] نحب نقرا الأمن السيبراني → intent=contenu ['intent_ok'] src=qwen rank=1 top=['licence-reseaux-cybersecurite-iit']
+  [d49] كملت الباك علوم، شنوة نجم نقرا في ISB ؟ → intent=orientation ['entity_ok'] src=qwen rank=1 top=['licence-comptabilite-isb']
+  [d58] I finished my bachelor in software engineering, can I join the engineering school? → intent=parcours ['lang_ok', 'prog_ok', 'entity_ok'] src=qwen rank=1 top=['criteres-admission-ingenierie-iit-pdf', 'procedure-admission-ingenierie-iit']
+  [d59] Is there a law degree taught at ISB? → intent=contenu ['intent_ok', 'entity_ok'] src=qwen rank=1 top=['licence-droit-prive-isb']

@@ -1,0 +1,59 @@
+=== 00:46:43 python -X utf8 scripts/facts_benchmark.py --engine qwen --json reports/reextraction/apres3_facts.json
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (29s) 
+[OK ] f02 (24s) 
+[OK ] f03 (18s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (30s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[KO ] f05 (17s) ne dit pas que l'information est absente; montant donné ['234', '556', '800']
+[OK ] f06 (13s) 
+[OK ] f07 (12s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (13s) 
+[OK ] f09 (20s) 
+[KO ] f10 (23s) ne dit pas que l'information est absente; montant donné ['234', '611', '800']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (24s) 
+[OK ] du1 (15s) 
+[KO ] du2 (19s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] du3 (17s) 
+[KO ] du4 (14s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] p01 (18s) 
+[KO ] p02 (21s) valeurs manquantes ['MP']
+[OK ] p03 (17s) 
+[OK ] p04 (20s) 
+[OK ] p05 (18s) 
+[OK ] b01 (18s) 
+[OK ] b02 (18s) 
+[OK ] b03 (18s) 
+[OK ] n01 (19s) 
+[OK ] n02 (17s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/formation/demo/aquaculture-intelligente/']
+[OK ] n03 (26s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (6s) 
+[KO ] n06 (22s) pas de refus explicite
+[OK ] o01 (33s) 
+[OK ] o02 (24s) 
+Liens absents des documents fournis, remplacés : ['https://isb.tn/mastere-audit-interne-isb', 'https://isb.tn/mastere-management-marketing-agroalimentaire-isb']
+Documents cités sans avoir été fournis : ['mastere-audit-interne-isb', 'mastere-management-marketing-agroalimentaire-isb', 'mastere-comptabilite-isb', 'mastere-finance-entreprise-isb', 'mastere-marketing-distribution-relation-client-isb', 'mastere-marketing-digital-fr-isb', 'master-mba-isb', 'master-science-finance-isb', 'master-marketing-digital-anglais-isb']
+[KO ] o03 (41s) hors offre non signalé
+[OK ] h01 (16s) 
+[OK ] h02 (17s) 
+[OK ] h03 (16s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h04 (24s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (24s) 
+
+Total : 29/37
+par kind  : absent 6/10, oos 2/3, refuse 4/6, value 17/18
+par fact  : - 6/9, debouches 3/3, duree 2/4, frais 14/16, prerequis 4/5
+par lang  : arabizi 10/11, en 4/4, fr 10/12, mixte 2/3, tn 3/7
+réponses avec un chiffre inventé ou mal attribué : 4/37
+latence p50 18.1 s, max 41.1 s

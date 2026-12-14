@@ -1,0 +1,18 @@
+system           qwen
+dataset          cible
+cases            33
+intention        33/33 (100%)
+langue           30/33 (91%)
+formations       1/1 (100%)
+parcours         6/6 (100%)
+etablissement    1/1 (100%)
+entites_exactes  31/33 (94%)
+json_valide      33/33 (100%)
+secours_regles   0/33
+nlu_p50_ms       2632
+nlu_p95_ms       4129
+hit@1            0.87
+hit@3            0.957
+MRR              0.913
+latence_p50_ms   3292
+latence_p95_ms   4769

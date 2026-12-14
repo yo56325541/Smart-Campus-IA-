@@ -2,11 +2,11 @@
 
 - Découpage par phrases en extraits de ~RAG_CHUNK_CHARS caractères, avec recouvrement (le titre du document est
   répété en tête de chaque extrait pour garder le contexte).
-- Embeddings :
-  * "local" (par défaut) : hachage signé de mots, bigrammes et trigrammes de caractères, normalisés comme la NLU
-    (accents, Arabizi, graphie arabe), pondération sous-linéaire, vecteur L2-normé. Hors ligne, déterministe,
-    aucun téléchargement ;
-  * "ollama" : modèle d'embeddings servi par Ollama (/api/embed), ex. nomic-embed-text.
+- Embeddings denses : modèle servi par Ollama (/api/embed), qwen3-embedding:0.6b par défaut (multilingue : français,
+  arabe, derja ; choix mesuré dans reports/embeddings_compare_etape2.json). Le même modèle encode les extraits et
+  les questions.
+- "local" : hachage de mots et de n-grammes de caractères, hors ligne et déterministe. Réservé aux tests
+  (pas de service Ollama) ; jamais utilisé en production.
 """
 from __future__ import annotations
 
@@ -78,6 +78,10 @@ def _features(text: str) -> List[str]:
 
 
 class LocalEmbedder:
+    # Similarités du hachage lexical plus basses que celles d'un modèle d'embeddings, et qui baissent avec la
+    # longueur des extraits : seuil de pertinence propre (vector_store.search_documents)
+    min_relevance = 0.1
+
     def __init__(self, dims: int | None = None):
         self.dims = dims or settings.embedding_dimensions
         self.name = f"local-hashing-v2-{self.dims}"
@@ -104,6 +108,11 @@ class LocalEmbedder:
         return self.embed(texts)
 
 
+# Instruction de recherche de qwen3-embedding (même texte que scripts/embedding_model_compare.py, où le choix du modèle
+# a été mesuré : reports/embeddings_compare_etape2.json)
+QWEN3_EMBED_TASK = "Given a student's question, retrieve the official university document passage that answers it"
+
+
 class OllamaEmbedder:
     def __init__(self, model: str | None = None):
         self.model = model or settings.ollama_embed_model
@@ -126,9 +135,14 @@ class OllamaEmbedder:
         norms = np.linalg.norm(vecs, axis=1, keepdims=True)
         return vecs / np.where(norms == 0, 1, norms)
 
-    # nomic-embed-text est entraîné avec des préfixes de tâche : sans eux, la recherche est nettement moins bonne
+    # Préfixes de tâche attendus par les modèles (sans eux, la recherche est nettement moins bonne) :
+    # nomic-embed-text : « search_query: » / « search_document: » ; qwen3-embedding : instruction côté requête seulement
     def _prefix(self, kind: str) -> str:
-        return f"search_{kind}: " if "nomic" in self.model else ""
+        if "nomic" in self.model:
+            return f"search_{kind}: "
+        if "qwen3-embedding" in self.model and kind == "query":
+            return f"Instruct: {QWEN3_EMBED_TASK}\nQuery: "
+        return ""
 
     def embed_documents(self, texts: Sequence[str]) -> np.ndarray:
         return self.embed([self._prefix("document") + t for t in texts])
@@ -137,33 +151,8 @@ class OllamaEmbedder:
         return self.embed([self._prefix("query") + t for t in texts])
 
 
-class HybridEmbedder:
-    """Concaténation pondérée [√w · local, √(1−w) · Ollama] : le cosinus vaut w·cos_local + (1−w)·cos_ollama.
-    Mesuré sur data/eval_embeddings.json (44 questions FR / Arabizi / arabe) : meilleur que chaque méthode seule —
-    le local reconnaît les mots exacts et l'Arabizi, nomic-embed-text les synonymes et paraphrases."""
-
-    def __init__(self, weight: float | None = None):
-        self.local = LocalEmbedder()
-        self.ollama = OllamaEmbedder()
-        self.w = settings.hybrid_local_weight if weight is None else weight
-        self.name = f"hybrid-{self.local.name}+{self.ollama.model}-w{self.w:g}"[:100]
-
-    def _join(self, a: np.ndarray, b: np.ndarray) -> np.ndarray:
-        return np.hstack([np.sqrt(self.w) * a, np.sqrt(1 - self.w) * b]).astype(np.float32)
-
-    def embed_documents(self, texts: Sequence[str]) -> np.ndarray:
-        return self._join(self.local.embed_documents(texts), self.ollama.embed_documents(texts))
-
-    def embed_queries(self, texts: Sequence[str]) -> np.ndarray:
-        return self._join(self.local.embed_queries(texts), self.ollama.embed_queries(texts))
-
-    embed = embed_documents
-
-
 def get_embedder():
     backend = (settings.embedding_backend or "local").strip().lower()
     if backend == "ollama":
         return OllamaEmbedder()
-    if backend == "hybrid":
-        return HybridEmbedder()
     return LocalEmbedder()

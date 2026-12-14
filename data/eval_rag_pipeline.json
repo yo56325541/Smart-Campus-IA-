@@ -1,0 +1,336 @@
+{
+  "description": "Jeu d'évaluation du pipeline RAG (compréhension + recherche). 'expected' : fiches acceptées (une seule suffit pour un hit) ; 'not' : fiches qui ne doivent pas être en 1re position ; 'completed' / 'wanted' : entités attendues ; 'clarify' : la question doit déclencher une demande de précision. Les 44 questions de data/eval_embeddings.json sont ajoutées automatiquement par le benchmark.",
+  "cases": [
+    {
+      "id": "prepa_vers_ingenieur_arabizi",
+      "q": "ena kamalt prepa w n7eb na3mil cycle ingenieur",
+      "expected": [
+        "criteres-admission-ingenierie-iit-pdf",
+        "procedure-admission-ingenierie-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ],
+      "completed": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "prepa_vers_civil_fr",
+      "q": "J'ai terminé la prépa MP, je voudrais intégrer le génie civil",
+      "expected": [
+        "ingenierie-genie-civil-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ],
+      "completed": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "prepa_vers_ingenieur_ar",
+      "q": "كملت البريبا و نحب نقرا مهندس",
+      "expected": [
+        "criteres-admission-ingenierie-iit-pdf",
+        "procedure-admission-ingenierie-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ],
+      "completed": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "licence_info_vers_ing_info",
+      "q": "5lest licence informatique, nnajem nod5el cycle ingenieur informatique ?",
+      "expected": [
+        "ingenierie-genie-informatique-iit",
+        "criteres-admission-ingenierie-iit-pdf"
+      ],
+      "not": [
+        "licence-informatique-presentation-generale-iit"
+      ],
+      "completed": [
+        "licence-informatique-presentation-generale-iit"
+      ]
+    },
+    {
+      "id": "apres_prepa_quoi",
+      "q": "après la prépa, comment accéder au cycle ingénieur à l'IIT ?",
+      "expected": [
+        "criteres-admission-ingenierie-iit-pdf",
+        "procedure-admission-ingenierie-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "actuellement_prepa",
+      "q": "je suis en 2ème année prépa, quelles filières d'ingénieur puis-je choisir ?",
+      "expected": [
+        "criteres-admission-ingenierie-iit-pdf",
+        "procedure-admission-ingenierie-iit",
+        "ingenierie-genie-informatique-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "licence_compta_vers_mastere",
+      "q": "j'ai obtenu ma licence en comptabilité, je veux faire le mastère comptabilité",
+      "expected": [
+        "mastere-comptabilite-isb"
+      ],
+      "not": [
+        "licence-comptabilite-isb"
+      ],
+      "completed": [
+        "licence-comptabilite-isb"
+      ]
+    },
+    {
+      "id": "licence_finance_vers_master",
+      "q": "kamalt licence finance w n7eb master finance",
+      "expected": [
+        "master-science-finance-isb",
+        "mastere-finance-entreprise-isb"
+      ],
+      "not": [
+        "licence-finance-isb"
+      ],
+      "completed": [
+        "licence-finance-isb"
+      ]
+    },
+    {
+      "id": "deux_formations_souhait",
+      "q": "prepa ? je veux licence info",
+      "expected": [
+        "licence-informatique-presentation-generale-iit"
+      ]
+    },
+    {
+      "id": "frais_prepa_simple",
+      "q": "chnowa el frais mta3 prepa",
+      "expected": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "frais_meca_fr",
+      "q": "Quels sont les frais de la licence mécatronique ?",
+      "expected": [
+        "licence-mecatronique-iit"
+      ]
+    },
+    {
+      "id": "frais_info_ar",
+      "q": "قدّاش الفلوس متاع الليسانس انفورماتيك ؟",
+      "expected": [
+        "licence-informatique-presentation-generale-iit"
+      ]
+    },
+    {
+      "id": "conditions_isb",
+      "q": "kifeh netsajel fel ISB ?",
+      "expected": [
+        "admission-et-preinscription-isb"
+      ]
+    },
+    {
+      "id": "bourse_iit",
+      "q": "famma bourse fel IIT ?",
+      "expected": [
+        "bourses-iit"
+      ]
+    },
+    {
+      "id": "debouches_cyber",
+      "q": "chnowa el khidma ba3d licence cyber ?",
+      "expected": [
+        "licence-reseaux-cybersecurite-iit"
+      ]
+    },
+    {
+      "id": "paraphrase_robot",
+      "q": "je veux construire des robots et programmer des cartes électroniques",
+      "expected": [
+        "licence-mecatronique-iit",
+        "licence-systemes-embarques-iot-iit"
+      ]
+    },
+    {
+      "id": "paraphrase_ia",
+      "q": "je m'intéresse à l'intelligence artificielle et à l'analyse des données",
+      "expected": [
+        "licence-big-data-iit",
+        "ingenierie-genie-informatique-iit"
+      ]
+    },
+    {
+      "id": "paraphrase_batiment",
+      "q": "n7eb nebni ponts w batiments",
+      "expected": [
+        "ingenierie-genie-civil-iit",
+        "architecture-iit"
+      ]
+    },
+    {
+      "id": "paraphrase_banque",
+      "q": "je souhaite travailler dans une banque après mes études",
+      "expected": [
+        "licence-finance-isb",
+        "master-science-finance-isb",
+        "mastere-finance-entreprise-isb"
+      ]
+    },
+    {
+      "id": "paraphrase_ventes",
+      "q": "réseaux sociaux, publicité et e-commerce",
+      "expected": [
+        "licence-marketing-isb",
+        "mastere-marketing-digital-fr-isb",
+        "master-marketing-digital-anglais-isb"
+      ]
+    },
+    {
+      "id": "suivi_prix",
+      "q": "9adech ?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Parle-moi de la licence mécatronique à l'IIT"
+        },
+        {
+          "role": "assistant",
+          "content": "La licence en Mécatronique de l'IIT `[licence-mecatronique-iit]` forme des techniciens."
+        }
+      ],
+      "expected": [
+        "licence-mecatronique-iit"
+      ]
+    },
+    {
+      "id": "suivi_debouches",
+      "q": "w ba3d chnowa nekhdem ?",
+      "history": [
+        {
+          "role": "user",
+          "content": "chnowa licence big data ?"
+        },
+        {
+          "role": "assistant",
+          "content": "La licence Big Data `[licence-big-data-iit]` ..."
+        }
+      ],
+      "expected": [
+        "licence-big-data-iit"
+      ]
+    },
+    {
+      "id": "vague_prix",
+      "q": "C'est combien ?",
+      "clarify": true,
+      "expected": []
+    },
+    {
+      "id": "vague_kifeh",
+      "q": "kifeh ?",
+      "clarify": true,
+      "expected": []
+    },
+    {
+      "id": "faute_frappe",
+      "q": "les frais de la licnce mecatronik",
+      "expected": [
+        "licence-mecatronique-iit"
+      ]
+    },
+    {
+      "id": "ing_procedes_ar",
+      "q": "نحب نعرف على هندسة الطرائق (génie des procédés)",
+      "expected": [
+        "ingenierie-genie-procedes-iit"
+      ]
+    },
+    {
+      "id": "mba_cout",
+      "q": "MBA ISB 9adech yeklef ?",
+      "expected": [
+        "master-mba-isb"
+      ]
+    },
+    {
+      "id": "comparaison",
+      "q": "quelle différence entre la licence génie logiciel et la licence big data ?",
+      "expected": [
+        "licence-genie-logiciel-iit",
+        "licence-big-data-iit"
+      ]
+    },
+    {
+      "id": "droit_apres_bac",
+      "q": "bac lettres w n7eb na9ra droit",
+      "expected": [
+        "licence-droit-prive-isb",
+        "licence-droit-des-affaires-isb"
+      ]
+    },
+    {
+      "id": "architecte",
+      "q": "je rêve de devenir architecte",
+      "expected": [
+        "architecture-iit"
+      ]
+    },
+    {
+      "id": "actuel_prepa_sans_cible",
+      "q": "ena 9a3ed n9ra fi prepa, chnowa el options mte3i ba3d ?",
+      "expected": [
+        "criteres-admission-ingenierie-iit-pdf",
+        "procedure-admission-ingenierie-iit",
+        "ingenierie-genie-informatique-iit",
+        "ingenierie-genie-civil-iit",
+        "ingenierie-genie-industriel-iit",
+        "ingenierie-genie-mecanique-iit",
+        "ingenierie-genie-procedes-iit"
+      ],
+      "not": [
+        "cycle-preparatoire-iit"
+      ]
+    },
+    {
+      "id": "licence_finance_suite",
+      "q": "j'ai fini ma licence en finance, quelle suite possible chez vous ?",
+      "expected": [
+        "master-science-finance-isb",
+        "mastere-finance-entreprise-isb",
+        "master-mba-isb"
+      ],
+      "not": [
+        "licence-finance-isb"
+      ],
+      "completed": [
+        "licence-finance-isb"
+      ]
+    },
+    {
+      "id": "licence_compta_suite_ar",
+      "q": "كملت ليسانس محاسبة، شنوة نجم نكمل ؟",
+      "expected": [
+        "mastere-comptabilite-isb",
+        "mastere-audit-interne-isb"
+      ],
+      "not": [
+        "licence-comptabilite-isb"
+      ],
+      "completed": [
+        "licence-comptabilite-isb"
+      ]
+    }
+  ]
+}

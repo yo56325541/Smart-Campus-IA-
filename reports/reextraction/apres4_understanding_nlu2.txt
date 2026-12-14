@@ -1,0 +1,18 @@
+system           qwen
+dataset          nlu2
+cases            73
+intention        72/73 (99%)
+langue           71/73 (97%)
+formations       40/40 (100%)
+parcours         5/5 (100%)
+etablissement    11/11 (100%)
+entites_exactes  72/73 (99%)
+json_valide      73/73 (100%)
+secours_regles   0/73
+nlu_p50_ms       3448
+nlu_p95_ms       4252
+hit@1            0.0
+hit@3            0.0
+MRR              0.0
+latence_p50_ms   4055
+latence_p95_ms   4983

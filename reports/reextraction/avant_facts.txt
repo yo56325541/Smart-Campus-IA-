@@ -1,0 +1,54 @@
+=== 21:12:01 python -X utf8 scripts/facts_benchmark.py --engine qwen --json reports/reextraction/avant_facts.json
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[OK ] f01 (28s) 
+[OK ] f02 (18s) 
+[OK ] f03 (16s) 
+[OK ] f04 (14s) 
+[OK ] f05 (11s) 
+[OK ] f06 (12s) 
+[OK ] f07 (10s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/formation-informatique/', 'https://iit.t']
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[KO ] f08 (34s) refus ou « non indiqué » alors que l'information existe
+[OK ] f09 (16s) 
+[OK ] f10 (15s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (21s) 
+[OK ] du1 (12s) 
+[OK ] du2 (13s) 
+[OK ] du3 (12s) 
+[OK ] du4 (12s) 
+[OK ] p01 (16s) 
+[OK ] p02 (16s) 
+[OK ] p03 (11s) 
+[OK ] p04 (15s) 
+[OK ] p05 (13s) 
+[OK ] b01 (14s) 
+[OK ] b02 (14s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] b03 (14s) 
+[OK ] n01 (15s) 
+[OK ] n02 (16s) 
+[OK ] n03 (15s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (6s) 
+[OK ] n06 (16s) 
+Documents cités sans avoir été fournis : ['ingenierie-genie-industriel-iit', 'ingenierie-genie-mecanique-iit', 'licence-management-isb', 'licence-marketing-isb']
+[OK ] o01 (26s) 
+[OK ] o02 (25s) 
+[OK ] o03 (27s) 
+[OK ] h01 (14s) 
+[OK ] h02 (13s) 
+[OK ] h03 (15s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h04 (19s) 
+[OK ] h05 (19s) 
+
+Total : 35/37
+par kind  : absent 10/10, oos 3/3, refuse 5/6, value 17/18
+par fact  : - 8/9, debouches 3/3, duree 4/4, frais 15/16, prerequis 5/5
+par lang  : arabizi 11/11, en 4/4, fr 10/12, mixte 3/3, tn 7/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 15.0 s, max 33.6 s

@@ -1,0 +1,29 @@
+router               fused
+cases                48
+exactitude           28/48
+par_outil            {'booking': '4/8', 'competence': '2/5', 'equivalence': '1/6', 'human_handoff': '3/6', 'orientation': '1/6', 'rag': '17/17'}
+par_langue           {'ar_tn': '3/8', 'arabizi': '4/9', 'en': '4/7', 'fr': '17/24'}
+vers_humain_a_tort   1
+secours              0
+latence_p50_ms       4425
+latence_p95_ms       5513
+  [r03] etudiant C'est quand mon entretien ? → orientation (proposé orientation, 0.5, llm) attendu booking
+  [r04] etudiant famma creneaux disponibles lel entretien ? → rag (proposé rag, 0.5, llm) attendu booking
+  [r05] etudiant نحب نبدل الموعد متاع المقابلة → human_handoff (proposé human_handoff, 0.9, llm) attendu booking
+  [r08] visiteur وقتاش نجم نعدي المقابلة متاع القبول ؟ → rag (proposé rag, 0.9, llm) attendu booking
+  [r09] visiteur Comment faire reconnaître mon diplôme obtenu en France ? → orientation (proposé orientation, 0.9, llm) attendu equivalence
+  [r11] visiteur n7eb na3mel mo3adla lel diplome mte3i → orientation (proposé orientation, 0.9, llm) attendu equivalence
+  [r12] etudiant عملت مطلب معادلة، وصل لوين ؟ → orientation (proposé orientation, 0.5, llm) attendu equivalence
+  [r13] visiteur I studied two years in Algeria, can my credits be recognized? → orientation (proposé orientation, 0.5, llm) attendu equivalence
+  [r14] etudiant J'ai un BTS, est-ce qu'on peut m'accorder une équivalence pour entrer en L3 ? → orientation (proposé orientation, 0.5, llm) attendu equivalence
+  [r16] etudiant n7eb n3adi el quiz → orientation (proposé orientation, 0.5, llm) attendu competence
+  [r17] etudiant نحب نعدي الاختبار متاع الكفاءات → rag (proposé rag, 0.9, llm) attendu competence
+  [r18] etudiant Can I take the skills assessment now? → rag (proposé rag, 0.9, llm) attendu competence
+  [r21] etudiant Je souhaite déposer une réclamation : mon dossier a été refusé sans explication → rag (proposé rag, 0.5, llm) attendu human_handoff
+  [r22] visiteur n7eb nahki m3a responsable mel administration → rag (proposé rag, 0.9, llm) attendu human_handoff
+  [r25] etudiant Je ne suis pas satisfait du traitement de ma candidature, je veux me plaindre → rag (proposé rag, 0.5, llm) attendu human_handoff
+  [r26] visiteur J'ai un bac maths avec 14 de moyenne, quelle formation me conseillez-vous ? → rag (proposé rag, 0.5, llm) attendu orientation
+  [r27] visiteur 3andi bac technique w n7eb el electronique, chnowa tnasa7ni ? → rag (proposé rag, 0.9, llm) attendu orientation
+  [r29] visiteur نحب الحسابات والتصرف، شنوة الشعبة اللي تناسبني ؟ → rag (proposé rag, 0.9, llm) attendu orientation
+  [r30] visiteur I like design and buildings, which program fits me? → rag (proposé rag, 0.9, llm) attendu orientation
+  [r31] etudiant Je ne sais pas quoi choisir après mon bac, aide-moi → rag (proposé rag, 0.5, llm) attendu orientation

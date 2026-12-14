@@ -1,0 +1,154 @@
+.................................FF..F.....F.sF.......F................. [ 20%]
+........................................................................ [ 41%]
+......................F.........F....................................... [ 62%]
+........................................................................ [ 82%]
+............................................................             [100%]
+================================== FAILURES ===================================
+___________________ test_volume_reached_without_fabrication ___________________
+
+built = BuildV2(splits={'train': [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'gr...ss-intelligence-isb': 'train', 'licence-business-administration-isb': 'train', 'licence-genie-logiciel-iit': 'train'}})
+
+    def test_volume_reached_without_fabrication(built):
+>       assert len(all_examples(built)) >= 2000
+E       AssertionError: assert 394 >= 2000
+E        +  where 394 = len([{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'group_id': 'doc::bourses-ii...bourses-iit::bourses::mixed::p0', 'dataset_version': 'v2', 'split': 'train', 'group_id': 'doc::bourses-iit', ...}, ...])
+E        +    where [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'group_id': 'doc::bourses-ii...bourses-iit::bourses::mixed::p0', 'dataset_version': 'v2', 'split': 'train', 'group_id': 'doc::bourses-iit', ...}, ...] = all_examples(BuildV2(splits={'train': [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'gr...ss-intelligence-isb': 'train', 'licence-business-administration-isb': 'train', 'licence-genie-logiciel-iit': 'train'}}))
+
+notebooks\colab_training\tests\test_dataset_v2.py:41: AssertionError
+______________________ test_committed_files_match_build _______________________
+
+built = BuildV2(splits={'train': [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'gr...ss-intelligence-isb': 'train', 'licence-business-administration-isb': 'train', 'licence-genie-logiciel-iit': 'train'}})
+
+    def test_committed_files_match_build(built):
+        for s in SPLITS:
+            ids = [json.loads(l)["id"] for l in (OUT / f"{s}.jsonl").read_text(encoding="utf-8").splitlines()]
+>           assert ids == [e["id"] for e in built.splits[s]], "Relancer build_dataset_v2.py"
+E           AssertionError: Relancer build_dataset_v2.py
+E           assert ['v2::bourses..._tn::p1', ...] == ['v2::bourses...xed::p0', ...]
+E             
+E             At index 0 diff: 'v2::bourses-iit::bourses::fr::p0' != 'v2::bourses-iit::bourses::ar_tn::p0'
+E             Left contains 1786 more items, first extra item: 'v2::licence-informatique-presentation-generale-iit::frais::ar_tn::typo'
+E             Use -v to get more diff
+
+notebooks\colab_training\tests\test_dataset_v2.py:47: AssertionError
+___________________ test_split_ratios_and_language_balance ____________________
+
+built = BuildV2(splits={'train': [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'gr...ss-intelligence-isb': 'train', 'licence-business-administration-isb': 'train', 'licence-genie-logiciel-iit': 'train'}})
+
+    def test_split_ratios_and_language_balance(built):
+        n = len(all_examples(built))
+        share = {s: len(built.splits[s]) / n for s in SPLITS}
+>       assert 0.74 <= share["train"] <= 0.86 and 0.07 <= share["validation"] <= 0.14 and 0.07 <= share["test"] <= 0.14
+E       assert (0.74 <= 0.6649746192893401)
+
+notebooks\colab_training\tests\test_dataset_v2.py:74: AssertionError
+__________________________ test_flags_and_multiturn ___________________________
+
+built = BuildV2(splits={'train': [{'id': 'v2::bourses-iit::bourses::ar_tn::p0', 'dataset_version': 'v2', 'split': 'train', 'gr...ss-intelligence-isb': 'train', 'licence-business-administration-isb': 'train', 'licence-genie-logiciel-iit': 'train'}})
+
+    def test_flags_and_multiturn(built):
+        exs = all_examples(built)
+        assert all(e["synthetic_question"] for e in exs if e["origin"] != "user_provided")
+        assert all(e["review_status"] == "à_relire_natif" for e in exs if e["language"] != "fr")
+        multi = [e for e in exs if e["n_user_turns"] > 1]
+>       assert len(multi) >= 200 and any(e["n_user_turns"] == 3 for e in multi)
+E       AssertionError: assert (23 >= 200)
+E        +  where 23 = len([{'id': 'v2::architecture-iit::multi::prerequis::fr', 'dataset_version': 'v2', 'split': 'train', 'group_id': 'doc::arc...rerequis::ar_tn', 'dataset_version': 'v2', 'split': 'validation', 'group_id': 'doc::cycle-preparatoire-iit', ...}, ...])
+
+notebooks\colab_training\tests\test_dataset_v2.py:141: AssertionError
+______________________ test_committed_v21_matches_build _______________________
+
+sources = ([{'document_id': 'frais-et-conditions-generales-iit', 'etablissement': 'IIT', 'type': 'frais / admission', 'source_ur...hoisie. Quelle filière de l'IIT ou de l'ISB vous intéresse pour que je vous détaille les étapes d'admission ?"]], ...})
+v21 = {'train': [{'id': 'v2::bourses-iit::bourses::fr::p0', 'dataset_version': 'v2.1', 'split': 'train', 'group_id': 'doc::b...::typo', 'dataset_version': 'v2.1', 'split': 'test', 'group_id': 'doc::procedure-admission-ingenierie-iit', ...}, ...]}
+
+    def test_committed_v21_matches_build(sources, v21):
+        corpus, sa32, backend = sources
+        res = build_dataset_v2(corpus, backend, sa32_queries=[q["query"] for q in sa32], version=DATASET_VERSION_V21,
+                               transform=correct_example)
+        for s in SPLITS:
+>           assert [e["id"] for e in res.splits[s]] == [e["id"] for e in v21[s]], "Relancer build_dataset_v21.py"
+E           AssertionError: Relancer build_dataset_v21.py
+E           assert ['v2::bourses...xed::p0', ...] == ['v2::bourses..._tn::p1', ...]
+E             
+E             At index 0 diff: 'v2::bourses-iit::bourses::ar_tn::p0' != 'v2::bourses-iit::bourses::fr::p0'
+E             Right contains 1785 more items, first extra item: 'v2::licence-informatique-presentation-generale-iit::frais::ar_tn::p1'
+E             Use -v to get more diff
+
+notebooks\colab_training\tests\test_dataset_v21.py:51: AssertionError
+______________________ test_committed_v22_matches_build _______________________
+
+v22 = {'train': [{'id': 'v2::bourses-iit::bourses::fr::p0', 'dataset_version': 'v2.2', 'split': 'train', 'group_id': 'doc::b...::typo', 'dataset_version': 'v2.2', 'split': 'test', 'group_id': 'doc::procedure-admission-ingenierie-iit', ...}, ...]}
+
+    def test_committed_v22_matches_build(v22):
+        import build_dataset_v22 as B
+    
+        res, *_ = B.build()
+        for s in SPLITS:
+>           assert [e["id"] for e in res.splits[s]] == [e["id"] for e in v22[s]], "Relancer build_dataset_v22.py"
+E           AssertionError: Relancer build_dataset_v22.py
+E           assert ['v2::bourses...xed::p0', ...] == ['v2::bourses..._tn::p1', ...]
+E             
+E             At index 0 diff: 'v2::bourses-iit::bourses::ar_tn::p0' != 'v2::bourses-iit::bourses::fr::p0'
+E             Right contains 2065 more items, first extra item: 'v2::licence-systemes-embarques-iot-iit::debouches::ar_tn::p1'
+E             Use -v to get more diff
+
+notebooks\colab_training\tests\test_dataset_v22.py:51: AssertionError
+___________ test_finetuned_model_gets_training_prompt_and_token_cap ___________
+
+fake_llm = {'reply': 'Réponse du modèle.', 'calls': [{'model': 'smartcampus-derja-qwen3-4b', 'messages': [{'role': 'system', 'con..., en supplément des frais de scolarité [frais-et-conditions-generales-iit])"}], 'stream': False, 'think': False, ...}]}
+finetuned_active = None
+
+    def test_finetuned_model_gets_training_prompt_and_token_cap(fake_llm, finetuned_active):
+        llm_connector.ask_direct("Quels sont les frais de la licence mécatronique à l'IIT ?")
+        call = fake_llm["calls"][-1]
+        system = call["messages"][0]["content"]
+        assert system.startswith(nlu.COMPACT_SYSTEM_PROMPT) and "DIRECTIVES FONDAMENTALES" not in system
+>       assert len(system) < 2500 and "[licence-mecatronique-iit]" in system
+E       assert (3907 < 2500)
+E        +  where 3907 = len("Tu es SmartCampus AI, l'assistant officiel d'orientation et d'admission de l'IIT (Institut International de Technolog...ntégrer le monde professionnel ou de poursuivre en cycle ingénieur.\n-------------------------------------------------")
+
+tests\test_llm_nlu.py:191: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-13 01:42:52,387 [INFO] Pipeline RAG (4.07 ms, 0 appel(s) NLU LLM) : rules_nlu(anchors=['licence-mecatronique-iit'], intents=['frais']) → validate(targets=['licence-mecatronique-iit'], background=[], route=retrieve) → retrieve(dense, filtre=['licence-mecatronique-iit', 'frais-et-conditions-generales-iit'], extraits=8) → rerank([('licence-mecatronique-iit', 0.3774)])
+------------------------------ Captured log call ------------------------------
+INFO     smartcampus.llm:services_llm.py:1017 Pipeline RAG (4.07 ms, 0 appel(s) NLU LLM) : rules_nlu(anchors=['licence-mecatronique-iit'], intents=['frais']) → validate(targets=['licence-mecatronique-iit'], background=[], route=retrieve) → retrieve(dense, filtre=['licence-mecatronique-iit', 'frais-et-conditions-generales-iit'], extraits=8) → rerank([('licence-mecatronique-iit', 0.3774)])
+__________ test_compact_prompt_uses_small_context_and_trims_history ___________
+
+fake_llm = {'reply': 'Réponse du modèle.', 'calls': [{'model': 'smartcampus-derja-qwen3-4b', 'messages': [{'role': 'system', 'con..., en supplément des frais de scolarité [frais-et-conditions-generales-iit])"}], 'stream': False, 'think': False, ...}]}
+finetuned_active = None
+
+    def test_compact_prompt_uses_small_context_and_trims_history(fake_llm, finetuned_active):
+        long_history = []
+        for i in range(6):
+            long_history += [{"role": "user", "content": f"question {i} sur la licence informatique"},
+                             {"role": "assistant", "content": "x" * 3000}]
+        llm_connector.ask_direct("Quels sont les frais de la licence mécatronique à l'IIT ?", conversation_history=long_history)
+        call = fake_llm["calls"][-1]
+        assert call["options"]["num_ctx"] == settings.llm_compact_num_ctx
+        total_chars = sum(len(m["content"]) for m in call["messages"])
+>       assert total_chars / 2.5 + settings.llm_compact_max_tokens < settings.llm_compact_num_ctx
+E       AssertionError: assert ((4747 / 2.5) + 512) < 2048
+E        +  where 512 = Settings(environment='test', database_url='postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus_tes..._model_choice='finetuned', ollama_finetuned_model='smartcampus-derja-qwen3-4b', llm_finetuned_fallback_to_default=True).llm_compact_max_tokens
+E        +  and   2048 = Settings(environment='test', database_url='postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus_tes..._model_choice='finetuned', ollama_finetuned_model='smartcampus-derja-qwen3-4b', llm_finetuned_fallback_to_default=True).llm_compact_num_ctx
+
+tests\test_llm_nlu.py:283: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-13 01:42:52,731 [INFO] Pipeline RAG (4.91 ms, 0 appel(s) NLU LLM) : rules_nlu(anchors=['licence-mecatronique-iit'], intents=['frais']) → validate(targets=['licence-mecatronique-iit'], background=[], route=retrieve) → retrieve(dense, filtre=['licence-mecatronique-iit', 'frais-et-conditions-generales-iit'], extraits=8) → rerank([('licence-mecatronique-iit', 0.3774)])
+------------------------------ Captured log call ------------------------------
+INFO     smartcampus.llm:services_llm.py:1017 Pipeline RAG (4.91 ms, 0 appel(s) NLU LLM) : rules_nlu(anchors=['licence-mecatronique-iit'], intents=['frais']) → validate(targets=['licence-mecatronique-iit'], background=[], route=retrieve) → retrieve(dense, filtre=['licence-mecatronique-iit', 'frais-et-conditions-generales-iit'], extraits=8) → rerank([('licence-mecatronique-iit', 0.3774)])
+============================== warnings summary ===============================
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED notebooks/colab_training/tests/test_dataset_v2.py::test_volume_reached_without_fabrication
+FAILED notebooks/colab_training/tests/test_dataset_v2.py::test_committed_files_match_build
+FAILED notebooks/colab_training/tests/test_dataset_v2.py::test_split_ratios_and_language_balance
+FAILED notebooks/colab_training/tests/test_dataset_v2.py::test_flags_and_multiturn
+FAILED notebooks/colab_training/tests/test_dataset_v21.py::test_committed_v21_matches_build
+FAILED notebooks/colab_training/tests/test_dataset_v22.py::test_committed_v22_matches_build
+FAILED tests/test_llm_nlu.py::test_finetuned_model_gets_training_prompt_and_token_cap
+FAILED tests/test_llm_nlu.py::test_compact_prompt_uses_small_context_and_trims_history
+8 failed, 339 passed, 2 skipped, 17 warnings in 223.06s (0:03:43)

@@ -69,6 +69,8 @@ def chat_with_llm(
             latency_ms=result["latency_ms"],
             fallback_used=result["fallback_used"],
             sources_cited=result["sources_cited"],
+            sources=result.get("sources") or [],
+            next_action=result.get("next_action"),
             status="success",
         )
 
@@ -116,7 +118,7 @@ def chat_with_llm_stream(
 ):
     """Même entrée et même logique que POST /llm/chat, mais la réponse arrive au fil de la génération :
     - `event: token` → `{"content": "..."}` : morceau de texte à ajouter à l'affichage ;
-    - `event: done` → `{"response", "model", "latency_ms", "ttft_ms", "fallback_used", "sources_cited"}` :
+    - `event: done` → `{"response", "model", "latency_ms", "ttft_ms", "fallback_used", "sources_cited", "sources"}` :
       texte final (peut inclure la réserve financière), à substituer au texte affiché ;
     - `event: error` → `{"message", "status_code"}`.
     """

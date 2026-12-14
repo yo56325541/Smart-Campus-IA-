@@ -1,0 +1,87 @@
+URL: https://iit.tn/licence-en-mecatronique-systemes-intelligents/
+HTTP: 200
+TITLE: Licence Mécatronique à Sfax | Robotique et IA – IIT
+
+Pré-requis
+BAC (Math – Sciences – Informatique – Technique)
+Frais national
+567DT/9 mois*
+Frais international
+167€/9 mois*
+Contact
+amira.bouaziz@iit.ens.tn
+Objectif de la formation
+La Licence en Mécatronique & Systèmes Intelligents forme des spécialistes capables de concevoir, programmer, intégrer et maintenir des systèmes intelligents combinant mécanique, électronique, informatique industrielle et intelligence artificielle.
+La formation prépare les étudiants à répondre aux défis de l’Industrie 4.0 grâce à une pédagogie basée sur les projets, les travaux pratiques, les stages en entreprise et l’utilisation des technologies de pointe.
+Les diplômés développent des compétences recherchées pour intégrer rapidement le monde professionnel ou poursuivre leurs études en cycle ingénieur.
+Plans d'études
+Principaux modules :
+Fondamentaux scientifiques
+Mathématiques
+Physique
+Électronique analogique et numérique
+Circuits électriques
+Matériaux pour l’ingénieur
+Informatique & Intelligence Artificielle
+Algorithmique et programmation Python
+Programmation orientée objet
+Intelligence Artificielle
+Vision industrielle et traitement d’images
+Mécatronique & Robotique
+Introduction à la robotique
+Robotique mobile et drones
+Cinématique et dynamique des robots
+Systèmes mécatroniques
+Automatisation & Systèmes embarqués
+Microcontrôleurs
+Architecture et programmation embarquée
+Systèmes temps réel
+IoT industriel & Edge Computing
+Automatique et régulation
+Commande numérique
+Industrie 4.0
+Fabrication additive (Impression 3D)
+Simulation industrielle
+Maintenance prédictive 4.0
+Cybersécurité des systèmes industriels
+Professionnalisation
+Développement personnel et professionnel
+Entrepreneuriat et innovation
+Stages en entreprise
+Projet de Fin d’Études (PFE)
+Résultat d'apprentissage
+Compétences clés :
+À l’issue de la formation, les diplômés seront capables de :
+Concevoir des systèmes mécatroniques intelligents.
+Développer des applications de robotique et d’automatisation industrielle.
+Programmer des systèmes embarqués et des microcontrôleurs.
+Déployer des solutions d’Intelligence Artificielle appliquées à l’industrie.
+Concevoir des systèmes de vision industrielle et de traitement d’images.
+Développer des applications IoT et Edge Computing pour l’industrie.
+Mettre en œuvre des systèmes de contrôle, de commande et de régulation.
+Intégrer des capteurs, actionneurs et interfaces homme-machine.
+Réaliser la maintenance prédictive et la simulation industrielle.
+Concevoir des solutions innovantes répondant aux exigences de l’Industrie 4.0.
+Référentiel métiers
+Débouchés professionnels
+Les diplômés peuvent exercer dans de nombreux secteurs industriels et technologiques :
+Ingénieur en mécatronique
+Ingénieur robotique
+Ingénieur en automatisme et contrôle
+Ingénieur systèmes embarqués
+Ingénieur IoT industriel
+Ingénieur en vision industrielle
+Ingénieur en Intelligence Artificielle appliquée à l’industrie
+Ingénieur maintenance 4.0
+Chef de projet en automatisation industrielle
+Consultant en transformation digitale industrielle
+Ingénieur R&D
+Entrepreneur dans les technologies innovantes
+Les principaux secteurs d’activité sont : l’automobile, l’aéronautique, l’industrie manufacturière, les Smart Factories, l’énergie, les équipements industriels, les entreprises de robotique, les bureaux d’études et les sociétés de conseil.
+Route de tunis km 10, Technopole El Ons, Sfax
+Route Mharza km 1,5 Sfax, Tunisie
+(+216) 70 28 26 00
+info@iit.tn
+Copyright by IIT Developers © All rights reserved.
+Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site web. Si vous continuez à utiliser ce site, nous supposerons que vous en êtes satisfait.
+OK

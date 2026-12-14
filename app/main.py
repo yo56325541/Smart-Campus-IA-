@@ -13,6 +13,8 @@ from .config import settings
 from .database import Base, SessionLocal, engine
 from .deps import require_admin
 from .models import User
+from .routers import agent as agent_router
+from .routers import competence_admin, transcripts as transcripts_router
 from .routers import (admin, applications, auth, candidate_services, conversations, dashboard, llm,
                       official_documents, programs, sessions)
 from .services import bootstrap_admin, cleanup_expired_sessions
@@ -30,6 +32,12 @@ logger = logging.getLogger("smartcampus.main")
 async def lifespan(app: FastAPI):
     # En dev/test, initialisation automatique des tables si non gérées par Alembic
     if settings.environment != "production":
+        # Extension pgvector (colonne `vector` des extraits) : nécessaire avant de créer les tables
+        try:
+            with engine.begin() as conn:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        except SQLAlchemyError as exc:
+            logger.error(f"Extension pgvector indisponible (image pgvector/pgvector:pg16 requise) : {exc}")
         Base.metadata.create_all(engine)
     with SessionLocal() as db:
         bootstrap_admin(db)
@@ -134,7 +142,8 @@ async def sqlalchemy_error_handler(request: Request, exc: SQLAlchemyError):
 
 # Enregistrement des routeurs
 for r in (auth.router, sessions.router, conversations.router, programs.router, admin.router, admin.roles_router,
-          applications.router, dashboard.router, llm.router, official_documents.router, candidate_services.router):
+          applications.router, dashboard.router, llm.router, official_documents.router, candidate_services.router,
+          agent_router.router, transcripts_router.router, competence_admin.router):
     app.include_router(r)
 
 

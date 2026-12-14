@@ -1,0 +1,25 @@
+system           qwen+fusion
+dataset          cible
+cases            33
+outils           {'rag': 25, 'orientation': 8}
+intention        32/33 (97%)
+langue           31/33 (94%)
+formations       1/1 (100%)
+parcours         6/6 (100%)
+etablissement    1/1 (100%)
+entites_exactes  31/33 (94%)
+json_valide      33/33 (100%)
+secours_regles   0/33
+nlu_p50_ms       3932
+nlu_p95_ms       6756
+hit@1            0.87
+hit@3            0.957
+MRR              0.913
+latence_p50_ms   4599
+latence_p95_ms   7472
+  [t01] Je veux apprendre à protéger les réseaux contre les pirates informatiques → intent=orientation ['entity_ok'] src=qwen rank=1 top=['licence-reseaux-cybersecurite-iit', 'licence-informatique-presentation-generale-iit']
+  [t07] n7eb nwalli expert fel securite informatique → intent=orientation ['entity_ok'] src=qwen rank=2 top=['licence-informatique-presentation-generale-iit', 'licence-reseaux-cybersecurite-iit']
+  [t09] نحب نصمم برامج و تطبيقات للتليفون → intent=orientation [] src=qwen rank=2 top=['licence-business-intelligence-isb', 'licence-genie-logiciel-iit']
+  [t12] Une formation pour vérifier les comptes des sociétés ? → intent=admission ['intent_ok'] src=qwen rank=1 top=['licence-comptabilite-isb', 'mastere-comptabilite-isb']
+  [t18] I have a bachelor in embedded systems, can I join the engineering cycle? → intent=parcours ['lang_ok'] src=qwen rank=1 top=['criteres-admission-ingenierie-iit-pdf', 'procedure-admission-ingenierie-iit']
+  [t29] y3aychek, merci → intent=politesse ['lang_ok'] src=qwen rank=None top=[]

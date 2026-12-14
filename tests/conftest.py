@@ -22,6 +22,11 @@ import tempfile
 os.environ["STORAGE_DIR"] = tempfile.mkdtemp(prefix="smartcampus-test-storage-")
 os.environ["EMBEDDING_BACKEND"] = "local"
 os.environ["NOTIFICATION_DISPATCH_SECONDS"] = "0"  # rappels envoyés explicitement dans les tests
+# Pipeline RAG LangGraph actif (défaut) ; analyse LLM désactivée : les tests simulent un seul appel au modèle de
+# réponse. tests/test_rag_pipeline.py l'active explicitement avec une réponse simulée.
+os.environ["RAG_PIPELINE"] = "graph"
+os.environ["NLU_LLM_MODE"] = "off"
+os.environ["NLU_ENGINE"] = "rules"  # aucun appel au modèle pendant les tests (le moteur Qwen a ses tests simulés)
 
 import pytest
 from fastapi.testclient import TestClient
@@ -37,6 +42,12 @@ IS_SQLITE = engine.dialect.name == "sqlite"
 def c():
     """Fournit une base de données propre avec tables et compte admin initialisé pour chaque module."""
     Base.metadata.drop_all(engine)
+    # Base recréée : connexions neuves (une connexion du pool garde en cache les types PostgreSQL supprimés →
+    # « cache lookup failed for type ») et caches mémoire de l'index vectoriel et du corpus remis à zéro
+    engine.dispose()
+    from app import services_llm, vector_store
+    vector_store.invalidate()
+    services_llm.invalidate_corpus()
     with TestClient(app) as client:
         yield client
     Base.metadata.drop_all(engine)

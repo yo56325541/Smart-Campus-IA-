@@ -1,0 +1,59 @@
+=== 23:34:38 python -X utf8 scripts/facts_benchmark.py --engine qwen --json reports/reextraction/apres2_facts.json
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/', 'https://iit.tn/formation-informatique/']
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[OK ] f01 (24s) 
+[OK ] f02 (19s) 
+[OK ] f03 (17s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (28s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[KO ] f05 (20s) ne dit pas que l'information est absente; montant donné ['234', '556', '800']
+[OK ] f06 (13s) 
+[OK ] f07 (10s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (15s) 
+[OK ] f09 (19s) 
+[KO ] f10 (19s) ne dit pas que l'information est absente; montant donné ['234', '611', '800']
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (21s) 
+[OK ] du1 (13s) 
+[KO ] du2 (14s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] du3 (15s) 
+[KO ] du4 (12s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] p01 (17s) 
+[KO ] p02 (17s) valeurs manquantes ['MP']
+[OK ] p03 (12s) 
+[OK ] p04 (16s) 
+[OK ] p05 (14s) 
+[OK ] b01 (15s) 
+[OK ] b02 (15s) 
+[OK ] b03 (16s) 
+[OK ] n01 (15s) 
+[OK ] n02 (12s) 
+[OK ] n03 (25s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (4s) 
+[OK ] n06 (13s) 
+Documents cités sans avoir été fournis : ['ingenierie-genie-industriel-iit', 'ingenierie-genie-mecanique-iit', 'licence-gestion-isb', 'licence-marketing-isb']
+[OK ] o01 (25s) 
+[OK ] o02 (22s) 
+[OK ] o03 (21s) 
+[OK ] h01 (12s) 
+[OK ] h02 (11s) 
+[OK ] h03 (13s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h04 (14s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (21s) 
+
+Total : 31/37
+par kind  : absent 6/10, oos 3/3, refuse 5/6, value 17/18
+par fact  : - 8/9, debouches 3/3, duree 2/4, frais 14/16, prerequis 4/5
+par lang  : arabizi 10/11, en 4/4, fr 10/12, mixte 3/3, tn 4/7
+réponses avec un chiffre inventé ou mal attribué : 4/37
+latence p50 15.1 s, max 28.4 s

@@ -1,0 +1,13 @@
+=== 20:50:43 python -X utf8 -m pytest -q -x -p no:cacheprovider
+.............................................s.......................... [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 82%]
+............................................................             [100%]
+============================== warnings summary ===============================
+C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\langsmith\_internal\_beta_decorator.py:92: 17 warnings
+  C:\Users\HP\AppData\Roaming\Python\Python314\site-packages\langsmith\_internal\_beta_decorator.py:92: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(func):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+347 passed, 2 skipped, 17 warnings in 213.93s (0:03:33)

@@ -1,0 +1,56 @@
+URL: https://iit.tn/big-data-et-analyse-de-donnees/
+HTTP: 200
+TITLE: Licence Big Data à Sfax | Data Science et IA – IIT
+
+Pré-requis
+BAC (Math – Sciences – Informatique – économie & Gestion – Technique)
+Frais national
+667DT/9 mois*
+Frais international
+189€/9 mois*
+Contact
+Omar.Khrouf@iit.ens.tn
+Objectif de la formation
+La Licence Big Data & Intelligence Artificielle forme des spécialistes capables de collecter, analyser et valoriser les données afin de développer des solutions d’intelligence artificielle répondant aux besoins des entreprises. La formation combine programmation, data science, machine learning, cloud computing et intelligence artificielle appliquée pour préparer les étudiants aux métiers de la transformation numérique.
+Plans d'études
+Principaux modules :
+Algorithmique & Programmation
+Python
+Bases de données
+Data Engineering
+Data Mining
+Machine Learning
+Deep Learning
+Computer Vision
+Big Data Technologies
+Business Intelligence
+Virtualisation & Cloud
+MLOps
+Architectures modernes de l’IA
+Résultat d'apprentissage
+Compétences clés :
+Développement d’applications d’intelligence artificielle
+Analyse et visualisation de données massives (Big Data)
+Machine Learning et Deep Learning
+Data Engineering et bases de données NoSQL
+Computer Vision
+Business Intelligence
+Déploiement d’applications IA sur le Cloud (MLOps)
+Gestion de projets Data & IA
+Référentiel métiers
+Débouchés professionnels
+Data Scientist
+Data Analyst
+AI Engineer
+Machine Learning Engineer
+Data Engineer
+Business Intelligence Developer
+Computer Vision Engineer
+Consultant en Intelligence Artificielle
+Route de tunis km 10, Technopole El Ons, Sfax
+Route Mharza km 1,5 Sfax, Tunisie
+(+216) 70 28 26 00
+info@iit.tn
+Copyright by IIT Developers © All rights reserved.
+Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site web. Si vous continuez à utiliser ce site, nous supposerons que vous en êtes satisfait.
+OK

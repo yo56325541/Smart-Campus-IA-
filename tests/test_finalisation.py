@@ -1,4 +1,4 @@
-"""Finalisation : SA-68 (confirmations, rappels et historique du dossier) et embeddings hybrides."""
+"""Finalisation : SA-68 (confirmations, rappels et historique du dossier) et base vectorielle dense (pgvector)."""
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
@@ -100,50 +100,39 @@ def test_agent_shows_tunis_time():
 
 
 # ---------------------------------------------------------------------------
-# Embeddings hybrides
+# Base vectorielle dense : embeddings stockés avec pgvector, recherche par similarité cosinus
 # ---------------------------------------------------------------------------
-class _FakeOllama(embeddings.OllamaEmbedder):
-    """Remplace Ollama : vecteurs déterministes (dimension 64), sans préfixe de tâche (modèle non nomic)."""
-
-    def __init__(self, model=None):
-        super().__init__("fake-embed")
-
-    def embed(self, texts):
-        return embeddings.LocalEmbedder(64).embed(texts)
-
-
-def test_hybrid_embedder_combines_both_similarities():
-    with patch.object(embeddings, "OllamaEmbedder", _FakeOllama):
-        h = embeddings.HybridEmbedder(weight=0.35)
-        a, b = h.embed_documents(["licence informatique réseaux"]), h.embed_queries(["réseaux informatiques"])
-    assert a.shape == (1, settings.embedding_dimensions + 64)
-    la, lb = embeddings.LocalEmbedder().embed(["licence informatique réseaux"]), embeddings.LocalEmbedder().embed(["réseaux informatiques"])
-    oa, ob = embeddings.LocalEmbedder(64).embed(["licence informatique réseaux"]), embeddings.LocalEmbedder(64).embed(["réseaux informatiques"])
-    assert np.isclose(float(a[0] @ b[0]), 0.35 * float(la[0] @ lb[0]) + 0.65 * float(oa[0] @ ob[0]), atol=1e-5)
+def test_production_embedder_is_the_dense_multilingual_model():
+    from app.config import Settings
+    s = Settings()
+    assert Settings.model_fields["embedding_backend"].default == "ollama"
+    assert Settings.model_fields["ollama_embed_model"].default == "qwen3-embedding:0.6b"
+    with patch.object(settings, "embedding_backend", "ollama"):
+        assert isinstance(embeddings.get_embedder(), embeddings.OllamaEmbedder)
+    assert s is not None
 
 
-def test_switching_to_hybrid_keeps_a_working_local_index(c, monkeypatch):
+def test_chunks_are_stored_as_pgvector_and_searched_by_cosine_similarity(c):
+    from sqlalchemy import text
     with SessionLocal() as db:
-        before = vector_store.search(db, "travailler dans la cybersécurité", k=1)
-    assert before and before[0].slug == "licence-reseaux-cybersecurite-iit"
-    monkeypatch.setattr(settings, "embedding_backend", "hybrid")
-    with patch.object(embeddings, "OllamaEmbedder", _FakeOllama):
-        with SessionLocal() as db:
-            report = doc_sync.run_sync(db)
-            assert report.indexed >= 41 and report.failed == 0  # changement de modèle détecté : réindexation
-            models = {m for (m,) in db.query(DocumentChunk.embedding_model).distinct()}
-            assert any(m.startswith("hybrid-") for m in models) and embeddings.LocalEmbedder().name in models
-            hits = vector_store.search(db, "travailler dans la cybersécurité", k=1)
-            assert hits[0].slug == "licence-reseaux-cybersecurite-iit"
+        assert db.execute(text("SELECT pg_typeof(embedding)::text FROM document_chunks LIMIT 1")).scalar() == "vector"
+        assert db.execute(text("SELECT count(*) FROM pg_indexes WHERE tablename = 'document_chunks' "
+                               "AND indexdef ILIKE '%hnsw%vector_cosine_ops%'")).scalar() >= 1
+        hits = vector_store.search(db, "travailler dans la cybersécurité", k=3)
+        assert hits[0].slug == "licence-reseaux-cybersecurite-iit"
+        assert [h.score for h in hits] == sorted((h.score for h in hits), reverse=True)
+        only = vector_store.search(db, "travailler dans la cybersécurité", k=5, slugs=["licence-big-data-iit"],
+                                   min_score=-1.0)
+        assert only and {h.slug for h in only} == {"licence-big-data-iit"}
+        assert all(h.institution == "ISB" for h in vector_store.search(db, "frais", k=5, institution="ISB"))
 
-    # Ollama indisponible : la recherche bascule sur l'index local au lieu d'échouer
+
+def test_embedding_service_down_gives_no_results_and_no_lexical_fallback(c):
     def down(self, texts):
         raise embeddings.EmbeddingError("Ollama arrêté")
-    with patch.object(embeddings.OllamaEmbedder, "embed", down):
+    with patch.object(embeddings.LocalEmbedder, "embed", down):
         with SessionLocal() as db:
-            hits = vector_store.search(db, "travailler dans la cybersécurité", k=1)
-    assert hits and hits[0].slug == "licence-reseaux-cybersecurite-iit"
-    vector_store.invalidate()
+            assert vector_store.search(db, "travailler dans la cybersécurité", k=1) == []
 
 
 def test_cleanup_script_removes_only_test_accounts(c):

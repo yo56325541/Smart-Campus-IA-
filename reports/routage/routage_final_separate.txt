@@ -1,0 +1,10 @@
+cases                48
+exactitude           46/48
+par_outil            {'booking': '8/8', 'competence': '5/5', 'equivalence': '5/6', 'human_handoff': '6/6', 'orientation': '5/6', 'rag': '17/17'}
+par_langue           {'ar_tn': '8/8', 'arabizi': '7/9', 'en': '7/7', 'fr': '24/24'}
+vers_humain_a_tort   0
+secours              0
+latence_p50_ms       2795
+latence_p95_ms       4251
+  [r11] visiteur n7eb na3mel mo3adla lel diplome mte3i → rag (proposé rag, 1.0, llm) attendu equivalence
+  [r27] visiteur 3andi bac technique w n7eb el electronique, chnowa tnasa7ni ? → rag (proposé rag, 0.95, llm) attendu orientation

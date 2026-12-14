@@ -1,0 +1,777 @@
+{
+ "description": "Banque d'exemples du prompt de compréhension Qwen (sélection des plus proches de chaque question). Écrits à partir des fiches officielles ; aucun recoupement avec data/eval_dev_nlu_v2.json, data/eval_dev_understanding.json ni data/eval_comprehension_heldout.json.",
+ "examples": [
+  {
+   "q": "Quel est le prix de la licence management ?",
+   "out": {
+    "but": "frais",
+    "langue": "fr",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Management",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais licence management"
+   }
+  },
+  {
+   "q": "b9adech el licence seier fel 3am ?",
+   "out": {
+    "but": "frais",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence SEIER",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais annuels licence SEIER"
+   }
+  },
+  {
+   "q": "9adech nkhalles fel mastere audit interne ?",
+   "out": {
+    "but": "frais",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Audit Interne",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais mastère audit interne"
+   }
+  },
+  {
+   "q": "قداش يتكلف ماستير التسويق الفلاحي ؟",
+   "out": {
+    "but": "frais",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Marketing Agroalimentaire",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais mastère marketing agroalimentaire"
+   }
+  },
+  {
+   "q": "بقداش الليسانس متاع الماركتينغ ؟",
+   "out": {
+    "but": "frais",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Marketing",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais licence marketing"
+   }
+  },
+  {
+   "q": "How much is the tuition for the procedes engineering program?",
+   "out": {
+    "but": "frais",
+    "langue": "en",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Génie des Procédés",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais génie des procédés"
+   }
+  },
+  {
+   "q": "el licence transport, 9adech tdoum ?",
+   "out": {
+    "but": "duree",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Transport et Logistique",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "durée licence transport et logistique"
+   }
+  },
+  {
+   "q": "قداش من سنة يقراو في الماستير متاع الماركتينغ الرقمي ؟",
+   "out": {
+    "but": "duree",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Marketing Digital",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "durée mastère marketing digital"
+   }
+  },
+  {
+   "q": "Combien d'années dure la licence droit privé ?",
+   "out": {
+    "but": "duree",
+    "langue": "fr",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Droit Privé",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "durée licence droit privé"
+   }
+  },
+  {
+   "q": "chnowa na9raw fel licence business intelligence ?",
+   "out": {
+    "but": "contenu",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Business Intelligence",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "matières licence business intelligence"
+   }
+  },
+  {
+   "q": "شنوة يقراو في ماستير فينانس المؤسسات ؟",
+   "out": {
+    "but": "contenu",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Finance d'Entreprise",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "matières mastère finance d'entreprise"
+   }
+  },
+  {
+   "q": "Is the marketing master taught in English?",
+   "out": {
+    "but": "contenu",
+    "langue": "en",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Master Marketing Digital",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "langue d'enseignement master marketing digital"
+   }
+  },
+  {
+   "q": "chnowa yelzem bech nod5el master science finance ?",
+   "out": {
+    "but": "admission",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Master Science Finance",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "conditions d'admission master science finance"
+   }
+  },
+  {
+   "q": "شكون ينجم يدخل لليسانس المحاسبة ؟",
+   "out": {
+    "but": "admission",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Comptabilité",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "conditions d'accès licence comptabilité"
+   }
+  },
+  {
+   "q": "Avec un bac sciences, puis-je entrer en génie mécanique ?",
+   "out": {
+    "but": "admission",
+    "langue": "fr",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Génie Mécanique",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "admission génie mécanique bac sciences"
+   }
+  },
+  {
+   "q": "kifeh nsajel fel licence finance ?",
+   "out": {
+    "but": "procedure",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Finance",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "inscription licence finance démarches"
+   }
+  },
+  {
+   "q": "كيفاش نعمل البري-إنسكريبسيون ؟",
+   "out": {
+    "but": "procedure",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "démarches préinscription"
+   }
+  },
+  {
+   "q": "How do I apply to ISB?",
+   "out": {
+    "but": "procedure",
+    "langue": "en",
+    "etab": "ISB",
+    "form": [],
+    "suite": false,
+    "fr": "procédure d'inscription ISB"
+   }
+  },
+  {
+   "q": "3andkom des bourses lel etudiants fel IIT ?",
+   "out": {
+    "but": "bourse",
+    "langue": "arabizi",
+    "etab": "IIT",
+    "form": [],
+    "suite": false,
+    "fr": "bourses IIT"
+   }
+  },
+  {
+   "q": "كيفاش نتحصل على منحة ؟",
+   "out": {
+    "but": "bourse",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "bourses étudiants"
+   }
+  },
+  {
+   "q": "ba3d el licence logistique win nekhdem ?",
+   "out": {
+    "but": "debouches",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Logistique et Production",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "débouchés licence logistique"
+   }
+  },
+  {
+   "q": "شنوة المستقبل المهني متاع الهندسة الإعلامية ؟",
+   "out": {
+    "but": "debouches",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Génie Informatique",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "débouchés génie informatique"
+   }
+  },
+  {
+   "q": "What jobs can I do after the cybersecurity degree?",
+   "out": {
+    "but": "debouches",
+    "langue": "en",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Réseaux et Cybersécurité",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "débouchés licence réseaux cybersécurité"
+   }
+  },
+  {
+   "q": "شنوة الماسترات اللي عندكم في ISB ؟",
+   "out": {
+    "but": "catalogue",
+    "langue": "ar_tn",
+    "etab": "ISB",
+    "form": [],
+    "suite": false,
+    "fr": "liste des masters ISB"
+   }
+  },
+  {
+   "q": "warini el licences mta3 l'IIT",
+   "out": {
+    "but": "catalogue",
+    "langue": "arabizi",
+    "etab": "IIT",
+    "form": [],
+    "suite": false,
+    "fr": "liste des licences IIT"
+   }
+  },
+  {
+   "q": "Différence entre la licence droit privé et le droit des affaires ?",
+   "out": {
+    "but": "comparaison",
+    "langue": "fr",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Droit Privé",
+      "role": "compare"
+     },
+     {
+      "nom": "Licence Droit des Affaires",
+      "role": "compare"
+     }
+    ],
+    "suite": false,
+    "fr": "différence droit privé droit des affaires"
+   }
+  },
+  {
+   "q": "الفرق بين البيغ داتا و البيزنس انتليجنس ؟",
+   "out": {
+    "but": "comparaison",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Big Data",
+      "role": "compare"
+     },
+     {
+      "nom": "Licence Business Intelligence",
+      "role": "compare"
+     }
+    ],
+    "suite": false,
+    "fr": "différence big data business intelligence"
+   }
+  },
+  {
+   "q": "kamalt licence mecatronique, n7eb n3adi ingenieur mecanique",
+   "out": {
+    "but": "parcours",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Mécatronique",
+      "role": "fait"
+     },
+     {
+      "nom": "Génie Mécanique",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "après licence mécatronique accès génie mécanique"
+   }
+  },
+  {
+   "q": "عندي ليسانس في التصرف، شنوة الماستير اللي يناسبني ؟",
+   "out": {
+    "but": "parcours",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Management",
+      "role": "fait"
+     }
+    ],
+    "suite": false,
+    "fr": "master après licence management"
+   }
+  },
+  {
+   "q": "I graduated in marketing, which master can I take?",
+   "out": {
+    "but": "parcours",
+    "langue": "en",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Marketing",
+      "role": "fait"
+     }
+    ],
+    "suite": false,
+    "fr": "master après licence marketing"
+   }
+  },
+  {
+   "q": "التجارة الإلكترونية تعجبني، شنوة نقرا ؟",
+   "out": {
+    "but": "orientation",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation conseillée commerce électronique"
+   }
+  },
+  {
+   "q": "el robotique t3ajebni barcha, chnowa tnasa7ni ?",
+   "out": {
+    "but": "orientation",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation conseillée robotique"
+   }
+  },
+  {
+   "q": "J'aime les chiffres et la bourse, quelle formation ?",
+   "out": {
+    "but": "orientation",
+    "langue": "fr",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation conseillée finance marchés"
+   }
+  },
+  {
+   "q": "Do you have a veterinary program?",
+   "out": {
+    "but": "hors_offre",
+    "langue": "en",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation vétérinaire"
+   }
+  },
+  {
+   "q": "famma 9raya fel psychologie ?",
+   "out": {
+    "but": "hors_offre",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation psychologie"
+   }
+  },
+  {
+   "q": "فما قراية متاع طب ؟",
+   "out": {
+    "but": "hors_offre",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "formation médecine"
+   }
+  },
+  {
+   "q": "3aslema ya bot",
+   "out": {
+    "but": "politesse",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "bonjour"
+   }
+  },
+  {
+   "q": "Hi, good morning",
+   "out": {
+    "but": "politesse",
+    "langue": "en",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "bonjour"
+   }
+  },
+  {
+   "q": "يعطيك الصحة، بارك الله فيك",
+   "out": {
+    "but": "politesse",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "merci"
+   }
+  },
+  {
+   "q": "Merci beaucoup, bonne journée",
+   "out": {
+    "but": "politesse",
+    "langue": "fr",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "merci au revoir"
+   }
+  },
+  {
+   "q": "chnowa el chourout ?",
+   "out": {
+    "but": "imprecis",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "conditions d'admission"
+   }
+  },
+  {
+   "q": "قداش المعاليم ؟",
+   "out": {
+    "but": "imprecis",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "frais"
+   }
+  },
+  {
+   "q": "w el prix ?",
+   "out": {
+    "but": "imprecis",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "prix"
+   }
+  },
+  {
+   "q": "Combien d'années ?",
+   "out": {
+    "but": "imprecis",
+    "langue": "fr",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "durée"
+   }
+  },
+  {
+   "q": "w les débouchés ?",
+   "out": {
+    "but": "debouches",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Audit Interne",
+      "role": "cible"
+     }
+    ],
+    "suite": true,
+    "fr": "débouchés mastère audit interne"
+   },
+   "ctx": "utilisateur : parlez-moi du mastère audit interne"
+  },
+  {
+   "q": "و المعاليم متاعها ؟",
+   "out": {
+    "but": "frais",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Big Data",
+      "role": "cible"
+     }
+    ],
+    "suite": true,
+    "fr": "frais licence big data"
+   },
+   "ctx": "utilisateur : شنوة نقراو في ليسانس البيغ داتا ؟"
+  },
+  {
+   "q": "and for civil engineering?",
+   "out": {
+    "but": "frais",
+    "langue": "en",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Génie Civil",
+      "role": "cible"
+     }
+    ],
+    "suite": true,
+    "fr": "frais génie civil"
+   },
+   "ctx": "utilisateur : How much is the industrial engineering program?"
+  },
+  {
+   "q": "w bennesba lel comptabilite ?",
+   "out": {
+    "but": "debouches",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Comptabilité",
+      "role": "cible"
+     }
+    ],
+    "suite": true,
+    "fr": "débouchés licence comptabilité"
+   },
+   "ctx": "utilisateur : chnia el khedma ba3d licence finance ?"
+  },
+  {
+   "q": "et c'est combien ?",
+   "out": {
+    "but": "frais",
+    "langue": "fr",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Licence Génie Logiciel",
+      "role": "cible"
+     }
+    ],
+    "suite": true,
+    "fr": "frais licence génie logiciel"
+   },
+   "ctx": "utilisateur : présentez-moi la licence génie logiciel"
+  },
+  {
+   "q": "Est-ce qu'il y a un parking pour les étudiants ?",
+   "out": {
+    "but": "autre",
+    "langue": "fr",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "parking étudiants"
+   }
+  },
+  {
+   "q": "famma transport lel etudiants mel centre ville ?",
+   "out": {
+    "but": "autre",
+    "langue": "arabizi",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "transport étudiants"
+   }
+  },
+  {
+   "q": "فما نوادي للطلبة في ISB ؟",
+   "out": {
+    "but": "autre",
+    "langue": "ar_tn",
+    "etab": "ISB",
+    "form": [],
+    "suite": false,
+    "fr": "clubs étudiants ISB"
+   }
+  },
+  {
+   "q": "Is there a gym for students?",
+   "out": {
+    "but": "autre",
+    "langue": "en",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "salle de sport étudiants"
+   }
+  },
+  {
+   "q": "بقداش المعاليم متاع الماستير المهني في المحاسبة ؟",
+   "out": {
+    "but": "frais",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [
+     {
+      "nom": "Mastère Comptabilité",
+      "role": "cible"
+     }
+    ],
+    "suite": false,
+    "fr": "frais mastère comptabilité"
+   }
+  },
+  {
+   "q": "عندكم إعانة اجتماعية للطلبة اللي حالتهم صعيبة ؟",
+   "out": {
+    "but": "bourse",
+    "langue": "ar_tn",
+    "etab": "-",
+    "form": [],
+    "suite": false,
+    "fr": "aide sociale bourse étudiants"
+   }
+  }
+ ]
+}

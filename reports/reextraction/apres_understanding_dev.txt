@@ -1,0 +1,19 @@
+=== 21:51:02 python -X utf8 scripts/understanding_benchmark.py --system qwen --dataset dev --json reports/reextraction/apres_understanding_dev.json
+system           qwen
+dataset          dev
+cases            60
+intention        58/60 (97%)
+langue           58/60 (97%)
+formations       25/26 (96%)
+parcours         3/3 (100%)
+etablissement    11/11 (100%)
+entites_exactes  55/60 (92%)
+json_valide      60/60 (100%)
+secours_regles   0/60
+nlu_p50_ms       3365
+nlu_p95_ms       4604
+hit@1            0.909
+hit@3            0.909
+MRR              0.909
+latence_p50_ms   3921
+latence_p95_ms   5715

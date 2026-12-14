@@ -48,6 +48,9 @@ services:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     container_name: smartcampus_frontend
     restart: unless-stopped
+    environment:
+      # Rendu côté serveur : l'API est jointe par le réseau Docker (localhost = ce conteneur)
+      - API_INTERNAL_URL=http://backend:8000
     ports:
       - "3000:3000"
     depends_on:
@@ -68,7 +71,7 @@ services:
 
   # Base PostgreSQL fournie, pour une installation neuve uniquement (profil « db ») — volume nommé persistant.
   db:
-    image: postgres:16
+    image: pgvector/pgvector:pg16  # PostgreSQL 16 + extension pgvector (RAG dense)
     profiles: ["db"]
     container_name: smartcampus_db
     restart: unless-stopped

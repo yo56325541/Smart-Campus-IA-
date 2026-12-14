@@ -299,6 +299,30 @@ def is_greeting(text: str) -> bool:
     return bool(_GREETING.search(norm)) and len(norm.split()) <= 4
 
 
+def topical(text: str, strict: bool = False) -> bool:
+    """Le message parle d'une formation ou exprime un projet (et n'est pas qu'une réponse à l'entretien).
+    strict : seulement un projet explicite (parcours terminé + formation visée, cycle ingénieur souhaité) ou une
+    question sur une formation — « n7eb informatique » reste une réponse sur les matières préférées."""
+    from .services_llm import nlu_index
+    a = nlu.analyze(text, nlu_index(), [])
+    norm = nlu.normalize(text)
+    explicit = bool(a.wanted and a.completed) or bool(nlu._DESIRE.search(norm) and nlu._ENGINEERING_GENERIC.search(norm))
+    if strict:
+        return explicit or bool(a.anchors and a.intents)
+    return explicit or bool(a.wanted or a.completed or (a.anchors and (a.intents or nlu._DESIRE.search(norm))))
+
+
+def post_bac_studies(text: str) -> bool:
+    """Études après le bac citées (prépa, licence, cycle ingénieur, master terminés ou en cours)."""
+    from .rag_pipeline import _CURRENT
+    from .services_llm import nlu_index
+    norm = nlu.normalize(text)
+    if not (nlu._COMPLETED.search(norm) or _CURRENT.search(norm)):
+        return False
+    return any(not d.startswith(("frais-", "bourses-", "procedure-", "criteres-", "admission-"))
+               for d in nlu_index().find_anchors(norm))
+
+
 def wants_recommendations(text: str) -> bool:
     return bool(_RECO_REQUEST.search(nlu.normalize(text)))
 
@@ -404,6 +428,10 @@ def _extract(text: str, step: str, prof: AcademicProfile, st: Dict[str, Any]) ->
         value = parse_bac_type(norm)
         if value or skip:
             take("bac_type", value)
+        elif post_bac_studies(text):
+            # « ena kamalt prepa », « je suis en licence » : le bac est forcément obtenu ; le parcours est gardé
+            take("bac_type", "Bac — obtenu")
+            take("previous_studies", raw)
     elif step == "bac_section":
         value = parse_section(norm)
         if value or skip:
@@ -837,6 +865,8 @@ def describe_profile(text: str) -> Optional[Tuple[Optional[str], Dict[str, List[
     a = nlu.analyze(text, nlu_index(), [])
     if a.intents or a.wanted:  # frais, admission, modules… d'une formation précise : réponse normale (RAG)
         return None
+    if nlu._ENGINEERING_GENERIC.search(norm):  # « bac math, najem nod5el ingenieur ? » : question d'accès (RAG)
+        return None
     return section, interests
 
 
@@ -923,7 +953,13 @@ def handle_message(db: Session, user: User, text: str) -> Turn:
             if not todo:
                 return Turn(reply=f"{ACK.get(lang, ACK['fr'])}\n\n" + _complete(db, prof, st, lang))
             st["asked"] = todo[0]
+            if topical(text, strict=True):  # réponse + demande (« kamalt prepa w n7eb cycle ingenieur ») : on répond aussi
+                return Turn(suffix=REMINDER.get(lang, REMINDER["fr"]).format(q=question_text(todo[0], lang, prof)))
             return Turn(reply=f"{ACK.get(lang, ACK['fr'])}\n\n**{question_text(todo[0], lang, prof)}**")
+        if topical(text):
+            # Vraie question ou projet (« n7eb na3mil cycle ingenieur ») : le modèle y répond, la question
+            # d'orientation en attente est rappelée à la suite (au lieu de « je n'ai pas compris »)
+            return Turn(suffix=REMINDER.get(lang, REMINDER["fr"]).format(q=question_text(asked, lang, prof)))
         if wants_recommendations(text):
             n = len(todo)
             return Turn(reply=INCOMPLETE_FOR_RECO.get(lang, INCOMPLETE_FOR_RECO["fr"]).format(n=n)
@@ -1008,7 +1044,7 @@ def immediate_events(text: str) -> Iterator[Dict[str, Any]]:
     return iter([{"type": "token", "content": text},
                  {"type": "done", "response": text, "model": ORIENTATION_MODEL_LABEL, "latency_ms": 0.0,
                   "ttft_ms": None, "fallback_used": False,
-                  "sources_cited": re.findall(r"\[([a-z0-9-]+)\]", text)}])
+                  "sources_cited": re.findall(r"\[([a-z0-9-]+)\]", text), "sources": []}])
 
 
 def transform_events(events: Iterator[Dict[str, Any]], transform) -> Iterator[Dict[str, Any]]:

@@ -1,0 +1,419 @@
+{
+ "description": "Jeu de DÉVELOPPEMENT ciblé (12/12/2026) : paraphrases sans nom de formation, passage licence → cycle ingénieur, bourses en arabe, politesse. Écrit à partir des fiches, sans lire ni recouper les 39 questions finales, data/eval_dev_nlu_v2.json, data/eval_dev_understanding.json et la banque d'exemples. 'expected' : documents attendus (l'un suffit pour hit@3). 'acceptable' : formations qu'il est juste d'identifier comme cibles (paraphrase sans nom de formation ; documents d'admission en cycle ingénieur quand aucune spécialité n'est écrite).",
+ "cases": [
+  {
+   "id": "t01",
+   "q": "Je veux apprendre à protéger les réseaux contre les pirates informatiques",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-reseaux-cybersecurite-iit"
+   ],
+   "acceptable": [
+    "licence-reseaux-cybersecurite-iit"
+   ]
+  },
+  {
+   "id": "t02",
+   "q": "Quelle formation pour recruter et gérer le personnel d'une entreprise ?",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-ressources-humaines-isb"
+   ],
+   "acceptable": [
+    "licence-ressources-humaines-isb"
+   ]
+  },
+  {
+   "id": "t03",
+   "q": "J'aimerais concevoir des ponts et des barrages",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "ingenierie-genie-civil-iit"
+   ],
+   "acceptable": [
+    "ingenierie-genie-civil-iit"
+   ]
+  },
+  {
+   "id": "t04",
+   "q": "Je rêve de fabriquer des robots intelligents",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-mecatronique-iit",
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "acceptable": [
+    "licence-mecatronique-iit",
+    "ingenierie-genie-mecanique-iit"
+   ]
+  },
+  {
+   "id": "t05",
+   "q": "Je voudrais analyser de grandes masses de données",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-big-data-iit",
+    "licence-business-intelligence-isb"
+   ],
+   "acceptable": [
+    "licence-big-data-iit",
+    "licence-business-intelligence-isb"
+   ]
+  },
+  {
+   "id": "t06",
+   "q": "Un métier dans la gestion des entrepôts et des stocks, c'est possible chez vous ?",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-logistique-production-isb",
+    "licence-transport-logistique-isb"
+   ],
+   "acceptable": [
+    "licence-logistique-production-isb",
+    "licence-transport-logistique-isb"
+   ]
+  },
+  {
+   "id": "t07",
+   "q": "n7eb nwalli expert fel securite informatique",
+   "lang": "arabizi",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-reseaux-cybersecurite-iit"
+   ],
+   "acceptable": [
+    "licence-reseaux-cybersecurite-iit"
+   ]
+  },
+  {
+   "id": "t08",
+   "q": "n7eb nekhdem fel recrutement w gestion du personnel",
+   "lang": "arabizi",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-ressources-humaines-isb"
+   ],
+   "acceptable": [
+    "licence-ressources-humaines-isb"
+   ]
+  },
+  {
+   "id": "t09",
+   "q": "نحب نصمم برامج و تطبيقات للتليفون",
+   "lang": "ar_tn",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-genie-logiciel-iit"
+   ],
+   "acceptable": [
+    "licence-genie-logiciel-iit"
+   ]
+  },
+  {
+   "id": "t10",
+   "q": "I want to work on solar panels and wind turbines",
+   "lang": "en",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-seier-iit"
+   ],
+   "acceptable": [
+    "licence-seier-iit"
+   ]
+  },
+  {
+   "id": "t11",
+   "q": "Je veux devenir avocat d'affaires",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "licence-droit-des-affaires-isb",
+    "mastere-droit-affaires-co-construit-isb"
+   ],
+   "acceptable": [
+    "licence-droit-des-affaires-isb",
+    "mastere-droit-affaires-co-construit-isb"
+   ]
+  },
+  {
+   "id": "t12",
+   "q": "Une formation pour vérifier les comptes des sociétés ?",
+   "lang": "fr",
+   "intent": "orientation",
+   "cat": "paraphrase",
+   "expected": [
+    "mastere-audit-interne-isb",
+    "licence-comptabilite-isb",
+    "mastere-comptabilite-isb"
+   ],
+   "acceptable": [
+    "mastere-audit-interne-isb",
+    "licence-comptabilite-isb",
+    "mastere-comptabilite-isb"
+   ]
+  },
+  {
+   "id": "t13",
+   "q": "J'ai une licence en informatique, est-ce que je peux entrer en cycle ingénieur ?",
+   "lang": "fr",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit",
+    "ingenierie-genie-informatique-iit"
+   ],
+   "completed": [
+    "licence-informatique-presentation-generale-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit",
+    "ingenierie-genie-informatique-iit"
+   ]
+  },
+  {
+   "id": "t14",
+   "q": "Après ma licence mécatronique, comment accéder au génie mécanique ?",
+   "lang": "fr",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit",
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "programmes": [
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "completed": [
+    "licence-mecatronique-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit",
+    "ingenierie-genie-mecanique-iit"
+   ]
+  },
+  {
+   "id": "t15",
+   "q": "Titulaire d'une licence SEIER, quelles écoles d'ingénieur me sont ouvertes ?",
+   "lang": "fr",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "completed": [
+    "licence-seier-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ]
+  },
+  {
+   "id": "t16",
+   "q": "5lest licence big data, kifeh nod5el cycle ingenieur ?",
+   "lang": "arabizi",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "completed": [
+    "licence-big-data-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ]
+  },
+  {
+   "id": "t17",
+   "q": "كملت ليسانس في الإعلامية، نجم نقرا هندسة ؟",
+   "lang": "ar_tn",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "completed": [
+    "licence-informatique-presentation-generale-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ]
+  },
+  {
+   "id": "t18",
+   "q": "I have a bachelor in embedded systems, can I join the engineering cycle?",
+   "lang": "en",
+   "intent": "parcours",
+   "cat": "licence_ingenieur",
+   "expected": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ],
+   "completed": [
+    "licence-systemes-embarques-iot-iit"
+   ],
+   "acceptable": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "procedure-admission-ingenierie-iit"
+   ]
+  },
+  {
+   "id": "t19",
+   "q": "شنوة المنح اللي تعطيها IIT ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "cat": "bourse_ar",
+   "expected": [
+    "bourses-iit"
+   ],
+   "inst": "IIT"
+  },
+  {
+   "id": "t20",
+   "q": "كيفاش نتحصل على منحة تفوق ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "cat": "bourse_ar",
+   "expected": [
+    "bourses-iit"
+   ]
+  },
+  {
+   "id": "t21",
+   "q": "فما تخفيض في المعاليم للطلبة المتفوقين ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "cat": "bourse_ar",
+   "expected": [
+    "bourses-iit"
+   ]
+  },
+  {
+   "id": "t22",
+   "q": "نجم نتحصل على منحة كان معدلي باهي ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "cat": "bourse_ar",
+   "expected": [
+    "bourses-iit"
+   ]
+  },
+  {
+   "id": "t23",
+   "q": "الطلبة اللي ظروفهم صعيبة عندهم إعانة ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "cat": "bourse_ar",
+   "expected": [
+    "bourses-iit"
+   ]
+  },
+  {
+   "id": "t24",
+   "q": "صباح النور",
+   "lang": "ar_tn",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t25",
+   "q": "مرحبا بيك",
+   "lang": "ar_tn",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t26",
+   "q": "شكرا برشا على المعلومات",
+   "lang": "ar_tn",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t27",
+   "q": "بالسلامة، نهارك زين",
+   "lang": "ar_tn",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t28",
+   "q": "ahla w sahla",
+   "lang": "arabizi",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t29",
+   "q": "y3aychek, merci",
+   "lang": "arabizi",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t30",
+   "q": "Bonjour, comment allez-vous ?",
+   "lang": "fr",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t31",
+   "q": "Good evening!",
+   "lang": "en",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t32",
+   "q": "Merci, au revoir",
+   "lang": "fr",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  },
+  {
+   "id": "t33",
+   "q": "ok behi",
+   "lang": "arabizi",
+   "intent": "politesse",
+   "cat": "politesse",
+   "expected": []
+  }
+ ]
+}

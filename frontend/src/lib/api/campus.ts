@@ -42,8 +42,13 @@ import type {
   UserOut,
 } from "@/lib/types";
 
+// Navigateur : NEXT_PUBLIC_API_URL. Rendu serveur (conteneur Docker) : API_INTERNAL_URL si définie, car
+// « localhost » y désigne le conteneur du frontend et non l'API.
+const PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+  typeof window === "undefined"
+    ? (process.env.API_INTERNAL_URL ?? PUBLIC_API_URL)
+    : PUBLIC_API_URL;
 
 export class CampusApiError extends Error {
   constructor(

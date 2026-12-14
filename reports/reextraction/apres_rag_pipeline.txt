@@ -1,0 +1,17 @@
+=== 21:45:09 python -X utf8 scripts/rag_pipeline_benchmark.py --json reports/reextraction/apres_rag_pipeline.json
+Embeddings : ollama:qwen3-embedding:0.6b (pgvector) — 77 questions — NLU LLM : auto
+
+mesure                       graph
+hit@1                         0.88
+hit@3                         0.88
+MRR                           0.88
+hard_hit@1                   0.839
+hard_MRR                     0.839
+wrong_first_doc                  1
+clarify_accuracy             0.987
+completed_detected             6/8
+llm_nlu_calls                   77
+latency_ms_mean            4426.08
+latency_ms_p95             5938.18
+
+Rapport : reports/reextraction/apres_rag_pipeline.json

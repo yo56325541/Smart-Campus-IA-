@@ -1,0 +1,20 @@
+{
+ "description": "Disciplines souvent demandées qui ne figurent dans AUCUNE fiche officielle de l'IIT ou de l'ISB (liste des formations réellement proposées = fiches « programme » du corpus). Une question qui nomme l'une d'elles, sans nommer de formation existante, reçoit « formation non proposée par l'IIT ni par l'ISB » puis les formations proches qui existent (recherche sémantique). Une formation demandée qui n'est ni dans les fiches ni dans cette liste n'est PAS déclarée hors offre : l'agent demande une précision. Chaque discipline : nom affiché (fr) et termes (français, anglais, derja en graphie arabe, Arabizi).",
+ "disciplines": [
+  {"nom": "médecine", "termes": ["medecine", "medicine", "medical school", "medecin", "doctor", "tabib", "toubib", "tib", "طب", "طبيب"]},
+  {"nom": "médecine dentaire", "termes": ["dentaire", "dentiste", "dentistry", "dentist", "طب الاسنان", "اسنان", "سنان"]},
+  {"nom": "pharmacie", "termes": ["pharmacie", "pharmacien", "pharmacy", "pharmacist", "saydala", "صيدله", "صيدلي"]},
+  {"nom": "soins infirmiers", "termes": ["infirmier", "infirmiere", "infirmiers", "soins infirmiers", "paramedical", "nursing", "nurse", "tamridh", "tamrid", "fermli", "تمريض", "ممرض", "شبه طبي"]},
+  {"nom": "kinésithérapie", "termes": ["kine", "kinesitherapie", "physiotherapie", "physiotherapy", "علاج طبيعي"]},
+  {"nom": "sage-femme", "termes": ["sage femme", "midwife", "قابله"]},
+  {"nom": "médecine vétérinaire", "termes": ["veterinaire", "veterinary", "vet", "baytari", "بيطري", "بيطره"]},
+  {"nom": "pilotage / aviation", "termes": ["pilote", "pilotes", "pilot", "aviation", "pilote de ligne", "tayar", "طيار", "طيران"]},
+  {"nom": "psychologie", "termes": ["psychologie", "psychologue", "psychology", "علم النفس"]},
+  {"nom": "journalisme", "termes": ["journalisme", "journaliste", "journalism", "sahafa", "صحافه", "صحفي"]},
+  {"nom": "sport (STAPS)", "termes": ["staps", "education physique", "riadha", "رياضه"]},
+  {"nom": "beaux-arts / musique", "termes": ["beaux arts", "musique", "music", "fine arts", "فنون جميله", "موسيقى"]},
+  {"nom": "agronomie", "termes": ["agronomie", "agronome", "agronomy", "agriculture", "فلاحه", "زراعه"]},
+  {"nom": "biologie", "termes": ["biologie", "biology", "بيولوجيا"]},
+  {"nom": "traduction / langues", "termes": ["traduction", "traducteur", "translation", "ترجمه"]}
+ ]
+}

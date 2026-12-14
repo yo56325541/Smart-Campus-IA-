@@ -1,0 +1,54 @@
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (22s) 
+[OK ] f02 (20s) 
+[OK ] f03 (17s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (23s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f05 (20s) 
+[OK ] f06 (13s) 
+[OK ] f07 (11s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (14s) 
+[OK ] f09 (19s) 
+[OK ] f10 (19s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (20s) 
+[OK ] du1 (12s) 
+[OK ] du2 (15s) 
+[OK ] du3 (14s) 
+[OK ] du4 (12s) 
+[OK ] p01 (17s) 
+[KO ] p02 (18s) valeurs manquantes ['MP']
+[OK ] p03 (14s) 
+[OK ] p04 (16s) 
+[OK ] p05 (15s) 
+[OK ] b01 (16s) 
+[OK ] b02 (15s) 
+[OK ] b03 (15s) 
+[OK ] n01 (17s) 
+[OK ] n02 (12s) 
+[OK ] n03 (15s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (4s) 
+[KO ] n06 (18s) pas de refus explicite
+[OK ] o01 (26s) 
+[OK ] o02 (21s) 
+Documents cités sans avoir été fournis : ['cycle-preparatoire-iit', 'licence-seier-iit', 'licence-mecatronique-iit', 'licence-informatique-presentation-generale-iit', 'licence-reseaux-cybersecurite-iit', 'licence-systemes-embarques-iot-iit', 'licence-big-data-iit', 'licence-genie-logiciel-iit', 'ingenierie-genie-informatique-iit', 'ingenierie-genie-procedes-iit', 'ingenierie-genie-industriel-iit', 'ingenierie-genie-mecanique-iit', 'ingenierie-genie-civil-iit', 'architecture-iit', 'mastere-industrie-4-0-iit', 'licence-business-administration-isb', 'licence-business-intelligence-isb', 'licence-management-isb', 'licence-comptabilite-isb', 'licence-finance-isb', 'licence-logistique-production-isb']
+[OK ] o03 (32s) 
+[OK ] h01 (13s) 
+[OK ] h02 (14s) 
+[OK ] h03 (14s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+[OK ] h04 (22s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (20s) 
+
+Total : 34/37
+par kind  : absent 6/6, oos 3/3, refuse 4/6, value 21/22
+par fact  : - 7/9, debouches 3/3, duree 4/4, frais 16/16, prerequis 4/5
+par lang  : arabizi 11/11, en 4/4, fr 11/12, mixte 2/3, tn 6/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 15.6 s, max 32.3 s

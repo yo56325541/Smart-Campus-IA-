@@ -2,7 +2,7 @@ import re
 import uuid
 from datetime import datetime
 from decimal import Decimal
-from typing import Any, ClassVar, Dict, Generic, List, Optional, TypeVar
+from typing import Any, ClassVar, Dict, Generic, List, Literal, Optional, TypeVar
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
@@ -131,9 +131,23 @@ class MessageOut(ORM):
     created_at: datetime
 
 
+class SourceRef(BaseModel):
+    """Document officiel transmis au modèle pour produire la réponse."""
+    document_id: str
+    title: str
+    institution: Optional[str] = None
+    source_url: Optional[str] = None
+    verification_status: Optional[str] = None   # « verifie » / « non_verifie » (corpus)
+    similarity: Optional[float] = None           # similarité cosinus du meilleur extrait (pgvector)
+    cited: bool = False                          # identifiant repris dans le texte de la réponse
+
+
 class ChatResponse(BaseModel):
     user_message: MessageOut
     assistant_message: MessageOut
+    sources: List[SourceRef] = Field(default_factory=list)
+    # « escalate_human » : aucune information fiable dans les documents officiels, conseiller proposé
+    next_action: Optional[str] = None
 
 
 class LinkOut(BaseModel):
@@ -509,6 +523,9 @@ class EquivalenceOut(ORM):
     decision_notes: str
     reviewed_by: Optional[uuid.UUID]
     pre_analysis: Optional[Dict[str, Any]] = None
+    etat: str = "a_examiner"                                  # a_examiner | valide | refuse (tâche 12)
+    transcript_id: Optional[uuid.UUID] = None
+    subject_report: Optional[Dict[str, Any]] = None
     created_at: datetime
     updated_at: datetime
 
@@ -583,6 +600,8 @@ class LLMQueryResponse(BaseModel):
     latency_ms: float
     fallback_used: bool = False
     sources_cited: List[str] = Field(default_factory=list)
+    sources: List[SourceRef] = Field(default_factory=list)
+    next_action: Optional[str] = None
     status: str = "success"
 
 
@@ -867,3 +886,126 @@ class StatusHistoryOut(ORM):
     changed_by: Optional[uuid.UUID]
     comment: str
     created_at: datetime
+
+
+# ---------- Agent : outils et sources autorisés, décisions, validations humaines (tâches 8 et 9) ----------
+AgentMode = Literal["visiteur", "etudiant"]
+SourceKind = Literal["document", "institution", "doc_type", "verification_status"]
+
+
+class AgentToolOut(BaseModel):
+    name: str
+    label: str
+    enabled: bool
+    allowed_modes: List[str]
+    available_modes: List[str]
+    requires_validation: bool
+    description: str
+    configured: bool
+
+
+class AgentToolUpdate(BaseModel):
+    enabled: Optional[bool] = None
+    allowed_modes: Optional[List[AgentMode]] = None
+    requires_validation: Optional[bool] = None
+    description: Optional[str] = Field(default=None, max_length=1000)
+
+
+class AgentSourceIn(BaseModel):
+    kind: SourceKind
+    value: str = Field(min_length=1, max_length=150)
+    enabled: bool = True
+    note: str = Field(default="", max_length=1000)
+
+
+class AgentSourceUpdate(BaseModel):
+    enabled: Optional[bool] = None
+    note: Optional[str] = Field(default=None, max_length=1000)
+
+
+class AgentSourceOut(ORM):
+    id: uuid.UUID
+    kind: str
+    value: str
+    enabled: bool
+    note: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class AgentEffectiveSourceOut(BaseModel):
+    slug: str
+    title: str
+    institution: str
+    doc_type: str
+    verification_status: str
+    is_published: bool
+    allowed: bool
+
+
+class AgentDecisionOut(ORM):
+    id: uuid.UUID
+    conversation_id: uuid.UUID
+    message: str
+    tool: str
+    decided_by: str
+    confidence: Optional[float] = None
+    reason: str
+    error: Optional[str] = None
+    trace: Optional[List[str]] = None
+    created_at: datetime
+
+
+class AgentReviewOut(ORM):
+    id: uuid.UUID
+    conversation_id: Optional[uuid.UUID] = None
+    user_id: Optional[uuid.UUID] = None
+    question: str
+    tool: str
+    reason: str
+    status: str
+    response: str
+    created_at: datetime
+    reviewed_at: Optional[datetime] = None
+
+
+class AgentReviewUpdate(BaseModel):
+    status: Literal["valide", "refuse"]
+    response: str = Field(default="", max_length=4000)
+
+
+# ---------- Tâches 10-12 : relevés de notes et comparaison matière par matière ----------
+class TranscriptSubjectIn(BaseModel):
+    name: str = Field(min_length=2, max_length=200)
+    grade: Optional[float] = Field(default=None, ge=0, le=20)
+    credits: Optional[float] = Field(default=None, ge=0, le=60)
+    hours: Optional[float] = Field(default=None, ge=0, le=600)
+    semester: Optional[str] = Field(default=None, max_length=20)
+
+
+class TranscriptCorrectionIn(BaseModel):
+    subjects: List[TranscriptSubjectIn] = Field(min_length=1, max_length=80)
+
+
+class TranscriptOut(ORM):
+    id: uuid.UUID
+    document_id: uuid.UUID
+    user_id: uuid.UUID
+    status: str
+    method: str
+    text_status: str
+    message: str
+    subjects: List[Dict[str, Any]] = Field(default_factory=list)
+    extracted_subjects: Optional[List[Dict[str, Any]]] = None
+    document_version: int
+    created_at: datetime
+    updated_at: datetime
+
+    @field_validator("subjects", mode="before")
+    @classmethod
+    def _none_list(cls, v):
+        return v or []
+
+
+class SubjectAnalysisIn(BaseModel):
+    transcript_id: uuid.UUID

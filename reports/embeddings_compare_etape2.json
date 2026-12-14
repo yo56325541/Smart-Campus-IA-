@@ -1,0 +1,501 @@
+{
+ "extraits": 42,
+ "questions": 44,
+ "poids_local_hybride": 0.35,
+ "modeles": {
+  "local-hashing (seul)": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.05,
+     "mrr": 0.097,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.722,
+     "mrr": 0.675,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 0.938,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.806,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.231,
+    "moy_sans": 0.142,
+    "min_avec": 0.053,
+    "max_sans": 0.264,
+    "auc": 0.74,
+    "seuil": 0.185,
+    "precision_equilibree": 0.743
+   },
+   "dimension": 512
+  },
+  "nomic-embed-text": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.1,
+     "mrr": 0.102,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.75,
+     "mrr": 0.695,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.649,
+    "moy_sans": 0.606,
+    "min_avec": 0.504,
+    "max_sans": 0.679,
+    "auc": 0.642,
+    "seuil": 0.645,
+    "precision_equilibree": 0.729
+   },
+   "dimension": 768,
+   "latence_requete_ms": 58,
+   "memoire": "372 Mo (VRAM 0 Mo)",
+   "indexation_s": 4.7
+  },
+  "hybride local+nomic-embed-text": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.1,
+     "mrr": 0.092,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.75,
+     "mrr": 0.734,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.492,
+    "moy_sans": 0.416,
+    "min_avec": 0.335,
+    "max_sans": 0.51,
+    "auc": 0.726,
+    "seuil": 0.465,
+    "precision_equilibree": 0.771
+   }
+  },
+  "bge-m3": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.75,
+     "mrr": 0.783,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.917,
+     "mrr": 0.884,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 0.938,
+     "mrr": 0.812,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 0.938,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.539,
+    "moy_sans": 0.435,
+    "min_avec": 0.341,
+    "max_sans": 0.482,
+    "auc": 0.882,
+    "seuil": 0.482,
+    "precision_equilibree": 0.903
+   },
+   "dimension": 1024,
+   "latence_requete_ms": 73,
+   "memoire": "1187 Mo (VRAM 0 Mo)",
+   "indexation_s": 15.0
+  },
+  "hybride local+bge-m3": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.75,
+     "mrr": 0.755,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.917,
+     "mrr": 0.918,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 0.938,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.419,
+    "moy_sans": 0.311,
+    "min_avec": 0.285,
+    "max_sans": 0.406,
+    "auc": 0.906,
+    "seuil": 0.334,
+    "precision_equilibree": 0.882
+   }
+  },
+  "qwen3-embedding:0.6b": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.95,
+     "mrr": 0.9,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.986,
+     "mrr": 0.926,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.889,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.577,
+    "moy_sans": 0.411,
+    "min_avec": 0.278,
+    "max_sans": 0.474,
+    "auc": 0.899,
+    "seuil": 0.491,
+    "precision_equilibree": 0.889
+   },
+   "dimension": 1024,
+   "latence_requete_ms": 225,
+   "memoire": "1181 Mo (VRAM 0 Mo)",
+   "indexation_s": 22.6
+  },
+  "hybride local+qwen3-embedding:0.6b": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.9,
+     "mrr": 0.75,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.972,
+     "mrr": 0.917,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.445,
+    "moy_sans": 0.294,
+    "min_avec": 0.182,
+    "max_sans": 0.401,
+    "auc": 0.889,
+    "seuil": 0.337,
+    "precision_equilibree": 0.882
+   }
+  },
+  "nomic-embed-text-v2-moe": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.85,
+     "mrr": 0.756,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.958,
+     "mrr": 0.895,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.889,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.418,
+    "moy_sans": 0.279,
+    "min_avec": 0.204,
+    "max_sans": 0.404,
+    "auc": 0.84,
+    "seuil": 0.322,
+    "precision_equilibree": 0.826
+   },
+   "dimension": 768,
+   "latence_requete_ms": 86,
+   "memoire": "931 Mo (VRAM 0 Mo)",
+   "indexation_s": 9.3
+  },
+  "hybride local+nomic-embed-text-v2-moe": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.8,
+     "mrr": 0.689,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.944,
+     "mrr": 0.9,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.34,
+    "moy_sans": 0.204,
+    "min_avec": 0.159,
+    "max_sans": 0.355,
+    "auc": 0.865,
+    "seuil": 0.213,
+    "precision_equilibree": 0.854
+   }
+  },
+  "hf:intfloat/multilingual-e5-large-instruct": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.95,
+     "mrr": 0.858,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.986,
+     "mrr": 0.919,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 1.0,
+     "mrr": 0.875,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 0.938,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.854,
+    "moy_sans": 0.796,
+    "min_avec": 0.772,
+    "max_sans": 0.844,
+    "auc": 0.858,
+    "seuil": 0.811,
+    "precision_equilibree": 0.826
+   },
+   "dimension": 1024,
+   "latence_requete_ms": 1059,
+   "memoire": "840 Mo (RAM, CPU)",
+   "indexation_s": 179.3
+  },
+  "hybride local+hf:intfloat/multilingual-e5-large-instruct": {
+   "par_langue": {
+    "tn": {
+     "recall@5": 0.75,
+     "mrr": 0.45,
+     "n": 10
+    },
+    "tout": {
+     "recall@5": 0.917,
+     "mrr": 0.819,
+     "n": 36
+    },
+    "arabizi": {
+     "recall@5": 0.938,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "fr": {
+     "recall@5": 1.0,
+     "mrr": 0.938,
+     "n": 8
+    },
+    "en": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 4
+    },
+    "mixte": {
+     "recall@5": 1.0,
+     "mrr": 0.917,
+     "n": 6
+    }
+   },
+   "separation": {
+    "moy_avec": 0.628,
+    "moy_sans": 0.557,
+    "min_avec": 0.513,
+    "max_sans": 0.617,
+    "auc": 0.792,
+    "seuil": 0.582,
+    "precision_equilibree": 0.799
+   }
+  }
+ }
+}

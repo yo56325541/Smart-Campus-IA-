@@ -1,0 +1,82 @@
+ Image backend-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 479B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 259B done
+#4 DONE 0.0s
+
+#5 [ 1/13] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 147.49kB 0.0s done
+#6 DONE 0.0s
+
+#7 [ 4/13] COPY requirements.txt .
+#7 CACHED
+
+#8 [ 2/13] WORKDIR /app
+#8 CACHED
+
+#9 [ 3/13] RUN apt-get update && apt-get install -y --no-install-recommends     curl     gcc     libpq-dev     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [ 5/13] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [ 6/13] COPY app/ ./app/
+#11 DONE 0.1s
+
+#12 [ 7/13] COPY alembic/ ./alembic/
+#12 DONE 0.0s
+
+#13 [ 8/13] COPY alembic.ini .
+#13 DONE 0.0s
+
+#14 [ 9/13] COPY db/ ./db/
+#14 DONE 0.0s
+
+#15 [10/13] COPY data/ ./data/
+#15 DONE 0.1s
+
+#16 [11/13] COPY scripts/ ./scripts/
+#16 DONE 0.0s
+
+#17 [12/13] COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+#17 DONE 0.0s
+
+#18 [13/13] RUN useradd -m -u 1000 appuser     && mkdir -p /app/storage     && sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh     && chmod +x /usr/local/bin/docker-entrypoint.sh     && chown -R appuser:appuser /app
+#18 DONE 1.3s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.3s done
+#19 exporting manifest sha256:1522f870052b972a108f0407818c15aea34d9ed12fd62bef7b0ec7eee86aa190 0.0s done
+#19 exporting config sha256:5bde4f534ca5e3abd817b11e263bb50a526a3fce57ddbab69f615c3e1013c6a2 0.0s done
+#19 exporting attestation manifest sha256:85d2b82e060dd1e1f5ea361b466068031435952fe3c4f931b4284766779f2a66 0.0s done
+#19 exporting manifest list sha256:56ef12ae6e954693a032231edcc41c6f48212322ee8a34d701ffc81b64826bf6 0.0s done
+#19 naming to docker.io/library/backend-backend:latest done
+#19 unpacking to docker.io/library/backend-backend:latest
+#19 unpacking to docker.io/library/backend-backend:latest 0.2s done
+#19 DONE 0.6s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image backend-backend Built 
+ Container smartcampus_redis Running 
+ Container smartcampus_backend Recreate 
+ Container smartcampus_backend Recreated 
+ Container smartcampus_redis Waiting 
+ Container smartcampus_redis Healthy 
+ Container smartcampus_backend Starting 
+ Container smartcampus_backend Started 

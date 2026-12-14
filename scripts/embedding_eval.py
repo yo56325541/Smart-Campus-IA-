@@ -100,15 +100,12 @@ def methods(selected: List[str]) -> Dict[str, tuple]:
     if "ollama" in selected:
         o = embeddings.OllamaEmbedder()
         out[o.name] = (o.embed_documents, o.embed_queries)
-    if "hybrid" in selected:
-        h = embeddings.HybridEmbedder()
-        out[h.name] = (h.embed_documents, h.embed_queries)
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--methods", default="local,ollama,hybrid")
+    ap.add_argument("--methods", default="local,ollama")
     ap.add_argument("--json", default=None)
     args = ap.parse_args()
     cases = json.load(open(EVAL, encoding="utf-8"))
@@ -120,9 +117,6 @@ def main() -> None:
             results.append(score(name, ranks, cases, t_docs, t_q, n_chunks))
         except Exception as exc:  # modèle absent, Ollama arrêté…
             results.append({"methode": name, "erreur": str(exc)})
-    simple = [r for n, r in all_ranks.items() if not n.startswith("hybrid-")]
-    if len(simple) >= 2:
-        results.append(score("fusion RRF (comparaison)", fuse(simple), cases))
     for r in results:
         if "erreur" in r:
             print(f"{r['methode']:<32} ERREUR : {r['erreur']}")

@@ -1,0 +1,14 @@
+architecture         comprehension→routage
+cases                48
+exactitude           43/48
+par_outil            {'booking': '7/8', 'competence': '5/5', 'equivalence': '5/6', 'human_handoff': '6/6', 'orientation': '6/6', 'rag': '14/17'}
+par_langue           {'ar_tn': '6/8', 'arabizi': '8/9', 'en': '7/7', 'fr': '22/24'}
+vers_humain_a_tort   2
+secours              0
+latence_p50_ms       6233
+latence_p95_ms       7580
+  [r08] visiteur وقتاش نجم نعدي المقابلة متاع القبول ؟ → orientation (proposé orientation, 0.95, llm) attendu booking
+  [r11] visiteur n7eb na3mel mo3adla lel diplome mte3i → rag (proposé rag, 1.0, llm) attendu equivalence
+  [r37] visiteur Comment se passe la préinscription en ligne ? → booking (proposé booking, 1.0, llm) attendu rag
+  [r46] visiteur قداش ؟ → human_handoff (proposé human_handoff, 0.9, llm) attendu rag
+  [r47] visiteur Le test d'admission en prépa porte sur quelles matières ? → human_handoff (proposé human_handoff, 1.0, llm) attendu rag

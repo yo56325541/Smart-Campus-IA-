@@ -1,0 +1,288 @@
+{
+  "description": "Alias des formations officielles (français, anglais, derja en graphie arabe, Arabizi), en plus des mots de l'intitulé de chaque fiche. Chargé par app/llm_nlu.py (normalisé : alef, ta marbuta, ya, diacritiques ; l'article « ال » est facultatif à la reconnaissance). Un alias contenu dans l'alias plus long d'une autre formation citée est ignoré (« اعلامية » dans « هندسة اعلامية »). Règle de niveau (app/llm_nlu.py, query_level) : « هندسة / مهندس / ingénieur / engineering » désigne le cycle ingénieur, « ليسانس / licence / bachelor » la licence, « ماستر / ماستير / master / mastère » le master ; quand deux fiches du même domaine sont citées, celle du niveau demandé est gardée.",
+  "aliases": {
+    "cycle-preparatoire-iit": [
+      "prepa",
+      "preparatoire",
+      "cycle preparatoire",
+      "classes preparatoires",
+      "preparatory cycle",
+      "preparatory",
+      "تحضيري",
+      "السنة التحضيرية",
+      "المرحلة التحضيرية",
+      "بريبا",
+      "tahdhiri"
+    ],
+    "licence-seier-iit": [
+      "seier",
+      "energies renouvelables",
+      "energie renouvelable",
+      "electrique",
+      "smart grids",
+      "renewable energy",
+      "electrical systems",
+      "طاقات متجددة",
+      "طاقة متجددة",
+      "الطاقات المتجددة"
+    ],
+    "licence-mecatronique-iit": [
+      "mecatronique",
+      "mecatro",
+      "mecatronic",
+      "mechatronics",
+      "ميكاترونيك",
+      "ميكاترونيكس"
+    ],
+    "licence-informatique-presentation-generale-iit": [
+      "licence informatique",
+      "licence info",
+      "informatique",
+      "info",
+      "computer science",
+      "انفورماتيك",
+      "اعلامية",
+      "ليسانس اعلامية"
+    ],
+    "licence-reseaux-cybersecurite-iit": [
+      "cybersecurite",
+      "cyber",
+      "reseaux",
+      "securite",
+      "cybersecurity",
+      "network security",
+      "امن سيبراني",
+      "سيبراني",
+      "شبكات"
+    ],
+    "licence-systemes-embarques-iot-iit": [
+      "iot",
+      "embarques",
+      "systemes embarques",
+      "objets connectes",
+      "embedded systems",
+      "internet of things",
+      "انظمة مدمجة",
+      "انترنت الاشياء"
+    ],
+    "licence-big-data-iit": [
+      "big data",
+      "bigdata",
+      "data",
+      "analyse de donnees",
+      "data analytics",
+      "بيغ داتا",
+      "بيغداتا",
+      "بيانات ضخمة",
+      "تحليل البيانات"
+    ],
+    "licence-genie-logiciel-iit": [
+      "genie logiciel",
+      "logiciel",
+      "software engineering",
+      "هندسة البرمجيات",
+      "برمجيات"
+    ],
+    "ingenierie-genie-informatique-iit": [
+      "ingenieur informatique",
+      "genie informatique",
+      "cycle ingenieur informatique",
+      "computer engineering",
+      "هندسة اعلامية",
+      "مهندس اعلامية",
+      "مهندس في الاعلامية"
+    ],
+    "ingenierie-genie-procedes-iit": [
+      "procedes",
+      "genie des procedes",
+      "process engineering",
+      "chemical engineering",
+      "هندسة الطرائق",
+      "هندسة كيميائية"
+    ],
+    "ingenierie-genie-industriel-iit": [
+      "industriel",
+      "genie industriel",
+      "industrial engineering",
+      "هندسة صناعية",
+      "مهندس صناعي"
+    ],
+    "ingenierie-genie-mecanique-iit": [
+      "genie mecanique",
+      "mecanique",
+      "mechanical engineering",
+      "هندسة ميكانيكية",
+      "ميكانيك",
+      "ميكانيكية",
+      "مهندس ميكانيك"
+    ],
+    "ingenierie-genie-civil-iit": [
+      "genie civil",
+      "civil",
+      "sivil",
+      "civil engineering",
+      "هندسة مدنية",
+      "مدنية",
+      "مهندس مدني"
+    ],
+    "architecture-iit": [
+      "architecture",
+      "archi",
+      "عمارة",
+      "معمار",
+      "هندسة معمارية",
+      "اركيتكتور",
+      "architecte",
+      "architectes",
+      "architect",
+      "معماري"
+    ],
+    "licence-business-administration-isb": [
+      "business administration",
+      "administration des affaires",
+      "bba",
+      "ادارة الاعمال"
+    ],
+    "licence-business-intelligence-isb": [
+      "business intelligence",
+      "power bi",
+      "ذكاء الاعمال"
+    ],
+    "licence-management-isb": [
+      "management",
+      "مانجمنت",
+      "تسيير المؤسسات"
+    ],
+    "licence-comptabilite-isb": [
+      "licence comptabilite",
+      "comptabilite",
+      "compta",
+      "accounting",
+      "محاسبة",
+      "ليسانس محاسبة"
+    ],
+    "licence-finance-isb": [
+      "licence finance",
+      "finance",
+      "مالية",
+      "فينانس"
+    ],
+    "licence-logistique-production-isb": [
+      "logistique et production",
+      "logistique",
+      "supply chain",
+      "logistics",
+      "لوجستيك",
+      "لوجيستيك"
+    ],
+    "licence-marketing-isb": [
+      "licence marketing",
+      "marketing",
+      "تسويق",
+      "ماركتينغ"
+    ],
+    "licence-ressources-humaines-isb": [
+      "ressources humaines",
+      "rh",
+      "grh",
+      "human resources",
+      "موارد بشرية"
+    ],
+    "licence-business-economics-isb": [
+      "business economics",
+      "economics",
+      "economie",
+      "اقتصاد"
+    ],
+    "licence-transport-logistique-isb": [
+      "transport"
+    ],
+    "licence-droit-des-affaires-isb": [
+      "licence droit des affaires",
+      "droit des affaires",
+      "business law",
+      "قانون الاعمال"
+    ],
+    "licence-droit-prive-isb": [
+      "droit prive",
+      "private law",
+      "قانون خاص"
+    ],
+    "master-mba-isb": [
+      "mba",
+      "master of business administration",
+      "ام بي اي"
+    ],
+    "master-science-finance-isb": [
+      "finance digitale",
+      "master finance",
+      "msc finance",
+      "master of science in finance",
+      "master science finance",
+      "science finance",
+      "master of science finance",
+      "ماستر العلوم المالية"
+    ],
+    "mastere-comptabilite-isb": [
+      "mastere comptabilite",
+      "master comptabilite",
+      "ماستير محاسبة",
+      "ماستر محاسبة"
+    ],
+    "mastere-audit-interne-isb": [
+      "audit",
+      "audit interne",
+      "internal audit",
+      "تدقيق داخلي",
+      "تدقيق"
+    ],
+    "mastere-management-marketing-agroalimentaire-isb": [
+      "agroalimentaire",
+      "agri food",
+      "صناعات غذائية"
+    ],
+    "mastere-finance-entreprise-isb": [
+      "finance d'entreprise",
+      "corporate finance"
+    ],
+    "mastere-droit-affaires-co-construit-isb": [
+      "mastere droit des affaires",
+      "master droit des affaires"
+    ],
+    "master-marketing-digital-anglais-isb": [
+      "marketing digital",
+      "digital marketing",
+      "التسويق الرقمي",
+      "ماركتينغ رقمي",
+      "marketing numerique",
+      "master marketing digital en anglais",
+      "digital marketing master"
+    ],
+    "mastere-marketing-digital-fr-isb": [
+      "marketing digital",
+      "digital marketing",
+      "التسويق الرقمي",
+      "ماركتينغ رقمي",
+      "marketing numerique",
+      "mastere marketing digital",
+      "marketing digital en francais"
+    ],
+    "licence-gestion-isb": [
+      "licence gestion",
+      "licence nationale en gestion",
+      "licence en gestion",
+      "lng",
+      "ليسانس تصرف",
+      "اجازة في التصرف",
+      "إجازة تصرف"
+    ],
+    "mastere-industrie-4-0-iit": [
+      "industrie 4.0",
+      "mastere industrie 4.0",
+      "master industrie 4.0",
+      "mastère industrie",
+      "industry 4.0",
+      "ماستر صناعة 4.0"
+    ]
+  }
+}

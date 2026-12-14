@@ -1,0 +1,693 @@
+{
+ "description": "Jeu de DÉVELOPPEMENT NLU v2 (indépendant), écrit le 12/12/2026 à partir des fiches officielles, pour régler la compréhension par Qwen. Aucun recoupement avec data/eval_dev_understanding.json (60, déjà utilisé pour régler le prompt Qwen v1–v3) ni avec data/eval_comprehension_heldout.json (39, évaluation finale, jamais lue pour régler). Champs : intent (intention principale), lang, programmes (fiches cibles ; toutes attendues), completed (parcours déjà fait), inst (établissement attendu), history (échange précédent).",
+ "cases": [
+  {
+   "id": "n001",
+   "q": "Combien faut-il payer pour la licence génie logiciel ?",
+   "lang": "fr",
+   "intent": "frais",
+   "programmes": [
+    "licence-genie-logiciel-iit"
+   ]
+  },
+  {
+   "id": "n002",
+   "q": "Quel est le montant des frais en génie des procédés ?",
+   "lang": "fr",
+   "intent": "frais",
+   "programmes": [
+    "ingenierie-genie-procedes-iit"
+   ]
+  },
+  {
+   "id": "n003",
+   "q": "Après la licence ressources humaines, on travaille où ?",
+   "lang": "fr",
+   "intent": "debouches",
+   "programmes": [
+    "licence-ressources-humaines-isb"
+   ]
+  },
+  {
+   "id": "n004",
+   "q": "Quelles matières étudie-t-on en licence business economics ?",
+   "lang": "fr",
+   "intent": "contenu",
+   "programmes": [
+    "licence-business-economics-isb"
+   ]
+  },
+  {
+   "id": "n005",
+   "q": "En combien d'années obtient-on le diplôme d'architecte ?",
+   "lang": "fr",
+   "intent": "duree",
+   "programmes": [
+    "architecture-iit"
+   ]
+  },
+  {
+   "id": "n006",
+   "q": "Quelles sont les conditions pour entrer en mastère audit interne ?",
+   "lang": "fr",
+   "intent": "admission",
+   "programmes": [
+    "mastere-audit-interne-isb"
+   ]
+  },
+  {
+   "id": "n007",
+   "q": "Comment déposer mon dossier de préinscription à l'ISB ?",
+   "lang": "fr",
+   "intent": "procedure",
+   "inst": "ISB"
+  },
+  {
+   "id": "n008",
+   "q": "L'IIT accorde-t-elle des bourses d'excellence ?",
+   "lang": "fr",
+   "intent": "bourse",
+   "inst": "IIT"
+  },
+  {
+   "id": "n009",
+   "q": "Donnez-moi la liste des licences de l'IIT",
+   "lang": "fr",
+   "intent": "catalogue",
+   "inst": "IIT"
+  },
+  {
+   "id": "n010",
+   "q": "Quelle différence entre le MBA et le master science finance ?",
+   "lang": "fr",
+   "intent": "comparaison",
+   "programmes": [
+    "master-mba-isb",
+    "master-science-finance-isb"
+   ]
+  },
+  {
+   "id": "n011",
+   "q": "J'ai une licence en comptabilité, quel mastère me conviendrait ?",
+   "lang": "fr",
+   "intent": "parcours",
+   "completed": [
+    "licence-comptabilite-isb"
+   ]
+  },
+  {
+   "id": "n012",
+   "q": "J'adore dessiner des bâtiments, que me conseillez-vous ?",
+   "lang": "fr",
+   "intent": "orientation"
+  },
+  {
+   "id": "n013",
+   "q": "Proposez-vous une formation en kinésithérapie ?",
+   "lang": "fr",
+   "intent": "hors_offre"
+  },
+  {
+   "id": "n014",
+   "q": "Bonsoir, vous êtes un robot ?",
+   "lang": "fr",
+   "intent": "politesse"
+  },
+  {
+   "id": "n015",
+   "q": "Et ça mène à quels métiers ?",
+   "lang": "fr",
+   "intent": "imprecis"
+  },
+  {
+   "id": "n016",
+   "q": "La licence big data est-elle enseignée en anglais ?",
+   "lang": "fr",
+   "intent": "contenu",
+   "programmes": [
+    "licence-big-data-iit"
+   ]
+  },
+  {
+   "id": "n017",
+   "q": "Peut-on intégrer le génie civil avec un bac technique ?",
+   "lang": "fr",
+   "intent": "admission",
+   "programmes": [
+    "ingenierie-genie-civil-iit"
+   ]
+  },
+  {
+   "id": "n018",
+   "q": "Je voudrais travailler dans la grande distribution, quelle formation choisir ?",
+   "lang": "fr",
+   "intent": "orientation"
+  },
+  {
+   "id": "n019",
+   "q": "9adech yetkallef el mastere finance d'entreprise ?",
+   "lang": "arabizi",
+   "intent": "frais",
+   "programmes": [
+    "mastere-finance-entreprise-isb"
+   ]
+  },
+  {
+   "id": "n020",
+   "q": "chnia el khedma ba3d licence droit prive ?",
+   "lang": "arabizi",
+   "intent": "debouches",
+   "programmes": [
+    "licence-droit-prive-isb"
+   ]
+  },
+  {
+   "id": "n021",
+   "q": "chnowa el mawed fel licence mecatronique ?",
+   "lang": "arabizi",
+   "intent": "contenu",
+   "programmes": [
+    "licence-mecatronique-iit"
+   ]
+  },
+  {
+   "id": "n022",
+   "q": "9adech men sne el genie industriel ?",
+   "lang": "arabizi",
+   "intent": "duree",
+   "programmes": [
+    "ingenierie-genie-industriel-iit"
+   ]
+  },
+  {
+   "id": "n023",
+   "q": "chkoun ynajem yod5el lel master marketing digital ?",
+   "lang": "arabizi",
+   "intent": "admission",
+   "programmes": [
+    "master-marketing-digital-anglais-isb",
+    "mastere-marketing-digital-fr-isb"
+   ]
+  },
+  {
+   "id": "n024",
+   "q": "kifech na3mel preinscription fel IIT ?",
+   "lang": "arabizi",
+   "intent": "procedure",
+   "inst": "IIT"
+  },
+  {
+   "id": "n025",
+   "q": "famma menha fel ISB ?",
+   "lang": "arabizi",
+   "intent": "bourse",
+   "inst": "ISB"
+  },
+  {
+   "id": "n026",
+   "q": "chnowa les formations elli 3andkom fel ISB ?",
+   "lang": "arabizi",
+   "intent": "catalogue",
+   "inst": "ISB"
+  },
+  {
+   "id": "n027",
+   "q": "chnowa el far9 bin licence management w business administration ?",
+   "lang": "arabizi",
+   "intent": "comparaison",
+   "programmes": [
+    "licence-management-isb",
+    "licence-business-administration-isb"
+   ]
+  },
+  {
+   "id": "n028",
+   "q": "kamalt licence genie logiciel, najem nod5el ingenieur informatique ?",
+   "lang": "arabizi",
+   "intent": "parcours",
+   "programmes": [
+    "ingenierie-genie-informatique-iit"
+   ],
+   "completed": [
+    "licence-genie-logiciel-iit"
+   ]
+  },
+  {
+   "id": "n029",
+   "q": "n7eb nekhdem fel bonk, chnowa na9ra ?",
+   "lang": "arabizi",
+   "intent": "orientation"
+  },
+  {
+   "id": "n030",
+   "q": "3andkom formation fel pharmacie ?",
+   "lang": "arabizi",
+   "intent": "hors_offre"
+  },
+  {
+   "id": "n031",
+   "q": "aslema, labes ?",
+   "lang": "arabizi",
+   "intent": "politesse"
+  },
+  {
+   "id": "n032",
+   "q": "9adech ?",
+   "lang": "arabizi",
+   "intent": "imprecis"
+  },
+  {
+   "id": "n033",
+   "q": "el licence transport w logistique, chnowa fiha ?",
+   "lang": "arabizi",
+   "intent": "contenu",
+   "programmes": [
+    "licence-transport-logistique-isb"
+   ]
+  },
+  {
+   "id": "n034",
+   "q": "b9adech el architecture lel etudiant etranger ?",
+   "lang": "arabizi",
+   "intent": "frais",
+   "programmes": [
+    "architecture-iit"
+   ]
+  },
+  {
+   "id": "n035",
+   "q": "ya3tik essa7a, merci barcha",
+   "lang": "arabizi",
+   "intent": "politesse"
+  },
+  {
+   "id": "n036",
+   "q": "chnowa el chourout mta3 el mastere comptabilite ?",
+   "lang": "arabizi",
+   "intent": "admission",
+   "programmes": [
+    "mastere-comptabilite-isb"
+   ]
+  },
+  {
+   "id": "n037",
+   "q": "قداش نخلص في ليسانس الموارد البشرية ؟",
+   "lang": "ar_tn",
+   "intent": "frais",
+   "programmes": [
+    "licence-ressources-humaines-isb"
+   ]
+  },
+  {
+   "id": "n038",
+   "q": "شنية الخدمة بعد الهندسة المدنية ؟",
+   "lang": "ar_tn",
+   "intent": "debouches",
+   "programmes": [
+    "ingenierie-genie-civil-iit"
+   ]
+  },
+  {
+   "id": "n039",
+   "q": "شنوة المواد في ليسانس البيغ داتا ؟",
+   "lang": "ar_tn",
+   "intent": "contenu",
+   "programmes": [
+    "licence-big-data-iit"
+   ]
+  },
+  {
+   "id": "n040",
+   "q": "قداش من عام تدوم الهندسة الصناعية ؟",
+   "lang": "ar_tn",
+   "intent": "duree",
+   "programmes": [
+    "ingenierie-genie-industriel-iit"
+   ]
+  },
+  {
+   "id": "n041",
+   "q": "شنوة الشروط باش ندخل للماستير MBA ؟",
+   "lang": "ar_tn",
+   "intent": "admission",
+   "programmes": [
+    "master-mba-isb"
+   ]
+  },
+  {
+   "id": "n042",
+   "q": "كيفاش نسجل في ISB ؟",
+   "lang": "ar_tn",
+   "intent": "procedure",
+   "inst": "ISB"
+  },
+  {
+   "id": "n043",
+   "q": "فما منحة للطلبة في IIT ؟",
+   "lang": "ar_tn",
+   "intent": "bourse",
+   "inst": "IIT"
+  },
+  {
+   "id": "n044",
+   "q": "شنوة الشعب اللي موجودة في IIT ؟",
+   "lang": "ar_tn",
+   "intent": "catalogue",
+   "inst": "IIT"
+  },
+  {
+   "id": "n045",
+   "q": "شنوة الفرق بين ليسانس المالية و ليسانس المحاسبة ؟",
+   "lang": "ar_tn",
+   "intent": "comparaison",
+   "programmes": [
+    "licence-finance-isb",
+    "licence-comptabilite-isb"
+   ]
+  },
+  {
+   "id": "n046",
+   "q": "كملت ليسانس ماركتينغ، شنوة نجم نكمل ؟",
+   "lang": "ar_tn",
+   "intent": "parcours",
+   "completed": [
+    "licence-marketing-isb"
+   ]
+  },
+  {
+   "id": "n047",
+   "q": "نحب نخدم في الطاقة الشمسية، شنوة تنصحني ؟",
+   "lang": "ar_tn",
+   "intent": "orientation"
+  },
+  {
+   "id": "n048",
+   "q": "عندكم الصحافة ؟",
+   "lang": "ar_tn",
+   "intent": "hors_offre"
+  },
+  {
+   "id": "n049",
+   "q": "صباح الخير",
+   "lang": "ar_tn",
+   "intent": "politesse"
+  },
+  {
+   "id": "n050",
+   "q": "شنوة الشروط ؟",
+   "lang": "ar_tn",
+   "intent": "imprecis"
+  },
+  {
+   "id": "n051",
+   "q": "قداش معاليم الهندسة المدنية ؟",
+   "lang": "ar_tn",
+   "intent": "frais",
+   "programmes": [
+    "ingenierie-genie-civil-iit"
+   ]
+  },
+  {
+   "id": "n052",
+   "q": "شنية المواد اللي يقراوها في الماستير متاع التدقيق الداخلي ؟",
+   "lang": "ar_tn",
+   "intent": "contenu",
+   "programmes": [
+    "mastere-audit-interne-isb"
+   ]
+  },
+  {
+   "id": "n053",
+   "q": "يعيشك، بالسلامة",
+   "lang": "ar_tn",
+   "intent": "politesse"
+  },
+  {
+   "id": "n054",
+   "q": "What are the tuition fees for the mechatronics degree?",
+   "lang": "en",
+   "intent": "frais",
+   "programmes": [
+    "licence-mecatronique-iit"
+   ]
+  },
+  {
+   "id": "n055",
+   "q": "What careers are open after the MBA?",
+   "lang": "en",
+   "intent": "debouches",
+   "programmes": [
+    "master-mba-isb"
+   ]
+  },
+  {
+   "id": "n056",
+   "q": "How many years does the civil engineering program last?",
+   "lang": "en",
+   "intent": "duree",
+   "programmes": [
+    "ingenierie-genie-civil-iit"
+   ]
+  },
+  {
+   "id": "n057",
+   "q": "What do I need to apply to the finance master?",
+   "lang": "en",
+   "intent": "admission",
+   "programmes": [
+    "master-science-finance-isb"
+   ]
+  },
+  {
+   "id": "n058",
+   "q": "How do I register at IIT?",
+   "lang": "en",
+   "intent": "procedure",
+   "inst": "IIT"
+  },
+  {
+   "id": "n059",
+   "q": "List the master programs at ISB",
+   "lang": "en",
+   "intent": "catalogue",
+   "inst": "ISB"
+  },
+  {
+   "id": "n060",
+   "q": "I hold a degree in business economics, what can I study next?",
+   "lang": "en",
+   "intent": "parcours",
+   "completed": [
+    "licence-business-economics-isb"
+   ]
+  },
+  {
+   "id": "n061",
+   "q": "Do you teach dentistry?",
+   "lang": "en",
+   "intent": "hors_offre"
+  },
+  {
+   "id": "n062",
+   "q": "Thanks a lot, goodbye",
+   "lang": "en",
+   "intent": "politesse"
+  },
+  {
+   "id": "n063",
+   "q": "What is taught in the renewable energy bachelor?",
+   "lang": "en",
+   "intent": "contenu",
+   "programmes": [
+    "licence-seier-iit"
+   ]
+  },
+  {
+   "id": "n064",
+   "q": "w el frais ?",
+   "lang": "arabizi",
+   "intent": "frais",
+   "programmes": [
+    "licence-mecatronique-iit"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "chnowa fiha licence mecatronique ?"
+    },
+    {
+     "role": "assistant",
+     "content": "7asb [licence-mecatronique-iit] : robotique, automatique, électronique."
+    }
+   ]
+  },
+  {
+   "id": "n065",
+   "q": "et la durée ?",
+   "lang": "fr",
+   "intent": "duree",
+   "programmes": [
+    "architecture-iit"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Parlez-moi de l'architecture"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [architecture-iit] : formation d'architecte à l'ISA."
+    }
+   ]
+  },
+  {
+   "id": "n066",
+   "q": "و الخدمة بعدها ؟",
+   "lang": "ar_tn",
+   "intent": "debouches",
+   "programmes": [
+    "licence-finance-isb"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "شنوة نقراو في ليسانس المالية ؟"
+    },
+    {
+     "role": "assistant",
+     "content": "حسب [licence-finance-isb] : مالية المؤسسات، الأسواق المالية."
+    }
+   ]
+  },
+  {
+   "id": "n067",
+   "q": "and the requirements?",
+   "lang": "en",
+   "intent": "admission",
+   "programmes": [
+    "master-mba-isb"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Tell me about the MBA"
+    },
+    {
+     "role": "assistant",
+     "content": "According to [master-mba-isb]: first MBA in Sfax, AI in strategic decisions."
+    }
+   ]
+  },
+  {
+   "id": "n068",
+   "q": "et pour le génie mécanique ?",
+   "lang": "fr",
+   "intent": "frais",
+   "programmes": [
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Combien coûte le génie industriel ?"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [ingenierie-genie-industriel-iit] : 611 DT / mois."
+    }
+   ]
+  },
+  {
+   "id": "n069",
+   "q": "w el big data ?",
+   "lang": "arabizi",
+   "intent": "debouches",
+   "programmes": [
+    "licence-big-data-iit"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "chnia el khedma ba3d genie logiciel ?"
+    },
+    {
+     "role": "assistant",
+     "content": "7asb [licence-genie-logiciel-iit] : développeur, ingénieur logiciel."
+    }
+   ]
+  },
+  {
+   "id": "n070",
+   "q": "و قداش يدوم ؟",
+   "lang": "ar_tn",
+   "intent": "duree",
+   "programmes": [
+    "mastere-comptabilite-isb"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "شنوة الماستير متاع المحاسبة ؟"
+    },
+    {
+     "role": "assistant",
+     "content": "حسب [mastere-comptabilite-isb] : ماستير مهني في المحاسبة."
+    }
+   ]
+  },
+  {
+   "id": "n071",
+   "q": "c'est en français ou en anglais ?",
+   "lang": "fr",
+   "intent": "contenu",
+   "programmes": [
+    "licence-business-intelligence-isb"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "Présentez-moi la licence business intelligence"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [licence-business-intelligence-isb] : licence bilingue data, IA et management."
+    }
+   ]
+  },
+  {
+   "id": "n072",
+   "q": "merci, c'est clair",
+   "lang": "fr",
+   "intent": "politesse",
+   "history": [
+    {
+     "role": "user",
+     "content": "Les frais du cycle préparatoire ?"
+    },
+    {
+     "role": "assistant",
+     "content": "D'après [cycle-preparatoire-iit] : 556 DT / mois."
+    }
+   ]
+  },
+  {
+   "id": "n073",
+   "q": "w chnowa elli ba3dha ?",
+   "lang": "arabizi",
+   "intent": "parcours",
+   "completed": [
+    "cycle-preparatoire-iit"
+   ],
+   "history": [
+    {
+     "role": "user",
+     "content": "ena fel prepa fel IIT"
+    },
+    {
+     "role": "assistant",
+     "content": "7asb [cycle-preparatoire-iit] : 2 ans de prépa intégrée."
+    }
+   ]
+  }
+ ]
+}

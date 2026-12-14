@@ -1,0 +1,48 @@
+{
+  "description": "Jeu de TEST tenu à l'écart (questions jamais utilisées pour régler le NLU ni le RAG). 'intents' : intentions attendues (toutes doivent être détectées) ; 'lang' : langue attendue (fr, arabizi, ar_tn, en) ; 'inst' : établissement attendu ; 'expected' / 'not' : fiches acceptées / interdites en 1re position ; 'clarify' : demande de précision attendue ; 'smalltalk' : politesse attendue ; 'out_of_scope' : formation inexistante (aucune fiche ne doit être présentée comme la réponse).",
+  "cases": [
+    {"id": "fr_frais_bigdata", "q": "Combien coûte la licence Big Data à l'IIT ?", "intents": ["frais"], "lang": "fr", "inst": "IIT", "expected": ["licence-big-data-iit", "frais-et-conditions-generales-iit"]},
+    {"id": "fr_debouches_finance", "q": "Quels métiers après la licence finance ?", "intents": ["debouches"], "lang": "fr", "inst": "ISB", "expected": ["licence-finance-isb"]},
+    {"id": "fr_duree_archi", "q": "Les études d'architecture durent combien d'années ?", "intents": ["duree"], "lang": "fr", "expected": ["architecture-iit"]},
+    {"id": "fr_modules_genie_logiciel", "q": "Quelles matières on étudie en génie logiciel ?", "intents": ["modules"], "lang": "fr", "expected": ["licence-genie-logiciel-iit"]},
+    {"id": "fr_bourse", "q": "Est-ce que l'IIT donne des bourses aux bons élèves ?", "intents": ["bourse"], "lang": "fr", "inst": "IIT", "expected": ["bourses-iit"]},
+    {"id": "fr_preinscription_isb", "q": "Comment faire ma préinscription à l'ISB ?", "intents": ["procedure"], "lang": "fr", "inst": "ISB", "expected": ["admission-et-preinscription-isb"]},
+    {"id": "fr_prerequis_droit_prive", "q": "Quel bac faut-il pour la licence droit privé ?", "intents": ["admission"], "lang": "fr", "expected": ["licence-droit-prive-isb"]},
+    {"id": "fr_paraphrase_robots", "q": "Je rêve de construire des robots, quelle formation choisir ?", "lang": "fr", "expected": ["licence-mecatronique-iit"]},
+    {"id": "fr_paraphrase_solaire", "q": "Une formation sur les panneaux solaires et l'énergie verte ?", "lang": "fr", "expected": ["licence-seier-iit"]},
+    {"id": "fr_paraphrase_hacker", "q": "je veux protéger les entreprises contre les hackers", "lang": "fr", "expected": ["licence-reseaux-cybersecurite-iit"]},
+    {"id": "fr_paraphrase_rh", "q": "Je veux gérer le recrutement et le personnel dans une entreprise", "lang": "fr", "expected": ["licence-ressources-humaines-isb"]},
+    {"id": "fr_master_audit", "q": "Y a-t-il un master pour préparer le CIA ?", "lang": "fr", "expected": ["mastere-audit-interne-isb"]},
+    {"id": "fr_mba", "q": "Parlez-moi du MBA de l'ISB", "lang": "fr", "inst": "ISB", "expected": ["master-mba-isb"]},
+    {"id": "fr_typo", "q": "frai de la licance mecatronik ?", "intents": ["frais"], "lang": "fr", "expected": ["licence-mecatronique-iit", "frais-et-conditions-generales-iit"]},
+    {"id": "fr_licence_vers_ing", "q": "J'ai une licence en génie logiciel, puis-je entrer en cycle ingénieur ?", "lang": "fr", "expected": ["ingenierie-genie-informatique-iit", "criteres-admission-ingenierie-iit-pdf", "procedure-admission-ingenierie-iit"], "not": ["licence-genie-logiciel-iit"], "completed": ["licence-genie-logiciel-iit"]},
+    {"id": "fr_vague", "q": "c'est combien ?", "lang": "fr", "clarify": true},
+    {"id": "fr_hors_offre", "q": "Vous avez une formation en pharmacie ?", "lang": "fr", "out_of_scope": true},
+
+    {"id": "az_frais_compta", "q": "9adeh tkalef licence comptabilite ?", "intents": ["frais"], "lang": "arabizi", "expected": ["licence-comptabilite-isb", "admission-et-preinscription-isb"]},
+    {"id": "az_chourout_marketing", "q": "chnia chourout bech nod5el licence marketing ?", "intents": ["admission"], "lang": "arabizi", "expected": ["licence-marketing-isb"]},
+    {"id": "az_5edma_bigdata", "q": "ba3d el big data chnowa najem nekhdem ?", "intents": ["debouches"], "lang": "arabizi", "expected": ["licence-big-data-iit"]},
+    {"id": "az_mechanique", "q": "n7eb na9ra genie mecanique, chnowa lazem ?", "lang": "arabizi", "expected": ["ingenierie-genie-mecanique-iit"]},
+    {"id": "az_iot", "q": "fama formation fel IoT w les cartes electroniques ?", "lang": "arabizi", "expected": ["licence-systemes-embarques-iot-iit"]},
+    {"id": "az_isb_droit", "q": "fama droit fel ISB ?", "lang": "arabizi", "inst": "ISB", "expected": ["licence-droit-des-affaires-isb", "licence-droit-prive-isb", "mastere-droit-affaires-co-construit-isb"]},
+    {"id": "az_prepa_frais", "q": "9adech yetkalef el prepa ?", "intents": ["frais"], "lang": "arabizi", "expected": ["cycle-preparatoire-iit", "frais-et-conditions-generales-iit"]},
+    {"id": "az_prepa_vers_procedes", "q": "kammalt prepa PC, n7eb nemchi genie des procedes", "lang": "arabizi", "expected": ["ingenierie-genie-procedes-iit"], "not": ["cycle-preparatoire-iit"], "completed": ["cycle-preparatoire-iit"]},
+    {"id": "az_vague", "q": "w chnowa ?", "lang": "arabizi", "clarify": true},
+    {"id": "az_salut", "q": "aslema labes ?", "lang": "arabizi", "smalltalk": true},
+    {"id": "az_merci", "q": "y3aychek barcha", "lang": "arabizi", "smalltalk": true},
+    {"id": "az_hors_offre", "q": "fama tabib walla medecine 3andkom ?", "lang": "arabizi", "out_of_scope": true},
+
+    {"id": "ar_frais_finance", "q": "قداش معاليم ليسانس فينانس ؟", "intents": ["frais"], "lang": "ar_tn", "expected": ["licence-finance-isb", "admission-et-preinscription-isb"]},
+    {"id": "ar_civil", "q": "شنوة لازم باش نقرا هندسة مدنية ؟", "lang": "ar_tn", "expected": ["ingenierie-genie-civil-iit"]},
+    {"id": "ar_bourse", "q": "فما منح في IIT ؟", "intents": ["bourse"], "lang": "ar_tn", "expected": ["bourses-iit"]},
+    {"id": "ar_archi", "q": "نحب نقرا معمار", "lang": "ar_tn", "expected": ["architecture-iit"]},
+    {"id": "ar_salut", "q": "السلام عليكم", "lang": "ar_tn", "smalltalk": true},
+
+    {"id": "en_ba", "q": "Is the Business Administration degree taught in English?", "lang": "en", "expected": ["licence-business-administration-isb"]},
+    {"id": "en_fees_cs", "q": "What are the tuition fees for computer engineering?", "intents": ["frais"], "expected": ["ingenierie-genie-informatique-iit", "frais-et-conditions-generales-iit"]},
+
+    {"id": "hist_frais", "q": "w 9adech ?", "history": [{"role": "user", "content": "parlez-moi de la licence logistique et production"}, {"role": "assistant", "content": "D'après [licence-logistique-production-isb] : Supply Chain Management, ERP/WMS…"}], "intents": ["frais"], "expected": ["licence-logistique-production-isb", "admission-et-preinscription-isb"]},
+    {"id": "hist_debouches", "q": "et après, quels débouchés ?", "history": [{"role": "user", "content": "c'est quoi le génie industriel ?"}, {"role": "assistant", "content": "D'après [ingenierie-genie-industriel-iit] : optimisation des processus, supply chain…"}], "intents": ["debouches"], "expected": ["ingenierie-genie-industriel-iit"]},
+    {"id": "hist_switch", "q": "et pour le marketing ?", "history": [{"role": "user", "content": "frais licence finance ?"}, {"role": "assistant", "content": "D'après [licence-finance-isb] …"}], "expected": ["licence-marketing-isb", "master-marketing-digital-anglais-isb", "mastere-marketing-digital-fr-isb", "mastere-marketing-distribution-relation-client-isb"], "not": ["licence-finance-isb"]}
+  ]
+}

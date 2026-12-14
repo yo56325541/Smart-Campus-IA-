@@ -1,6 +1,10 @@
-"""Orchestration de l'agent IA (SA-60).
+"""Outils de l'agent IA (SA-60) et décision de secours.
 
-Chaque message est confié à un outil, selon le statut réel de l'utilisateur et le contenu du message :
+L'orchestration est faite par le graphe LangGraph de `app/agent_graph.py` (le LLM choisit l'outil parmi les outils
+autorisés, voir `app/agent_config.py`). `plan_turn` l'appelle ; `plan_turn_rules` garde la décision par règles
+historique, utilisée seulement en secours (LLM indisponible, sortie invalide, routeur configuré en « rules »).
+
+Décision par règles (secours), selon le statut réel de l'utilisateur et le contenu du message :
 
     étudiant connecté                      visiteur
     ───────────────────────────────────    ───────────────────────────────────
@@ -26,7 +30,8 @@ from typing import Callable, List, Optional
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import competence, llm_nlu as nlu, orientation, scheduling
+from . import competence, llm_nlu as nlu, orientation, scheduling, smalltalk
+from .config import settings
 from .models import Application, ApplicationStatus, Conversation, EquivalenceRequest, InterviewAppointment, User
 
 logger = logging.getLogger("smartcampus.agent")
@@ -126,12 +131,29 @@ def _dossier_tool(db: Session, user: Optional[User], text: str) -> Optional[tupl
 # Décision
 # ---------------------------------------------------------------------------
 def plan_turn(db: Session, user: Optional[User], conv: Conversation, text: str) -> Plan:
+    """Décision du tour : graphe LangGraph (app/agent_graph.py). Le LLM choisit l'outil parmi les outils activés et
+    autorisés ; Python vérifie les permissions et exécute. Les règles ci-dessous ne servent qu'en secours."""
+    from .agent_graph import run_agent
+    return run_agent(db, user, conv, text)
+
+
+def plan_turn_rules(db: Session, user: Optional[User], conv: Conversation, text: str) -> Plan:
+    """Décision par règles historiques (secours du graphe : LLM indisponible, sortie invalide, routeur « rules »)."""
     student = orientation.is_student(user, conv)
     trace = [f"mode={'etudiant' if student else 'visiteur'}"]
 
+    if student and competence.active(db, user) is not None:
+        return Plan("competence", reply=competence.answer(db, user, text), trace=trace + ["competence:reponse"])
+    # Politesse seule (« slm », « merci », « bslema ») : avec le moteur de compréhension Qwen, elle est reconnue et
+    # rédigée par le modèle (pipeline RAG, intention « politesse ») ; le texte fixe ne sert qu'avec le moteur à règles
+    polite = smalltalk.reply(text) if settings.nlu_engine != "qwen" else None
+    if polite is not None:
+        if student:
+            return Plan("smalltalk", reply=orientation.with_suffix(polite, orientation.pending_reminder(db, user)),
+                        trace=trace + ["politesse"])
+        return Plan("smalltalk", reply=orientation.visitor_reply(polite, text), trace=trace + ["politesse"])
+
     if student:
-        if competence.active(db, user) is not None:
-            return Plan("competence", reply=competence.answer(db, user, text), trace=trace + ["competence:reponse"])
         if competence.wants_assessment(text):
             return Plan("competence", reply=competence.start(db, user), trace=trace + ["competence:debut"])
         # Demande sur le dossier (rendez-vous, équivalence) : traitée avant l'entretien, qui ne la prend pas pour

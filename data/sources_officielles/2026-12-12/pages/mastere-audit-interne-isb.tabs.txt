@@ -1,0 +1,4 @@
+[Semestre 1] Contrôle de gestion approfondi | Management stratégique | Droit des affaires | Anglais des affaires 1 | Logiciels de statistiques appliquées | Normes de présentation IFRS : Divulgation en XBRL | Essentiel des normes IFRS | CAC et audit externe
+[Semestre 2] Anglais des affaires 2 | Fiscalité de l’entreprise | Diagnostic et évaluation des entreprises | Finance d’entreprise | Normes IFRS et difficultés comptables | Consolidation | Gestion des risques et le contrôle interne | Gestion de projets | Communication en entreprise | Systèmes d’information de gestion
+[Semestre 3] Audit informatique (ISA, ITIL, ISO) | Normes et processus d’audit des SI | Cas de synthèse en audit des SI | Cas de synthèse en audit interne | Cas de synthèse en conseil | Progiciels métiers | Droit des entreprises en difficultés | Compétences de base en relations interpersonnelles | Séminaires professionnels
+[Semestre 4] Stage

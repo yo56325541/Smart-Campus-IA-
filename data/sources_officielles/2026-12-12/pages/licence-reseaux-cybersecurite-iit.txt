@@ -1,0 +1,54 @@
+URL: https://iit.tn/reseaux-et-cybersecurite/
+HTTP: 200
+TITLE: Licence Cybersécurité à Sfax | Réseaux et Cloud – IIT
+
+Pré-requis
+BAC (Math – Sciences – Informatique – économie & Gestion – Technique)
+Frais national
+667DT/9 mois*
+Frais international
+189€/9 mois*
+Contact
+Omar.Khrouf@iit.ens.tn
+Objectif de la formation
+La Licence Réseaux & Cybersécurité forme des experts capables de concevoir, administrer et sécuriser les infrastructures informatiques modernes. Les étudiants développent des compétences avancées en réseaux, cybersécurité, cloud computing et protection des systèmes d’information face aux cybermenaces
+Plans d'études
+Principaux modules :
+Réseaux informatiques
+Administration systèmes
+Sécurité informatique
+Audit des réseaux
+Sécurité des données
+Cyber Sécurité
+Sécurité des réseaux
+Virtualisation & Cloud
+DevSecOps
+Sécurité IoT
+Architectures modernes de l’IA
+Résultat d'apprentissage
+Compétences clés :
+Administration des réseaux
+Cybersécurité
+Audit de sécurité
+Sécurité des systèmes d’information
+Sécurité Cloud
+DevSecOps
+Protection des données
+Sécurité des objets connectés (IoT)
+Référentiel métiers
+Débouchés professionnels
+Cybersecurity Analyst
+Administrateur Réseaux
+Administrateur Systèmes
+Security Engineer
+Consultant Cybersécurité
+Auditeur Sécurité
+Cloud Security Engineer
+DevSecOps Engineer
+Route de tunis km 10, Technopole El Ons, Sfax
+Route Mharza km 1,5 Sfax, Tunisie
+(+216) 70 28 26 00
+info@iit.tn
+Copyright by IIT Developers © All rights reserved.
+Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site web. Si vous continuez à utiliser ce site, nous supposerons que vous en êtes satisfait.
+OK

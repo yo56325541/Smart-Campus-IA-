@@ -10,6 +10,8 @@ from decimal import Decimal
 from sqlalchemy import (JSON, Boolean, DateTime, Enum, ForeignKey, Integer, Numeric,
                         String, Text, UniqueConstraint, Uuid, Index)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.sql import cast as sa_cast
+from sqlalchemy.types import UserDefinedType
 
 from .database import Base
 
@@ -405,12 +407,23 @@ class EquivalenceRequest(Base):
     decision_notes: Mapped[str] = mapped_column(Text, default="")
     reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     pre_analysis: Mapped[dict | None] = mapped_column(JSON, nullable=True)   # pré-analyse indicative (SA-69)
+    # Tâches 11-12 : relevé utilisé et rapport de comparaison matière par matière, rattachés à la demande
+    transcript_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("transcript_extractions.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    subject_report: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
     user: Mapped[User] = relationship(foreign_keys=[user_id], back_populates="equivalences")
     target_program: Mapped[Program] = relationship()
     reviewer: Mapped[User | None] = relationship(foreign_keys=[reviewed_by])
+
+    @property
+    def etat(self) -> str:
+        """État présenté au candidat et au responsable (tâche 12) : à examiner, validé ou refusé."""
+        return {EquivalenceStatus.approved: "valide", EquivalenceStatus.rejected: "refuse"}.get(self.status,
+                                                                                                "a_examiner")
 
 
 class Application(Base):
@@ -626,6 +639,32 @@ class OfficialDocument(Base):
     )
 
 
+class Vector(UserDefinedType):
+    """Type `vector` de l'extension PostgreSQL pgvector (sans dimension fixe : un index HNSW par modèle
+    d'embeddings fixe la dimension, voir vector_store.ensure_index)."""
+    cache_ok = True
+
+    def get_col_spec(self, **kw) -> str:
+        return "vector"
+
+    def bind_expression(self, bindvalue):
+        return sa_cast(bindvalue, self)
+
+    def bind_processor(self, dialect):
+        def process(value):
+            if value is None or isinstance(value, str):
+                return value
+            return "[" + ",".join(f"{float(x):.6f}" for x in value) + "]"
+        return process
+
+    def result_processor(self, dialect, coltype):
+        def process(value):
+            if value is None or not isinstance(value, str):
+                return value
+            return [float(x) for x in value.strip("[]").split(",") if x]
+        return process
+
+
 class DocumentChunk(Base):
     """Base vectorielle (SA-46) : un extrait de document officiel et son embedding."""
     __tablename__ = "document_chunks"
@@ -636,7 +675,7 @@ class DocumentChunk(Base):
     )
     chunk_index: Mapped[int] = mapped_column(Integer, default=0)
     text: Mapped[str] = mapped_column(Text)
-    embedding: Mapped[list] = mapped_column(JSON)
+    embedding: Mapped[list] = mapped_column(Vector)  # embedding dense (pgvector)
     embedding_model: Mapped[str] = mapped_column(String(100), default="")
     dimensions: Mapped[int] = mapped_column(Integer, default=0)
     content_hash: Mapped[str] = mapped_column(String(64), default="")
@@ -729,3 +768,165 @@ class SyncLog(Base):
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+# ---------------------------------------------------------------------------
+# Agent orchestré par LangGraph (tâches 8 et 9) : outils et sources autorisés, décisions, validations humaines
+# ---------------------------------------------------------------------------
+class AgentTool(Base):
+    """Configuration d'un outil métier de l'agent (catalogue fixe : app/agent_config.TOOL_CATALOG).
+    Sans ligne en base, les valeurs par défaut du catalogue s'appliquent."""
+    __tablename__ = "agent_tools"
+
+    name: Mapped[str] = mapped_column(String(40), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    # modes autorisés : « visiteur » et/ou « etudiant » (permissions réelles vérifiées en Python)
+    allowed_modes: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    # validation humaine : la demande est transmise à un responsable au lieu d'exécuter l'outil
+    requires_validation: Mapped[bool] = mapped_column(Boolean, default=False)
+    description: Mapped[str] = mapped_column(Text, default="")   # description donnée au LLM ("" : catalogue)
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class AgentSource(Base):
+    """Règle d'autorisation des sources du RAG. Par défaut, tout document officiel publié est autorisé ; une règle
+    désactivée (enabled = False) retire de l'agent les documents qu'elle désigne."""
+    __tablename__ = "agent_sources"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    # « document » (slug), « institution » (IIT / ISB), « doc_type », « verification_status »
+    kind: Mapped[str] = mapped_column(String(30), index=True)
+    value: Mapped[str] = mapped_column(String(150))
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    __table_args__ = (UniqueConstraint("kind", "value", name="uq_agent_sources_kind_value"),)
+
+
+class AgentDecision(Base):
+    """Journal des décisions de l'agent (outil choisi, par le LLM ou en secours) : audit et état conversationnel."""
+    __tablename__ = "agent_decisions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    conversation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    message: Mapped[str] = mapped_column(Text, default="")
+    tool: Mapped[str] = mapped_column(String(40), index=True)
+    decided_by: Mapped[str] = mapped_column(String(20), default="llm")     # llm / etat / secours / garde
+    confidence: Mapped[float | None] = mapped_column(Numeric(4, 3), nullable=True)
+    reason: Mapped[str] = mapped_column(Text, default="")
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    trace: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class AgentReview(Base):
+    """Demande transmise par l'agent à un responsable (validation humaine) : à examiner → validé / refusé."""
+    __tablename__ = "agent_reviews"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    conversation_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("conversations.id", ondelete="SET NULL"),
+                                                              nullable=True, index=True)
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True,
+                                                      index=True)
+    question: Mapped[str] = mapped_column(Text, default="")
+    tool: Mapped[str] = mapped_column(String(40), default="human_handoff")
+    reason: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(20), default="a_examiner", index=True)   # a_examiner / valide / refuse
+    response: Mapped[str] = mapped_column(Text, default="")
+    reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+# ---------------------------------------------------------------------------
+# Tâche 10 : relevés de notes extraits et corrigés par le candidat
+# ---------------------------------------------------------------------------
+class TranscriptExtraction(Base):
+    """Matières extraites d'un relevé de notes déposé (document du dossier). Le candidat relit et corrige la liste ;
+    la version corrigée sert à la comparaison avec les programmes (tâche 11)."""
+    __tablename__ = "transcript_extractions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # extrait | a_completer (aucune matière lue : saisie par le candidat) | corrige (relu par le candidat)
+    status: Mapped[str] = mapped_column(String(20), default="extrait", index=True)
+    method: Mapped[str] = mapped_column(String(30), default="regles")       # regles | qwen | aucune | candidat
+    text_status: Mapped[str] = mapped_column(String(30), default="ok")      # statut de l'extraction du texte
+    message: Mapped[str] = mapped_column(Text, default="")
+    # [{name, grade, credits, hours, semester, source}]
+    subjects: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    extracted_subjects: Mapped[list | None] = mapped_column(JSON, nullable=True)   # lecture automatique d'origine
+    document_version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+# ---------------------------------------------------------------------------
+# Tâche 15 : actions de l'agent sur le dossier (collecte, récapitulatif, confirmation, exécution)
+# ---------------------------------------------------------------------------
+class AgentAction(Base):
+    """Action que l'agent prépare pour le candidat (préinscription, soumission, réservation ou annulation d'un
+    entretien). Rien n'est écrit dans le dossier avant la confirmation explicite du candidat."""
+    __tablename__ = "agent_actions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    conversation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    tool: Mapped[str] = mapped_column(String(40))            # preinscription | booking
+    action: Mapped[str] = mapped_column(String(30))          # creer | soumettre | reserver | annuler
+    # collecte (choix en attente) | a_confirmer | executee | annulee | expiree | echec
+    status: Mapped[str] = mapped_column(String(20), default="collecte", index=True)
+    params: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+# ---------------------------------------------------------------------------
+# Tâche 16 : banque de questions de l'entretien de compétences et critères par formation
+# ---------------------------------------------------------------------------
+class CompetenceQuestion(Base):
+    """Question de l'entretien de compétences. QCM (options + bonne réponse) ou question ouverte (réponse de
+    référence et mots attendus)."""
+    __tablename__ = "competence_questions"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    code: Mapped[str] = mapped_column(String(40), unique=True, index=True)
+    competence: Mapped[str] = mapped_column(String(30), index=True)    # logique, maths, informatique, gestion…
+    kind: Mapped[str] = mapped_column(String(10), default="qcm")       # qcm | ouverte
+    text: Mapped[str] = mapped_column(Text)
+    options: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    correct_index: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    reference_answer: Mapped[str] = mapped_column(Text, default="")
+    expected_keywords: Mapped[list | None] = mapped_column(JSON, nullable=True)   # question ouverte
+    difficulty: Mapped[int] = mapped_column(Integer, default=2, index=True)       # 1 facile, 2 moyen, 3 difficile
+    # formations auxquelles la question est réservée (slugs de programs) ; vide : toutes
+    program_slugs: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class CompetenceCriterion(Base):
+    """Critère d'évaluation d'une formation : compétence attendue, score minimal et poids (fixés par
+    l'établissement). Le rapport compare les résultats du candidat à ces critères."""
+    __tablename__ = "competence_criteria"
+    __table_args__ = (UniqueConstraint("program_id", "competence", name="uq_competence_criteria_program_competence"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    program_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("programs.id", ondelete="CASCADE"), index=True)
+    competence: Mapped[str] = mapped_column(String(30))
+    min_score: Mapped[int] = mapped_column(Integer, default=50)    # 0 à 100
+    weight: Mapped[int] = mapped_column(Integer, default=1)        # 1 à 5
+    description: Mapped[str] = mapped_column(Text, default="")
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

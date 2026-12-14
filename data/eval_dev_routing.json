@@ -1,0 +1,434 @@
+{
+ "description": "Jeu de DÉVELOPPEMENT du routage de l'agent (choix de l'outil, app/agent_graph.py). Réglage autorisé. Messages écrits pour ce jeu, indépendants des 39 questions d'évaluation finale. mode : visiteur ou etudiant (outils proposés selon le mode, configuration par défaut). tool : outil attendu ; acceptable : autres outils jugés corrects. Le RAG traite aussi salutations, remerciements, questions vagues et formations hors offre ; orientation = profil ou goûts + demande de conseil ; human_handoff = demande explicite d'un humain ou réclamation. action : action(s) attendue(s) pour preinscription et booking (extraction des paramètres, tâche 15).",
+ "cases": [
+  {
+   "id": "r01",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Je voudrais prendre rendez-vous pour mon entretien d'admission",
+   "tool": "booking",
+   "action": [
+    "reserver"
+   ]
+  },
+  {
+   "id": "r02",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "n7eb na3mel rendez-vous lel entretien",
+   "tool": "booking",
+   "action": [
+    "reserver"
+   ]
+  },
+  {
+   "id": "r03",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "C'est quand mon entretien ?",
+   "tool": "booking",
+   "action": [
+    "consulter"
+   ]
+  },
+  {
+   "id": "r04",
+   "mode": "etudiant",
+   "lang": "arabizi",
+   "q": "famma creneaux disponibles lel entretien ?",
+   "tool": "booking",
+   "action": [
+    "consulter",
+    "reserver"
+   ]
+  },
+  {
+   "id": "r05",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "نحب نبدل الموعد متاع المقابلة",
+   "tool": "booking",
+   "action": [
+    "annuler",
+    "reserver"
+   ]
+  },
+  {
+   "id": "r06",
+   "mode": "visiteur",
+   "lang": "en",
+   "q": "How can I book an admission interview slot?",
+   "tool": "booking",
+   "action": [
+    "reserver"
+   ]
+  },
+  {
+   "id": "r07",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je veux annuler mon rendez-vous de jeudi",
+   "tool": "booking",
+   "action": [
+    "annuler"
+   ]
+  },
+  {
+   "id": "r08",
+   "mode": "visiteur",
+   "lang": "ar_tn",
+   "q": "وقتاش نجم نعدي المقابلة متاع القبول ؟",
+   "tool": "booking",
+   "action": [
+    "consulter",
+    "reserver"
+   ]
+  },
+  {
+   "id": "r09",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Comment faire reconnaître mon diplôme obtenu en France ?",
+   "tool": "equivalence"
+  },
+  {
+   "id": "r10",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Où en est ma demande d'équivalence ?",
+   "tool": "equivalence"
+  },
+  {
+   "id": "r11",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "n7eb na3mel mo3adla lel diplome mte3i",
+   "tool": "equivalence"
+  },
+  {
+   "id": "r12",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "عملت مطلب معادلة، وصل لوين ؟",
+   "tool": "equivalence"
+  },
+  {
+   "id": "r13",
+   "mode": "visiteur",
+   "lang": "en",
+   "q": "I studied two years in Algeria, can my credits be recognized?",
+   "tool": "equivalence"
+  },
+  {
+   "id": "r14",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "J'ai un BTS, est-ce qu'on peut m'accorder une équivalence pour entrer en L3 ?",
+   "tool": "equivalence",
+   "acceptable": [
+    "rag"
+   ]
+  },
+  {
+   "id": "r15",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je veux passer le test de compétences",
+   "tool": "competence"
+  },
+  {
+   "id": "r16",
+   "mode": "etudiant",
+   "lang": "arabizi",
+   "q": "n7eb n3adi el quiz",
+   "tool": "competence"
+  },
+  {
+   "id": "r17",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "نحب نعدي الاختبار متاع الكفاءات",
+   "tool": "competence"
+  },
+  {
+   "id": "r18",
+   "mode": "etudiant",
+   "lang": "en",
+   "q": "Can I take the skills assessment now?",
+   "tool": "competence"
+  },
+  {
+   "id": "r19",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Évalue mon niveau avec un QCM",
+   "tool": "competence"
+  },
+  {
+   "id": "r20",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Je veux parler à un conseiller, pas à un robot",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r21",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je souhaite déposer une réclamation : mon dossier a été refusé sans explication",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r22",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "n7eb nahki m3a responsable mel administration",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r23",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "نحب نحكي مع شخص من الإدارة",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r24",
+   "mode": "visiteur",
+   "lang": "en",
+   "q": "Can a human from the admissions office contact me?",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r25",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je ne suis pas satisfait du traitement de ma candidature, je veux me plaindre",
+   "tool": "human_handoff"
+  },
+  {
+   "id": "r26",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "J'ai un bac maths avec 14 de moyenne, quelle formation me conseillez-vous ?",
+   "tool": "orientation"
+  },
+  {
+   "id": "r27",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "3andi bac technique w n7eb el electronique, chnowa tnasa7ni ?",
+   "tool": "orientation"
+  },
+  {
+   "id": "r28",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Donne-moi des recommandations de formations",
+   "tool": "orientation"
+  },
+  {
+   "id": "r29",
+   "mode": "visiteur",
+   "lang": "ar_tn",
+   "q": "نحب الحسابات والتصرف، شنوة الشعبة اللي تناسبني ؟",
+   "tool": "orientation"
+  },
+  {
+   "id": "r30",
+   "mode": "visiteur",
+   "lang": "en",
+   "q": "I like design and buildings, which program fits me?",
+   "tool": "orientation"
+  },
+  {
+   "id": "r31",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je ne sais pas quoi choisir après mon bac, aide-moi",
+   "tool": "orientation"
+  },
+  {
+   "id": "r32",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Le droit d'inscription à l'ISB, c'est combien ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r33",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Quelles sont les conditions d'admission en master à l'IIT ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r34",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "9adech te5ou el licence genie logiciel ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r35",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "شنوة المواد اللي نقراوهم في الإجازة في المحاسبة ؟",
+   "tool": "rag"
+  },
+  {
+   "id": "r36",
+   "mode": "visiteur",
+   "lang": "en",
+   "q": "What jobs can I get after the business intelligence degree?",
+   "tool": "rag"
+  },
+  {
+   "id": "r37",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Comment se passe la préinscription en ligne ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r38",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Y a-t-il des bourses d'excellence à l'ISB ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r39",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "3andkom medecine ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r40",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Merci beaucoup pour ces informations",
+   "tool": "rag"
+  },
+  {
+   "id": "r41",
+   "mode": "visiteur",
+   "lang": "arabizi",
+   "q": "aslema",
+   "tool": "rag"
+  },
+  {
+   "id": "r42",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Quelle est la différence entre la licence informatique et le génie logiciel ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r43",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Quels documents faut-il pour le dossier de candidature ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r44",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Comment se déroule l'entretien d'admission en cycle ingénieur ?",
+   "tool": "rag",
+   "acceptable": [
+    "booking"
+   ]
+  },
+  {
+   "id": "r45",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Est-ce que la licence en architecture existe ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r46",
+   "mode": "visiteur",
+   "lang": "ar_tn",
+   "q": "قداش ؟",
+   "tool": "rag"
+  },
+  {
+   "id": "r47",
+   "mode": "visiteur",
+   "lang": "fr",
+   "q": "Le test d'admission en prépa porte sur quelles matières ?",
+   "tool": "rag"
+  },
+  {
+   "id": "r48",
+   "mode": "etudiant",
+   "lang": "en",
+   "q": "Is the engineering cycle taught in English?",
+   "tool": "rag"
+  },
+  {
+   "id": "r49",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Je veux m'inscrire en licence génie logiciel à l'IIT",
+   "tool": "preinscription",
+   "action": [
+    "creer"
+   ]
+  },
+  {
+   "id": "r50",
+   "mode": "etudiant",
+   "lang": "arabizi",
+   "q": "n7eb netsajel fel licence finance isb",
+   "tool": "preinscription",
+   "action": [
+    "creer"
+   ]
+  },
+  {
+   "id": "r51",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Soumets mon dossier de candidature",
+   "tool": "preinscription",
+   "action": [
+    "soumettre"
+   ]
+  },
+  {
+   "id": "r52",
+   "mode": "etudiant",
+   "lang": "ar_tn",
+   "q": "نحب نعرف الملف متاعي وين وصل",
+   "tool": "preinscription",
+   "action": [
+    "consulter"
+   ]
+  },
+  {
+   "id": "r53",
+   "mode": "etudiant",
+   "lang": "en",
+   "q": "I want to apply to the business analytics master",
+   "tool": "preinscription",
+   "action": [
+    "creer"
+   ]
+  },
+  {
+   "id": "r54",
+   "mode": "etudiant",
+   "lang": "fr",
+   "q": "Où en est ma candidature ?",
+   "tool": "preinscription",
+   "action": [
+    "consulter"
+   ]
+  }
+ ]
+}

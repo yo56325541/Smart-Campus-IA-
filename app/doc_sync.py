@@ -22,7 +22,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .config import settings
-from .embeddings import EmbeddingError, LocalEmbedder, chunk_text, get_embedder
+from .embeddings import EmbeddingError, chunk_text, get_embedder
 from .models import (DocumentChunk, OfficialDocument, SyncLog, SyncStatus, VectorSyncAction, VectorSyncStatus,
                      VectorSyncTask)
 from . import vector_store
@@ -191,10 +191,6 @@ def _process(db: Session, task: VectorSyncTask, report: SyncReport) -> None:
                 raise ValueError("Document sans texte exploitable : extraction à refaire.")
             vectors = embedder.embed_documents(texts)
             n = vector_store.replace_chunks(db, doc, texts, vectors, embedder.name, doc.content_hash)
-            if not isinstance(embedder, LocalEmbedder):
-                # Index local tenu à jour en parallèle : recherche de secours si Ollama est indisponible
-                local = LocalEmbedder()
-                vector_store.replace_chunks(db, doc, texts, local.embed_documents(texts), local.name, doc.content_hash)
             doc.indexed_hash = doc.content_hash
             doc.indexed_at = _now()
             task.chunk_count = n
@@ -321,6 +317,12 @@ def bootstrap(db: Session) -> None:
             report = run_sync(db)
             if report.processed:
                 logger.info(f"Base vectorielle à jour : {report.as_dict()}")
+        # Index HNSW (cosinus, pgvector) des extraits du modèle d'embeddings configuré
+        row = db.execute(select(DocumentChunk.embedding_model, DocumentChunk.dimensions)
+                         .where(DocumentChunk.embedding_model == get_embedder().name).limit(1)).first()
+        if row:
+            vector_store.ensure_index(db, row[0], row[1])
+            db.commit()
     except Exception as exc:  # le démarrage de l'API ne doit pas dépendre de l'index
         db.rollback()
         logger.error(f"Initialisation des documents officiels / de l'index impossible : {exc}")

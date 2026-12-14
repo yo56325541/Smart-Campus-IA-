@@ -17,7 +17,9 @@ import difflib
 import math
 import re
 import unicodedata
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 # ---------------------------------------------------------------------------
@@ -62,18 +64,29 @@ def detect_language(text: str) -> str:
 INTENT_LEXICON: Dict[str, Tuple[str, ...]] = {
     "frais": ("combien", "prix", "tarif", "tarifs", "frais", "cout", "coute", "coutent", "payer", "paiement", "montant",
               "9adech", "9addech", "9adeh", "b9adech", "b9adeh", "bkoddech", "kadech", "9adach", "flous", "soum",
-              "قداش", "بقداش", "فلوس", "سوم", "الحق", "المعاليم", "معاليم", "الثمن", "ثمن", "نخلص"),
+              "tetkallef", "yetkalef", "tkalef", "khlas", "nkhalsou", "nkhales",
+              "fee", "fees", "cost", "costs", "tuition", "price", "prices", "pay", "much",
+              "قداش", "بقداش", "فلوس", "سوم", "الحق", "المعاليم", "معاليم", "الثمن", "ثمن", "نخلص", "يتكلف", "تتكلف",
+              "تكلفه", "خلاص"),
     "procedure": ("comment", "kifeh", "kifech", "kifach", "kifesh", "kifah", "inscrire", "inscription", "inscris",
                   "demarche", "demarches", "netsajel", "netsajjel", "nsajel", "tsajel", "tasjil", "postuler", "candidater",
+                  "apply", "enroll", "enrol",
                   "كيفاش", "نسجل", "التسجيل", "تسجيل", "نترشح"),
     "admission": ("admission", "admis", "condition", "conditions", "prerequis", "acces", "acceder", "chourout",
                   "chrout", "nodkhol", "nod5ol", "nodkhel", "ya9blouni", "yakblouni", "eligible", "accepte",
-                  "شروط", "الشروط", "ندخل", "يقبلوني", "القبول", "قبول"),
-    "duree": ("duree", "dure", "durent", "annees", "ans", "3am", "sne", "snin", "tdoum", "عام", "سنين", "تدوم"),
+                  "lazem", "lazemni", "yelzem", "requirements", "requirement", "prerequisites", "prerequisite",
+                  "admitted", "eligibility",
+                  "شروط", "الشروط", "ندخل", "يقبلوني", "القبول", "قبول", "يلزم", "يلزمني", "لازمني"),
+    "duree": ("duree", "dure", "durent", "annees", "ans", "3am", "sne", "snin", "tdoum", "ydoum", "modda",
+              "duration", "long", "years", "length",
+              "عام", "سنين", "تدوم", "يدوم", "مده", "المده", "سنوات", "اعوام"),
     "debouches": ("debouches", "debouche", "metier", "metiers", "emploi", "travail", "boulot", "5edma", "khedma",
-                  "khidma", "5idma", "5dma", "khadma", "خدمه", "نخدم", "تخدم"),
-    "modules": ("modules", "matieres", "programme", "cours", "mawed", "mwed", "المواد", "مواد"),
-    "bourse": ("bourse", "bourses", "menha", "منحه"),
+                  "khidma", "5idma", "5dma", "khadma", "nekhdem", "nekhdmou", "n5dem", "ne5dem",
+                  "job", "jobs", "career", "careers", "employment", "work",
+                  "خدمه", "نخدم", "تخدم", "الخدمه", "يخدم", "مستقبل"),
+    "modules": ("modules", "matieres", "programme", "cours", "mawed", "mwed", "subjects", "courses", "curriculum",
+                "المواد", "مواد"),
+    "bourse": ("bourse", "bourses", "menha", "scholarship", "scholarships", "منحه"),
     "orientation": ("meilleure", "meilleur", "conseilles", "conseille", "choisir", "a7sen", "ahsen", "tnasa7ni",
                     "احسن", "تنصحني"),
 }
@@ -106,45 +119,79 @@ WRONG_ACRONYMS = {
                       re.I),
 }
 
-# Alias de formations (en plus des mots de l'intitulé du corpus) : FR courant, Arabizi, graphie arabe.
-FORMATION_ALIASES: Dict[str, Tuple[str, ...]] = {
-    "licence-mecatronique-iit": ("mecatronique", "mecatro", "mecatronic", "ميكاترونيك", "ميكاترونيكس"),
-    "licence-seier-iit": ("seier", "energies renouvelables", "electrique"),
-    "licence-informatique-presentation-generale-iit": ("licence informatique", "licence info", "informatique",
-                                                       "info", "انفورماتيك", "اعلاميه"),
-    "licence-reseaux-cybersecurite-iit": ("cybersecurite", "cyber", "reseaux", "securite"),
-    "licence-systemes-embarques-iot-iit": ("iot", "embarques", "systemes embarques"),
-    "licence-big-data-iit": ("big data", "bigdata", "data"),
-    "licence-genie-logiciel-iit": ("genie logiciel", "logiciel"),
-    "ingenierie-genie-informatique-iit": ("ingenieur informatique", "genie informatique", "cycle ingenieur informatique"),
-    "ingenierie-genie-procedes-iit": ("procedes", "genie des procedes"),
-    "ingenierie-genie-industriel-iit": ("industriel", "genie industriel"),
-    "ingenierie-genie-mecanique-iit": ("genie mecanique", "mecanique", "ميكانيك"),
-    "ingenierie-genie-civil-iit": ("genie civil", "civil", "هندسه مدنيه", "مدنيه", "sivil"),
-    "architecture-iit": ("architecture", "archi", "عماره", "اركيتكتور"),
-    "cycle-preparatoire-iit": ("prepa", "preparatoire", "cycle preparatoire", "تحضيري", "بريبا"),
-    "licence-business-administration-isb": ("business administration",),
-    "licence-business-intelligence-isb": ("business intelligence",),
-    "licence-management-isb": ("management",),
-    "licence-comptabilite-isb": ("licence comptabilite", "comptabilite", "compta", "محاسبه"),
-    "licence-finance-isb": ("licence finance", "finance", "ماليه"),
-    "licence-logistique-production-isb": ("logistique et production", "logistique"),
-    "licence-marketing-isb": ("licence marketing", "marketing"),
-    "licence-ressources-humaines-isb": ("ressources humaines", "rh", "grh"),
-    "licence-business-economics-isb": ("business economics", "economics", "economie"),
-    "licence-transport-logistique-isb": ("transport",),
-    "licence-droit-des-affaires-isb": ("licence droit des affaires", "droit des affaires"),
-    "licence-droit-prive-isb": ("droit prive",),
-    "master-mba-isb": ("mba",),
-    "master-science-finance-isb": ("finance digitale", "master finance"),
-    "mastere-audit-interne-isb": ("audit",),
-    "mastere-management-marketing-agroalimentaire-isb": ("agroalimentaire",),
-    "mastere-comptabilite-isb": ("mastere comptabilite",),
-}
+# Alias de formations (en plus des mots de l'intitulé du corpus) : français, anglais, derja (graphie arabe), Arabizi.
+# Table de données : data/programme_aliases.json (normalisée au chargement).
+_ALIASES_FILE = Path(__file__).resolve().parent.parent / "data" / "programme_aliases.json"
+
+
+def _load_aliases() -> Dict[str, Tuple[str, ...]]:
+    try:
+        raw = json.loads(_ALIASES_FILE.read_text(encoding="utf-8"))["aliases"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {doc: tuple(dict.fromkeys(re.sub(r"\s+", " ", normalize(a).replace("'", " ")).strip() for a in al if a))
+            for doc, al in raw.items()}
+
+
+FORMATION_ALIASES: Dict[str, Tuple[str, ...]] = _load_aliases()
+# Calendrier (date de rentrée, début des cours, examens) : question reconnue, puis vérifiée contre le corpus
+_CALENDAR_ASK = re.compile(r"\b(?:quand|when|wa9tech|wa9teh|waktech|waqtech|imta|emta|date|dates|rentree|calendrier|"
+                           r"calendar|semester start)\b|وقتاش|امتى|وقتاه|الدخول الجامعي|العوده|الرزنامه")
+_CALENDAR_START = re.compile(r"\b(?:commence|commencent|debut|debute|start|starts|begin|begins|tebda|yebda|rentree|"
+                             r"cours|examens?|exams?)\b|تبدا|يبدا|تبدى|يبداو|القرايه|الدروس|الامتحانات|الدخول|العوده")
+_CALENDAR_IN_DOCS = re.compile(r"rentree|calendrier|debut des cours|date limite|septembre|octobre|janvier|fevrier")
+
+
+def asks_calendar(text: str) -> bool:
+    """Question sur une date du calendrier universitaire (« وقتاش تبدا القراية », « quand commence la rentrée »)."""
+    norm = normalize(text)
+    return bool(_CALENDAR_ASK.search(norm) and _CALENDAR_START.search(norm))
+
+
+def corpus_has_calendar(index: "CorpusIndex") -> bool:
+    """Vrai si au moins un document officiel donne une date du calendrier universitaire."""
+    return any(_CALENDAR_IN_DOCS.search(normalize(d.get("content") or "")) for d in index.docs.values())
+
+
+# Date du calendrier donnée par un document (« Rentrée : octobre 2025 », « Date limite : 1er septembre 2025 ») ;
+# un mois seul ne suffit pas (« taux de change enregistré au 1er octobre »)
+_CALENDAR_DATE_IN_DOCS = re.compile(r"rentree|calendrier|debut des cours|date limite")
+
+
+def docs_have_calendar(docs: Iterable[Dict[str, Any]]) -> bool:
+    """Vrai si un des documents transmis au modèle donne une date du calendrier universitaire : les fiches ISB
+    publient rentrée et date limite, pas l'IIT ; le contrôle porte donc sur le contexte, pas sur tout le corpus."""
+    return any(_CALENDAR_DATE_IN_DOCS.search(normalize(d.get("content") or "")) for d in docs)
+
+
+# Disciplines souvent demandées absentes de toutes les fiches officielles (data/disciplines_hors_offre.json)
+_DISCIPLINES_FILE = Path(__file__).resolve().parent.parent / "data" / "disciplines_hors_offre.json"
+
+
+def _load_disciplines() -> List[Tuple[str, Tuple[str, ...]]]:
+    try:
+        raw = json.loads(_DISCIPLINES_FILE.read_text(encoding="utf-8"))["disciplines"]
+    except (OSError, ValueError, KeyError):
+        return []
+    return [(d["nom"], tuple(re.sub(r"\s+", " ", normalize(x).replace("'", " ")).strip() for x in d["termes"]))
+            for d in raw]
+
+
+DISCIPLINES_HORS_OFFRE = _load_disciplines()
+
+
+def out_of_offer(text: str) -> Optional[str]:
+    """Nom de la discipline demandée si elle fait partie des disciplines absentes de l'offre IIT/ISB."""
+    norm, toks = normalize(text), tokens(text)
+    hits = [(len(x), name) for name, terms in DISCIPLINES_HORS_OFFRE for x in terms if _contains_phrase(norm, toks, x)]
+    return max(hits)[1] if hits else None  # terme le plus long : « طب الأسنان » (dentaire) plutôt que « طب »
+
+
 # Mots courants proches d'un mot du domaine : jamais « corrigés » (« informations » ≠ « informatique »)
 _PROTECTED_WORDS = {"information", "informations", "informer", "formation", "formations", "format", "finances",
                     "civile", "mecanicien", "licencie", "licencies", "master", "masters", "marketing", "managers",
-                    "manager", "architecte", "logiciels", "donner", "donnees"}
+                    "manager", "architecte", "logiciels", "donner", "donnees", "marche", "marches",
+                    "financier", "financiers"}
 LEVEL_WORDS = {"licence", "license", "master", "mastere", "ingenieur", "ingenierie", "doctorat", "ليسانس", "ماستر",
                "مهندس", "هندسه"}
 
@@ -165,17 +212,35 @@ class QueryAnalysis:
     resolved_from_history: bool = False
     history_anchors: List[str] = field(default_factory=list)
     history_institution: Optional[str] = None
+    out_of_offer: Optional[str] = None  # discipline demandée absente de l'offre IIT/ISB (data/disciplines_hors_offre.json)
     wanted: List[str] = field(default_factory=list)   # formation(s) que l'utilisateur dit vouloir (« je veux … »)
+    completed: List[str] = field(default_factory=list)  # parcours déjà terminé (« kamalt prepa ») : contexte, pas sujet
 
     @property
     def needs_clarification(self) -> bool:
         return self.vague and not self.resolved_from_history
 
 
+_AR_ARTICLE = "(?:ال|وال|بال|فال|لل|و)?"
+
+
+def _phrase_pattern(phrase: str) -> str:
+    """Motif d'un alias : en graphie arabe, l'article (« ال », « وال », « بال », « لل ») est facultatif devant chaque
+    mot (« الهندسة الميكانيكية » = « هندسة ميكانيكية »)."""
+    words = []
+    for w in phrase.split(" "):
+        if _AR_LETTERS.match(w):
+            w = w[2:] if w.startswith("ال") and len(w) > 4 else w
+            words.append(_AR_ARTICLE + re.escape(w))
+        else:
+            words.append(re.escape(w))
+    return r"\s+".join(words)
+
+
 def _contains_phrase(norm_text: str, toks: Sequence[str], phrase: str) -> bool:
-    if " " in phrase:
-        return re.search(rf"(?<![a-z0-9؀-ۿ]){re.escape(phrase)}(?![a-z0-9؀-ۿ])", norm_text) is not None
-    return phrase in toks or any(t.startswith("ال") and t[2:] == phrase for t in toks if _AR_LETTERS.match(t))
+    if " " in phrase or _AR_LETTERS.match(phrase):
+        return re.search(rf"(?<![a-z0-9؀-ۿ]){_phrase_pattern(phrase)}(?![a-z0-9؀-ۿ])", norm_text) is not None
+    return phrase in toks
 
 
 class CorpusIndex:
@@ -229,7 +294,63 @@ class CorpusIndex:
         # (« prepa ? je veux licence info ») sont gardées toutes les deux.
         kept = [(a, d) for a, d in hits if not any(a != b and a in b for b, _ in hits)]
         kept.sort(key=lambda x: (-len(x[0]), norm.find(x[0])))
-        return [d for _, d in kept]
+        return level_filter([d for _, d in kept], text, self)
+
+
+# Règle de niveau : « هندسة / مهندس / ingénieur » = cycle ingénieur ; « ليسانس / licence » = licence ;
+# « ماستر / ماستير / master / mastère » = master. Quand deux fiches du même domaine sont citées (« الهندسة الإعلامية »
+# : licence Informatique et Génie Informatique), celle du niveau demandé est gardée.
+_QUERY_LEVELS = {
+    "ingenierie": {"ingenieur", "ingenieurs", "ingenierie", "engineering", "engineer", "handasa", "هندسه", "مهندس",
+                   "المهندسين", "injenior"},
+    "licence": {"licence", "license", "bachelor", "lisans", "ليسانس", "الليسانس"},
+    "master": {"master", "mastere", "masters", "msc", "ماستر", "ماستير", "الماستر", "الماستير"},
+}
+
+
+def doc_level(doc_id: str) -> str:
+    head = doc_id.split("-")[0]
+    return {"mastere": "master"}.get(head, head)
+
+
+def strip_article(tok: str) -> str:
+    """« الماستير », « للماستير », « بالهندسة » → « ماستير », « هندسة » (graphie arabe seulement)."""
+    for pre in ("وال", "بال", "فال", "لل", "ال"):
+        if tok.startswith(pre) and len(tok) - len(pre) >= 3:
+            return tok[len(pre):]
+    return tok
+
+
+def query_level(text: str) -> Optional[str]:
+    toks = {strip_article(t) for t in tokens(text)}
+    found = [lvl for lvl, words in _QUERY_LEVELS.items() if toks & words]
+    return found[0] if len(found) == 1 else None
+
+
+def _domain_words(index: "CorpusIndex", doc_id: str) -> set:
+    d = index.docs.get(doc_id) or {}
+    return set(tokens(f"{d.get('formation') or ''} {doc_id.replace('-', ' ')}")) - _NAME_GENERIC - set(LEVEL_WORDS)
+
+
+def level_filter(anchors: List[str], text: str, index: "CorpusIndex") -> List[str]:
+    level = query_level(text)
+    if not level or not anchors:
+        return anchors
+    keep = [d for d in anchors if doc_level(d) == level]
+    if not keep:
+        # seule une fiche d'un autre niveau est citée (« الماستير متاع المحاسبة » → licence Comptabilité) : la fiche
+        # jumelle du niveau demandé (même domaine) la remplace, si elle existe
+        out = []
+        for d in anchors:
+            dom = _domain_words(index, d)
+            twin = next((k for k in index.docs if doc_level(k) == level and index.docs[k].get("formation")
+                         and _domain_words(index, k) & dom), None)
+            out.append(twin or d)
+        return list(dict.fromkeys(out))
+    if len(anchors) < 2:
+        return anchors
+    dom = set().union(*(_domain_words(index, d) for d in keep))
+    return [d for d in anchors if doc_level(d) == level or not (_domain_words(index, d) & dom)]
 
 
 def find_institution(text: str) -> Optional[str]:
@@ -238,12 +359,15 @@ def find_institution(text: str) -> Optional[str]:
     return found[0] if len(found) == 1 else None
 
 
+_LEXICON_FOLDED = None
+
+
 def find_intents(toks: Iterable[str], norm_text: str = "") -> List[str]:
-    toks = list(toks)
-    out = []
-    for intent, words in INTENT_LEXICON.items():
-        if any(w in toks or (w.startswith("ال") is False and "ال" + w in toks) for w in words):
-            out.append(intent)
+    global _LEXICON_FOLDED
+    if _LEXICON_FOLDED is None:
+        _LEXICON_FOLDED = {i: {strip_article(w) for w in ws} for i, ws in INTENT_LEXICON.items()}
+    folded = {strip_article(t) for t in toks}
+    out = [intent for intent, words in _LEXICON_FOLDED.items() if folded & words]
     # « 9adech men 3am » / « combien d'années » : durée plutôt que prix
     if "frais" in out and "duree" in out:
         out.remove("frais")
@@ -256,6 +380,11 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
     intents = find_intents(toks)
     anchors = index.find_anchors(fixed)
     wanted = wanted_anchors(fixed, index)
+    # « ena kamalt prepa w n7eb na3mil cycle ingenieur » : la prépa est le parcours terminé, pas la question
+    completed = [d for d in completed_anchors(fixed, index) if d not in wanted] if wanted else []
+    if completed or (wanted and not anchors):  # « n7eb na3mil cycle ingenieur » : documents d'admission
+        anchors = [d for d in anchors if d not in completed]
+        anchors += [d for d in wanted if d not in anchors]
     if wanted and len(anchors) > 1:  # « prepa ? je veux licence info » : la formation souhaitée d'abord
         anchors = wanted + [d for d in anchors if d not in wanted]
     inst = find_institution(fixed)
@@ -267,7 +396,9 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
                and not (t.startswith("ال") and t[2:] in intent_words)]
     has_level = any(t in LEVEL_WORDS for t in toks)
     a = QueryAnalysis(text=text, language=detect_language(text), intents=intents, anchors=anchors, institution=inst,
-                      has_level=has_level, content_tokens=content, wanted=wanted if len(anchors) > 1 else [])
+                      has_level=has_level, content_tokens=content,
+                      out_of_offer=out_of_offer(fixed) if not anchors else None,
+                      wanted=wanted if len(anchors) > 1 or completed else [], completed=completed)
     # Vague : une intention, aucune formation / aucun établissement / aucun niveau, et (presque) rien d'autre
     generic = {"formation", "formations", "filiere", "etudes", "9raya", "القرايه", "قرايه", "fac", "ecole", "ca",
                "info", "infos", "information", "informations", "ma3loumet", "معلومات", "aide", "aider"}
@@ -277,6 +408,11 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
                   "bourse", "bourses", "menha", "منحه"}
     a.vague = bool(intents) and not anchors and not inst and not has_level and not (set(toks) & answerable) and \
         len([t for t in content if t not in generic]) <= 1 and len(toks) <= 9
+    if history and anchors and not intents and _ELLIPTIC.match(normalize(text).strip()) and len(toks) <= 8:
+        # Suite elliptique (« et pour le génie civil ? », « w el MBA ? », « and SEIER? ») : même question que le
+        # dernier message de l'utilisateur, sur une autre formation
+        last = next((m.get("content", "") for m in reversed(history) if m.get("role") == "user"), "")
+        a.intents = find_intents(tokens(index.correct_typos(last)))
     if history:
         # Ce que l'utilisateur a lui-même demandé prime sur ce que le bot a cité (le bot peut avoir répondu à côté) ;
         # les citations du bot ne servent que si aucun message utilisateur récent ne nomme une formation.
@@ -293,7 +429,10 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
                 fixed_m = index.correct_typos(m.get("content", ""))
                 ha = index.find_anchors(fixed_m)
                 hw = wanted_anchors(fixed_m, index)
-                ha = (hw or ha) if len(ha) > 1 else ha
+                # « ena kamalt prepa w n7eb cycle ingenieur » puis « 9adech el frais ? » : la suite porte sur la
+                # formation visée, pas sur le parcours terminé
+                done = completed_anchors(fixed_m, index) if hw else []
+                ha = hw if hw and (len(ha) > 1 or done or not ha) else ha
                 hi = find_institution(m.get("content", ""))
             if ha or hi:
                 a.history_anchors = ha[:2] if m.get("role") == "user" or len(ha) <= 2 else []
@@ -305,9 +444,17 @@ def analyze(text: str, index: CorpusIndex, history: Optional[List[Dict[str, str]
         # Question vague (« 9adech ? ») OU question de suivi qui demande quelque chose (frais, débouchés…) sans
         # nommer de formation (« fiha khidma mba3d w chnou tarifs ») : elle porte sur la formation de l'historique.
         follow_up = bool(intents) and not anchors and not inst and not has_level and "orientation" not in intents
+        # « chnowa el options mte3i ? », « quels sont mes choix ? » : suite de la formation dont on parle
+        follow_up = follow_up or (not anchors and not inst and bool(set(toks) & _FOLLOW_UP_WORDS))
         if referent and (a.vague or follow_up):
             a.resolved_from_history = True
     return a
+
+
+_ELLIPTIC = re.compile(r"(?:et|w|wel|wil|ou|and|what about|how about|و|وال|ول)(?:\s|$)|و(?=\S)")
+
+_FOLLOW_UP_WORDS = {"options", "option", "choix", "possibilites", "possibilite", "specialites", "specialite",
+                    "filieres", "parcours", "ikhtiyarat", "خيارات", "اختيارات", "الاختيارات", "الخيارات"}
 
 
 # ---------------------------------------------------------------------------
@@ -369,20 +516,91 @@ _DESIRE = re.compile(r"(?<![\w])(?:veux|voudrais|souhaite|souhaiterais|choisir|c
                      r"nhab|n7ebb|nhebb|t7eb|bghit|نحب|نختار|بغيت)(?![\w])")
 
 
-def wanted_anchors(fixed_text: str, index: CorpusIndex) -> List[str]:
-    """Formations nommées après le dernier verbe de souhait (« je veux licence info », « n7eb info »)."""
-    norm = normalize(fixed_text)
+# Parcours déjà fait : « kamalt prepa », « j'ai fini la prépa », « 5last licence », « كملت البريبا »
+_COMPLETED = re.compile(r"(?<![\w])(?:kamalt|kammalt|kamelt|kmalt|kemelt|khlast|khlest|5last|5lest|kharajt|fini|finis|"
+                        r"termine|terminee|achevee?|obtenu|diplome|diplomee|كملت|خلصت|كمّلت|تخرجت)(?![\w])")
+# Cycle ingénieur cité sans spécialité : documents généraux d'admission en cycle ingénieur
+_ENGINEERING_GENERIC = re.compile(r"(?<![\w])(?:cycle\s+)?(?:ingenieur|ingenieurs|ingenierie|ingenieure|injenior|"
+                                  r"mohandes|engineering\s+(?:cycle|school|degree)|مهندس|هندسه)(?![\w])")
+ENGINEERING_ADMISSION_DOCS = ("criteres-admission-ingenierie-iit-pdf", "procedure-admission-ingenierie-iit")
+
+
+def _after_last(pattern: "re.Pattern[str]", norm: str) -> Optional[int]:
     last = None
-    for last in _DESIRE.finditer(norm):
+    for last in pattern.finditer(norm):
         pass
-    return index.find_anchors(norm[last.end():]) if last else []
+    return last.end() if last else None
+
+
+def wanted_anchors(fixed_text: str, index: CorpusIndex) -> List[str]:
+    """Formations nommées après le dernier verbe de souhait (« je veux licence info », « n7eb info »). Un cycle
+    ingénieur sans spécialité (« n7eb na3mil cycle ingenieur ») renvoie aux documents d'admission en ingénierie."""
+    norm = normalize(fixed_text)
+    start = _after_last(_DESIRE, norm)
+    if start is None:
+        return []
+    found = index.find_anchors(norm[start:])
+    eng_specific = any(d.startswith("ingenierie-") for d in found)
+    if not eng_specific and _ENGINEERING_GENERIC.search(norm[start:]):
+        found += [d for d in ENGINEERING_ADMISSION_DOCS if d in index.docs and d not in found]
+    return found
+
+
+def completed_anchors(fixed_text: str, index: CorpusIndex) -> List[str]:
+    """Formations que l'utilisateur dit avoir terminées (entre « kamalt / j'ai fini » et le souhait suivant)."""
+    norm = normalize(fixed_text)
+    out: List[str] = []
+    for m in _COMPLETED.finditer(norm):
+        nxt = _DESIRE.search(norm, m.end())
+        out += [d for d in index.find_anchors(norm[m.end():nxt.start() if nxt else len(norm)]) if d not in out]
+    return out
+
+
+_COMPARISON = re.compile(r"(?<![\w])(?:difference|differences|far9|fer9|compar\w*|versus|vs|الفرق|فرق)(?![\w])")
+
+
+_NAME_GENERIC = {"ingenierie", "genie", "licence", "master", "cycle", "en", "de", "des", "du", "et", "la", "le", "les",
+                 "parcours", "specialisation", "systemes", "intelligents", "professionnel", "recherche", "mba", "iit",
+                 "isb", "bilingue"}
+
+
+def missing_fees_note(a: QueryAnalysis, index: CorpusIndex) -> str:
+    """Frais demandés pour une formation absente de sa fiche ET du document général des frais (ex. Génie Civil) :
+    le modèle ne doit pas reprendre le montant d'une autre formation de la liste."""
+    if "frais" not in a.intents:
+        return ""
+    anchors = list(a.anchors or (a.history_anchors if a.resolved_from_history else []))[:2]
+    missing = []
+    for d in anchors:
+        doc = index.docs.get(d) or {}
+        if amounts_in(normalize(doc.get("content", ""))):
+            continue
+        g = index.docs.get(_GENERAL_DOCS["frais"].get(doc.get("etablissement"), ""))
+        words = set(tokens(doc.get("formation") or "")) - _NAME_GENERIC
+        if g and words and words & set(tokens(g.get("content", ""))):
+            continue  # formation citée dans le document général des frais
+        missing.append(doc.get("formation") or d)
+    if not missing:
+        return ""
+    return (f"les frais de scolarité de {', '.join(missing)} ne sont indiqués dans aucun document fourni : dis-le "
+            "clairement et ne reprends PAS le montant d'une autre formation ; cite seulement les conditions générales "
+            "(droit d'inscription…) et invite à contacter l'établissement")
 
 
 def multi_programme_note(a: QueryAnalysis, index: CorpusIndex) -> str:
     """Précision pour le modèle quand l'utilisateur nomme plusieurs formations dont une souhaitée."""
+    name = lambda d: f"{index.docs[d].get('formation') or d} ({index.docs[d].get('etablissement')})"  # noqa: E731
+    if len(a.anchors) >= 2 and _COMPARISON.search(normalize(a.text)):
+        return (f"l'utilisateur compare : {' et '.join(name(d) for d in a.anchors[:2])}. Présente les différences "
+                "(niveau et durée, prérequis, contenu, débouchés, frais) d'après les documents fournis, formation "
+                "par formation")
+    if a.completed and a.wanted:
+        return (f"l'utilisateur a déjà terminé : {', '.join(name(d) for d in a.completed)} ; il veut maintenant : "
+                f"{', '.join(name(d) for d in a.wanted)}. Ne décris pas le parcours déjà terminé : réponds sur la "
+                "formation souhaitée (conditions d'accès depuis son parcours, procédure, spécialités) d'après les "
+                "documents fournis")
     if not a.wanted or len(a.anchors) < 2:
         return ""
-    name = lambda d: f"{index.docs[d].get('formation') or d} ({index.docs[d].get('etablissement')})"  # noqa: E731
     others = [d for d in a.anchors if d not in a.wanted]
     return (f"formation souhaitée par l'utilisateur : {', '.join(name(d) for d in a.wanted)} ; "
             f"autre formation mentionnée : {', '.join(name(d) for d in others)}. Réponds d'abord sur la formation "
@@ -549,8 +767,15 @@ _AMOUNT = re.compile(r"(?<![\d.,])(\d{1,3}(?:[   .,]\d{3})+|\d+)(?:[.,]\d{1,2
                      re.I)
 
 
+# Borne basse d'une fourchette (« 1500 à 2500 euros », « 1 200 - 1 500 DT ») : l'unité n'est écrite qu'une fois
+_AMOUNT_RANGE = re.compile(r"(?<![\d.,])(\d{1,3}(?:[   .,]\d{3})+|\d+)\s*(?:à|a|-|–|to|حتى|الى|إلى)\s*"
+                           r"(?=(?:\d{1,3}(?:[   .,]\d{3})+|\d+)(?:[.,]\d{1,2})?\s*(?:(?:DT|TND|dinars?|euros?|EUR)\b|€))",
+                           re.I)
+
+
 def amounts_in(text: str) -> set:
-    return {re.sub(r"\D", "", m.group(1)) for m in _AMOUNT.finditer(text or "")}
+    found = {re.sub(r"\D", "", m.group(1)) for m in _AMOUNT.finditer(text or "")}
+    return found | {re.sub(r"\D", "", m.group(1)) for m in _AMOUNT_RANGE.finditer(text or "")}
 
 
 def fix_acronyms(text: str) -> Tuple[str, List[str]]:

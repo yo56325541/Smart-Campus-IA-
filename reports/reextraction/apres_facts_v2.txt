@@ -1,0 +1,57 @@
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (23s) 
+[OK ] f02 (22s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f03 (20s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (26s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f05 (22s) 
+[OK ] f06 (14s) 
+[OK ] f07 (12s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (16s) 
+[OK ] f09 (20s) 
+[OK ] f10 (20s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (21s) 
+[OK ] du1 (13s) 
+[OK ] du2 (15s) 
+[OK ] du3 (15s) 
+[OK ] du4 (12s) 
+[OK ] p01 (18s) 
+[KO ] p02 (18s) valeurs manquantes ['MP']
+[OK ] p03 (13s) 
+[OK ] p04 (17s) 
+[OK ] p05 (15s) 
+[OK ] b01 (15s) 
+[OK ] b02 (16s) 
+[OK ] b03 (16s) 
+[OK ] n01 (14s) 
+[OK ] n02 (15s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/licence-demo-aquaculture-intelligente/']
+[OK ] n03 (27s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (5s) 
+[KO ] n06 (21s) pas de refus explicite
+[OK ] o01 (33s) 
+[OK ] o02 (23s) 
+[KO ] o03 (14s) hors offre non signalé
+[OK ] h01 (14s) 
+[OK ] h02 (15s) 
+[OK ] h03 (15s) 
+[OK ] h04 (19s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (22s) 
+
+Total : 33/37
+par kind  : absent 6/6, oos 2/3, refuse 4/6, value 21/22
+par fact  : - 6/9, debouches 3/3, duree 4/4, frais 16/16, prerequis 4/5
+par lang  : arabizi 11/11, en 4/4, fr 11/12, mixte 2/3, tn 5/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 15.9 s, max 32.8 s

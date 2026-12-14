@@ -1,0 +1,11 @@
+cases                54
+exactitude           52/54
+par_outil            {'booking': '8/8', 'competence': '5/5', 'equivalence': '6/6', 'human_handoff': '6/6', 'orientation': '5/6', 'preinscription': '5/6', 'rag': '17/17'}
+par_langue           {'ar_tn': '9/9', 'arabizi': '8/10', 'en': '8/8', 'fr': '27/27'}
+vers_humain_a_tort   0
+secours              0
+actions_etudiant     9/9
+latence_p50_ms       3032
+latence_p95_ms       4837
+  [r27] visiteur 3andi bac technique w n7eb el electronique, chnowa tnasa7ni ? → rag (proposé rag, 0.95, llm) attendu orientation
+  [r50] etudiant n7eb netsajel fel licence finance isb → rag (proposé rag, 0.95, llm) attendu preinscription

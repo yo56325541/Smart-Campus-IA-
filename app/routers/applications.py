@@ -586,6 +586,15 @@ def review_equivalence(
     eq.decision_notes = body.decision_notes.strip()
     eq.reviewed_by = reviewer.id
     eq.updated_at = datetime.now(timezone.utc)
+    if body.status in (EquivalenceStatus.approved, EquivalenceStatus.rejected):
+        # Tâche 12 : le candidat est prévenu de la décision (journal des notifications)
+        from ..notifications import _queue
+        verdict = "validée" if body.status == EquivalenceStatus.approved else "refusée"
+        program = eq.target_program.name if eq.target_program else "la formation visée"
+        _queue(db, eq.user_id, None, "decision_equivalence", f"Demande d'équivalence {verdict}",
+               f"Votre demande d'équivalence ({eq.source_diploma} → {program}, {eq.requested_level}) a été "
+               f"{verdict} par un responsable." + (f" Motif : {eq.decision_notes}" if eq.decision_notes else ""),
+               send_now=True)
     db.commit()
     db.refresh(eq)
     logger.info(f"AUDIT: Utilisateur '{reviewer.email}' a statué sur l'équivalence '{equivalence_id}' -> {body.status.value}")

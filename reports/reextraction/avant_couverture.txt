@@ -1,0 +1,50 @@
+=== 21:21:48 python -X utf8 scripts/corpus_coverage_benchmark.py --json reports/reextraction/avant_couverture.json
+[KO ] cv01 rang=1 ctx=False non_précisé=True (25s)
+[KO ] cv02 rang=1 ctx=False non_précisé=True (20s)
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[KO ] cv03 rang=1 ctx=False non_précisé=True (23s)
+[KO ] cv04 rang=1 ctx=False non_précisé=False (18s)
+[KO ] cv05 rang=1 ctx=True non_précisé=True (14s)
+[OK ] cv06 rang=1 ctx=False non_précisé=True (15s)
+[KO ] cv07 rang=1 ctx=False non_précisé=True (14s)
+[KO ] cv08 rang=1 ctx=False non_précisé=True (13s)
+[KO ] cv09 rang=1 ctx=False non_précisé=True (13s)
+[KO ] cv10 rang=1 ctx=False non_précisé=False (18s)
+[KO ] cv11 rang=1 ctx=True non_précisé=True (14s)
+[KO ] cv12 rang=1 ctx=True non_précisé=True (15s)
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[OK ] cv13 rang=1 ctx=True non_précisé=False (25s)
+[KO ] cv14 rang=None ctx=False non_précisé=False (15s)
+[KO ] cv15 rang=1 ctx=False non_précisé=False (12s)
+[KO ] cv16 rang=1 ctx=False non_précisé=True (28s)
+[KO ] cv17 rang=1 ctx=False non_précisé=False (16s)
+[KO ] cv18 rang=1 ctx=False non_précisé=True (12s)
+[KO ] cv19 rang=1 ctx=True non_précisé=True (13s)
+[OK ] cv20 rang=1 ctx=True non_précisé=True (16s)
+[KO ] cv21 rang=2 ctx=False non_précisé=True (12s)
+[KO ] cv22 rang=1 ctx=False non_précisé=False (13s)
+[KO ] cv23 rang=1 ctx=False non_précisé=False (25s)
+[OK ] cv24 rang=None ctx=True non_précisé=True (17s)
+[KO ] cv25 rang=None ctx=False non_précisé=False (15s)
+[KO ] cv26 rang=None ctx=False non_précisé=False (12s)
+[KO ] cv27 rang=1 ctx=False non_précisé=False (18s)
+[KO ] cv28 rang=1 ctx=False non_précisé=True (15s)
+[KO ] cv29 rang=1 ctx=False non_précisé=False (16s)
+[KO ] cv30 rang=1 ctx=False non_précisé=True (14s)
+[OK ] cv31 rang=1 ctx=None non_précisé=True (14s)
+[OK ] cv32 rang=None ctx=None non_précisé=True (16s)
+{
+ "n": 32,
+ "recall@1": 0.812,
+ "recall@3": 0.844,
+ "recall@5": 0.844,
+ "context_recall": 0.233,
+ "context_chars_mean": 509,
+ "clarifications": 0,
+ "accuracy": "6/32",
+ "accuracy_value": "4/30",
+ "not_stated_rate_value": 0.6,
+ "invented_amounts": 0,
+ "latency_p50_s": 15.1,
+ "latency_max_s": 28.0
+}

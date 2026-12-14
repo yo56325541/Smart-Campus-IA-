@@ -1,0 +1,55 @@
+URL: https://iit.tn/genie-logiciel-systemes-intelligents/
+HTTP: 200
+TITLE: Licence Génie Logiciel à Sfax | Web et Mobile – IIT
+
+Pré-requis
+BAC (Math – Sciences – Informatique – économie & Gestion – Technique)
+Frais national
+667DT/9 mois*
+Frais international
+189€/9 mois*
+Contact
+Omar.Khrouf@iit.ens.tn
+Objectif de la formation
+Cette licence prépare les étudiants à concevoir, développer, tester et déployer des applications logicielles modernes répondant aux besoins des entreprises. Elle couvre l’ensemble du cycle de développement logiciel en intégrant les technologies web, mobiles, cloud et les approches de développement intelligent.
+Plans d'études
+Principaux modules :
+Programmation Orientée Objet
+Génie Logiciel
+Développement Web
+Développement Mobile
+Bases de données
+Tests logiciels
+Services Réseaux
+Big Data
+Business Intelligence
+Virtualisation & Cloud
+DevOps
+Développement d’applications intelligentes
+Résultat d'apprentissage
+Compétences clés :
+Conception et développement logiciel
+Développement Web et Mobile
+Génie Logiciel
+Bases de données relationnelles et NoSQL
+Développement Cloud
+DevOps
+Business Intelligence
+Méthodes Agile et gestion de projets
+Référentiel métiers
+Débouchés professionnels
+Software Engineer
+Full Stack Developer
+Développeur Web
+Développeur Mobile
+Ingénieur DevOps
+Analyste fonctionnel
+Chef de projet informatique
+Consultant en transformation digitale
+Route de tunis km 10, Technopole El Ons, Sfax
+Route Mharza km 1,5 Sfax, Tunisie
+(+216) 70 28 26 00
+info@iit.tn
+Copyright by IIT Developers © All rights reserved.
+Nous utilisons des cookies pour vous garantir la meilleure expérience sur notre site web. Si vous continuez à utiliser ce site, nous supposerons que vous en êtes satisfait.
+OK

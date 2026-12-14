@@ -1,0 +1,65 @@
+{
+ "engine": "rules",
+ "total": 2,
+ "n": 5,
+ "cases": [
+  {
+   "id": "h01",
+   "q": "Et pour la licence en droit des affaires ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "absent",
+   "s": 10.9,
+   "fails": [
+    "montants absents des documents ['10800', '1200']",
+    "ne dit pas que l'information est absente",
+    "montant donné ['10800', '1200']"
+   ],
+   "resp": "D'après **[licence-droit-des-affaires-isb]** (ISB) :\n\n- Tarifs indicatifs : 1200 DT par mois (10800 DT par an).\n\n> ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-droit-des-affaires-isb]` — https://isb.tn/droit-des-affaires-2/\n\n> ⚠️ **Vérification automatique** : le(s) montant(s) 10800, 1200 ne figure(nt) pas dans les documents officiels fournis pour cette réponse. Merci de ne pas en tenir compte et de vérifier auprès de l'administration : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn."
+  },
+  {
+   "id": "h02",
+   "q": "w el master MBA ?",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "absent",
+   "s": 7.3,
+   "fails": [
+    "ne dit pas que l'information est absente"
+   ],
+   "resp": "7asb `[master-mba-isb]` (ISB) 3la **MBA** :\n\n- Premier et unique MBA de Sfax.\n- Intègre l'IA dans les décisions stratégiques, le leadership et l'innovation digitale.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/"
+  },
+  {
+   "id": "h03",
+   "q": "و الإدارة ؟",
+   "lang": "tn",
+   "fact": "frais",
+   "kind": "absent",
+   "s": 2.2,
+   "fails": [],
+   "resp": "حسب [licence-comptabilite-isb] : الإدارة موش مذكورة في الوثائق الرسمية.\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة.\n\n👉 المعلومة هاذي موش في الوثائق الرسمية. نجم نبعث سؤالك لمستشار من المؤسسة، ولا تنجم تتصل بيهم مباشرة : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn."
+  },
+  {
+   "id": "h04",
+   "q": "and SEIER?",
+   "lang": "en",
+   "fact": "frais",
+   "kind": "value",
+   "s": 9.5,
+   "fails": [
+    "valeurs manquantes ['567']"
+   ],
+   "resp": "According to **SEIER** (`Systèmes Électriques Intelligents, Energies Renouvelables`) from **IIT** (`Institut International de Technologie`):\n\n- Licence en systèmes électriques intelligents, Smart Grids, énergies renouvelables (solaire photovoltaïque, éolien, stockage), IA et IoT.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-seier-iit]` — https://iit.tn/licence-en-systemes-electriques-intelligents-energies-renouvelables/"
+  },
+  {
+   "id": "h05",
+   "q": "et l'architecture ?",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "s": 8.6,
+   "fails": [],
+   "resp": "D'après **[architecture-iit]** (IIT) :\n\n- Frais : 776 DT / 9 mois (soit 6984 DT de scolarité) + droit d'inscription 800 DT.\n\n> ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/"
+  }
+ ]
+}

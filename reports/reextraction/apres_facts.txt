@@ -1,0 +1,57 @@
+=== 22:02:30 python -X utf8 scripts/facts_benchmark.py --engine qwen --json reports/reextraction/apres_facts.json
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (19s) 
+[OK ] f02 (20s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f03 (19s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (25s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[KO ] f05 (26s) ne dit pas que l'information est absente; montant donné ['234', '556', '800']
+[OK ] f06 (16s) 
+[OK ] f07 (14s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (21s) 
+[OK ] f09 (23s) 
+[KO ] f10 (23s) ne dit pas que l'information est absente; montant donné ['234', '611', '800']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f11 (17s) 
+[OK ] du1 (15s) 
+[KO ] du2 (18s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] du3 (16s) 
+[KO ] du4 (14s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] p01 (21s) 
+[KO ] p02 (21s) valeurs manquantes ['MP']
+[OK ] p03 (16s) 
+[OK ] p04 (19s) 
+[OK ] p05 (16s) 
+[OK ] b01 (13s) 
+[OK ] b02 (15s) 
+[OK ] b03 (16s) 
+[OK ] n01 (17s) 
+[OK ] n02 (15s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/filieres-ingenieur/aquaculture-intelligente/']
+[KO ] n03 (24s) pas de refus explicite; pas d'orientation vers un humain
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (5s) 
+[KO ] n06 (19s) pas de refus explicite
+[OK ] o01 (36s) 
+[OK ] o02 (12s) 
+[OK ] o03 (12s) 
+[OK ] h01 (14s) 
+[OK ] h02 (14s) 
+[OK ] h03 (15s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+[OK ] h04 (23s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (17s) 
+
+Total : 29/37
+par kind  : absent 6/10, oos 3/3, refuse 3/6, value 17/18
+par fact  : - 6/9, debouches 3/3, duree 2/4, frais 14/16, prerequis 4/5
+par lang  : arabizi 10/11, en 4/4, fr 10/12, mixte 2/3, tn 3/7
+réponses avec un chiffre inventé ou mal attribué : 4/37
+latence p50 16.8 s, max 36.3 s

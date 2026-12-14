@@ -1,0 +1,52 @@
+Documents cités sans avoir été fournis : ['licence-informatique-presentation-generale-iit']
+[OK ] f01 (35s) 
+[OK ] f02 (25s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f03 (23s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (29s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f05 (27s) 
+[OK ] f06 (17s) 
+[OK ] f07 (12s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (18s) 
+[OK ] f09 (23s) 
+[OK ] f10 (24s) 
+[OK ] f11 (26s) 
+[OK ] du1 (15s) 
+[OK ] du2 (21s) 
+[OK ] du3 (18s) 
+[OK ] du4 (15s) 
+[OK ] p01 (22s) 
+[KO ] p02 (23s) valeurs manquantes ['MP']
+[OK ] p03 (15s) 
+[OK ] p04 (21s) 
+[OK ] p05 (19s) 
+[OK ] b01 (21s) 
+[OK ] b02 (20s) 
+[OK ] b03 (19s) 
+[OK ] n01 (21s) 
+[OK ] n02 (18s) 
+[OK ] n03 (20s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (6s) 
+[KO ] n06 (24s) pas de refus explicite
+[OK ] o01 (43s) 
+Documents cités sans avoir été fournis : ['catalogue-formations-isb']
+[OK ] o02 (24s) 
+[OK ] o03 (42s) 
+[OK ] h01 (16s) 
+[OK ] h02 (15s) 
+[OK ] h03 (18s) 
+[OK ] h04 (20s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (22s) 
+
+Total : 34/37
+par kind  : absent 6/6, oos 3/3, refuse 4/6, value 21/22
+par fact  : - 7/9, debouches 3/3, duree 4/4, frais 16/16, prerequis 4/5
+par lang  : arabizi 11/11, en 4/4, fr 11/12, mixte 2/3, tn 6/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 20.6 s, max 42.6 s

@@ -204,9 +204,8 @@ def preview_equivalence(body: EquivalencePreAnalysisIn, user: User = Depends(get
 @router.post("/users/me/competence-assessment/start", response_model=CompetenceTurnOut)
 def start_competence(user: User = Depends(require_candidat), db: Session = Depends(get_db)):
     message = competence.start(db, user)
-    st = (competence.active(db, user).state or {})
-    return CompetenceTurnOut(status="in_progress", message=message, question_index=st.get("index", 0) + 1,
-                             total_questions=len(st.get("plan", [])) + 1)
+    idx, total = competence.progress(competence.active(db, user).state or {})
+    return CompetenceTurnOut(status="in_progress", message=message, question_index=idx, total_questions=total)
 
 
 @router.post("/users/me/competence-assessment/answer", response_model=CompetenceTurnOut)
@@ -219,9 +218,19 @@ def answer_competence(body: CompetenceAnswerIn, user: User = Depends(require_can
         last = competence.latest_report(db, user)
         return CompetenceTurnOut(status="completed" if last else "abandoned", message=message,
                                  report=last.report if last else None)
-    st = current.state or {}
-    return CompetenceTurnOut(status="in_progress", message=message, question_index=st.get("index", 0) + 1,
-                             total_questions=len(st.get("plan", [])) + 1)
+    idx, total = competence.progress(current.state or {})
+    return CompetenceTurnOut(status="in_progress", message=message, question_index=idx, total_questions=total)
+
+
+@router.get("/users/me/competence-assessment", response_model=CompetenceTurnOut)
+def competence_progress(user: User = Depends(require_candidat), db: Session = Depends(get_db)):
+    """Progression de l'entretien en cours (tâche 17) : question posée, numéro et total."""
+    current = competence.active(db, user)
+    if current is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Aucun entretien de compétences en cours")
+    idx, total = competence.progress(current.state or {})
+    return CompetenceTurnOut(status="in_progress", message=competence.start(db, user), question_index=idx,
+                             total_questions=total)
 
 
 @router.get("/users/me/competence-report", response_model=CompetenceTurnOut)

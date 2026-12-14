@@ -1,0 +1,1349 @@
+{
+ "embedding_backend": "ollama",
+ "results": [
+  {
+   "pipeline": "graph",
+   "cases": 77,
+   "hit@1": 0.88,
+   "hit@3": 0.88,
+   "MRR": 0.88,
+   "hard_hit@1": 0.839,
+   "hard_MRR": 0.839,
+   "wrong_first_doc": 1,
+   "clarify_accuracy": 0.987,
+   "completed_detected": "6/8",
+   "llm_nlu_calls": 77,
+   "latency_ms_mean": 4372.52,
+   "latency_ms_p95": 5834.34,
+   "rows": [
+    {
+     "id": "prepa_vers_ingenieur_arabizi",
+     "q": "ena kamalt prepa w n7eb na3mil cycle ingenieur",
+     "docs": [
+      "criteres-admission-ingenierie-iit-pdf"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 6489.81,
+     "route": "retrieve"
+    },
+    {
+     "id": "prepa_vers_civil_fr",
+     "q": "J'ai terminé la prépa MP, je voudrais intégrer le génie civil",
+     "docs": [
+      "ingenierie-genie-civil-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": false,
+     "llm_calls": 1,
+     "ms": 4105.97,
+     "route": "retrieve"
+    },
+    {
+     "id": "prepa_vers_ingenieur_ar",
+     "q": "كملت البريبا و نحب نقرا مهندس",
+     "docs": [
+      "criteres-admission-ingenierie-iit-pdf",
+      "procedure-admission-ingenierie-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 3912.54,
+     "route": "retrieve"
+    },
+    {
+     "id": "licence_info_vers_ing_info",
+     "q": "5lest licence informatique, nnajem nod5el cycle ingenieur informatique ?",
+     "docs": [
+      "ingenierie-genie-informatique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 5247.12,
+     "route": "retrieve"
+    },
+    {
+     "id": "apres_prepa_quoi",
+     "q": "après la prépa, comment accéder au cycle ingénieur à l'IIT ?",
+     "docs": [
+      "criteres-admission-ingenierie-iit-pdf"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4679.89,
+     "route": "retrieve"
+    },
+    {
+     "id": "actuellement_prepa",
+     "q": "je suis en 2ème année prépa, quelles filières d'ingénieur puis-je choisir ?",
+     "docs": [
+      "cycle-preparatoire-iit"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": true,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3659.12,
+     "route": "retrieve"
+    },
+    {
+     "id": "licence_compta_vers_mastere",
+     "q": "j'ai obtenu ma licence en comptabilité, je veux faire le mastère comptabilité",
+     "docs": [
+      "mastere-comptabilite-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": false,
+     "llm_calls": 1,
+     "ms": 4908.5,
+     "route": "retrieve"
+    },
+    {
+     "id": "licence_finance_vers_master",
+     "q": "kamalt licence finance w n7eb master finance",
+     "docs": [
+      "master-science-finance-isb",
+      "mastere-finance-entreprise-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 4692.67,
+     "route": "retrieve"
+    },
+    {
+     "id": "deux_formations_souhait",
+     "q": "prepa ? je veux licence info",
+     "docs": [
+      "cycle-preparatoire-iit"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4714.15,
+     "route": "retrieve"
+    },
+    {
+     "id": "frais_prepa_simple",
+     "q": "chnowa el frais mta3 prepa",
+     "docs": [
+      "cycle-preparatoire-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4439.92,
+     "route": "retrieve"
+    },
+    {
+     "id": "frais_meca_fr",
+     "q": "Quels sont les frais de la licence mécatronique ?",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4025.04,
+     "route": "retrieve"
+    },
+    {
+     "id": "frais_info_ar",
+     "q": "قدّاش الفلوس متاع الليسانس انفورماتيك ؟",
+     "docs": [
+      "licence-informatique-presentation-generale-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3907.11,
+     "route": "retrieve"
+    },
+    {
+     "id": "conditions_isb",
+     "q": "kifeh netsajel fel ISB ?",
+     "docs": [
+      "admission-et-preinscription-isb",
+      "mastere-audit-interne-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3303.9,
+     "route": "retrieve"
+    },
+    {
+     "id": "bourse_iit",
+     "q": "famma bourse fel IIT ?",
+     "docs": [
+      "bourses-iit",
+      "frais-et-conditions-generales-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3279.99,
+     "route": "retrieve"
+    },
+    {
+     "id": "debouches_cyber",
+     "q": "chnowa el khidma ba3d licence cyber ?",
+     "docs": [
+      "licence-reseaux-cybersecurite-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4982.6,
+     "route": "retrieve"
+    },
+    {
+     "id": "paraphrase_robot",
+     "q": "je veux construire des robots et programmer des cartes électroniques",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 2969.75,
+     "route": "retrieve"
+    },
+    {
+     "id": "paraphrase_ia",
+     "q": "je m'intéresse à l'intelligence artificielle et à l'analyse des données",
+     "docs": [
+      "licence-big-data-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3455.5,
+     "route": "retrieve"
+    },
+    {
+     "id": "paraphrase_batiment",
+     "q": "n7eb nebni ponts w batiments",
+     "docs": [
+      "ingenierie-genie-civil-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3218.99,
+     "route": "retrieve"
+    },
+    {
+     "id": "paraphrase_banque",
+     "q": "je souhaite travailler dans une banque après mes études",
+     "docs": [
+      "licence-finance-isb",
+      "licence-transport-logistique-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3883.87,
+     "route": "retrieve"
+    },
+    {
+     "id": "paraphrase_ventes",
+     "q": "réseaux sociaux, publicité et e-commerce",
+     "docs": [
+      "licence-reseaux-cybersecurite-iit",
+      "criteres-admission-ingenierie-iit-pdf"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3727.24,
+     "route": "retrieve"
+    },
+    {
+     "id": "suivi_prix",
+     "q": "9adech ?",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4272.73,
+     "route": "retrieve"
+    },
+    {
+     "id": "suivi_debouches",
+     "q": "w ba3d chnowa nekhdem ?",
+     "docs": [
+      "licence-big-data-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4002.65,
+     "route": "retrieve"
+    },
+    {
+     "id": "vague_prix",
+     "q": "C'est combien ?",
+     "docs": [],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3527.13,
+     "route": "clarify"
+    },
+    {
+     "id": "vague_kifeh",
+     "q": "kifeh ?",
+     "docs": [],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 2287.47,
+     "route": "clarify"
+    },
+    {
+     "id": "faute_frappe",
+     "q": "les frais de la licnce mecatronik",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4209.15,
+     "route": "retrieve"
+    },
+    {
+     "id": "ing_procedes_ar",
+     "q": "نحب نعرف على هندسة الطرائق (génie des procédés)",
+     "docs": [
+      "ingenierie-genie-procedes-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4230.82,
+     "route": "retrieve"
+    },
+    {
+     "id": "mba_cout",
+     "q": "MBA ISB 9adech yeklef ?",
+     "docs": [
+      "master-mba-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4020.73,
+     "route": "retrieve"
+    },
+    {
+     "id": "comparaison",
+     "q": "quelle différence entre la licence génie logiciel et la licence big data ?",
+     "docs": [
+      "licence-genie-logiciel-iit",
+      "licence-big-data-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4907.53,
+     "route": "retrieve"
+    },
+    {
+     "id": "droit_apres_bac",
+     "q": "bac lettres w n7eb na9ra droit",
+     "docs": [
+      "licence-business-economics-isb"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4343.83,
+     "route": "retrieve"
+    },
+    {
+     "id": "architecte",
+     "q": "je rêve de devenir architecte",
+     "docs": [
+      "architecture-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3015.39,
+     "route": "retrieve"
+    },
+    {
+     "id": "actuel_prepa_sans_cible",
+     "q": "ena 9a3ed n9ra fi prepa, chnowa el options mte3i ba3d ?",
+     "docs": [
+      "licence-transport-logistique-isb",
+      "licence-droit-prive-isb"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3681.44,
+     "route": "retrieve"
+    },
+    {
+     "id": "licence_finance_suite",
+     "q": "j'ai fini ma licence en finance, quelle suite possible chez vous ?",
+     "docs": [
+      "mastere-finance-entreprise-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 3746.89,
+     "route": "retrieve"
+    },
+    {
+     "id": "licence_compta_suite_ar",
+     "q": "كملت ليسانس محاسبة، شنوة نجم نكمل ؟",
+     "docs": [
+      "mastere-comptabilite-isb",
+      "mastere-finance-entreprise-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": true,
+     "llm_calls": 1,
+     "ms": 3944.18,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_00",
+     "q": "je veux devenir avocat",
+     "docs": [
+      "licence-droit-des-affaires-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3172.31,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_01",
+     "q": "études pour travailler comme juriste d'entreprise",
+     "docs": [
+      "licence-droit-des-affaires-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 16082.89,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_02",
+     "q": "énergie solaire et éoliennes",
+     "docs": [
+      "licence-seier-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5086.76,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_03",
+     "q": "nheb nekhdem fil énergies renouvelables",
+     "docs": [
+      "licence-seier-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5467.67,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_04",
+     "q": "robots et drones",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3810.71,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_05",
+     "q": "fabrication de robots industriels et automatisation",
+     "docs": [
+      "licence-mecatronique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4752.29,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_06",
+     "q": "travailler dans la cybersécurité",
+     "docs": [
+      "licence-reseaux-cybersecurite-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5015.26,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_07",
+     "q": "protéger les réseaux contre les hackers",
+     "docs": [
+      "licence-reseaux-cybersecurite-iit",
+      "criteres-admission-ingenierie-iit-pdf"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3733.31,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_08",
+     "q": "devenir data scientist en intelligence artificielle",
+     "docs": [
+      "licence-big-data-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4398.99,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_09",
+     "q": "nheb na9ra machine learning w deep learning",
+     "docs": [
+      "licence-big-data-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4944.71,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_10",
+     "q": "développer des applications web et mobiles",
+     "docs": [
+      "licence-genie-logiciel-iit",
+      "ingenierie-genie-informatique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3472.52,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_11",
+     "q": "devenir développeur full stack",
+     "docs": [
+      "licence-genie-logiciel-iit",
+      "licence-business-intelligence-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3283.27,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_12",
+     "q": "objets connectés et électronique embarquée",
+     "docs": [
+      "licence-systemes-embarques-iot-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5118.98,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_13",
+     "q": "tableaux de bord Power BI pour l'entreprise",
+     "docs": [
+      "licence-business-intelligence-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4146.14,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_14",
+     "q": "comptable dans un cabinet d'expertise",
+     "docs": [
+      "licence-comptabilite-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5004.58,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_15",
+     "q": "devenir expert comptable",
+     "docs": [
+      "licence-comptabilite-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4474.99,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_16",
+     "q": "travailler dans une banque ou la bourse",
+     "docs": [
+      "licence-finance-isb",
+      "mastere-finance-entreprise-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3449.53,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_17",
+     "q": "gestion de portefeuille et marchés financiers",
+     "docs": [
+      "licence-finance-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3695.51,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_18",
+     "q": "community manager réseaux sociaux",
+     "docs": [
+      "licence-reseaux-cybersecurite-iit",
+      "ingenierie-genie-informatique-iit"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4619.97,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_19",
+     "q": "nheb nekhdem fil marketing digital",
+     "docs": [
+      "mastere-marketing-digital-fr-isb",
+      "master-marketing-digital-anglais-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5074.88,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_20",
+     "q": "recrutement et gestion du personnel",
+     "docs": [
+      "licence-ressources-humaines-isb",
+      "licence-management-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3873.6,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_21",
+     "q": "supply chain et gestion des stocks",
+     "docs": [
+      "licence-logistique-production-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4912.97,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_22",
+     "q": "diriger une PME",
+     "docs": [
+      "licence-management-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4025.31,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_23",
+     "q": "études d'économie et de mondialisation",
+     "docs": [
+      "licence-business-economics-isb",
+      "licence-transport-logistique-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4331.25,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_24",
+     "q": "licence d'administration des affaires en anglais",
+     "docs": [
+      "licence-business-administration-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4303.0,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_25",
+     "q": "construire des ponts et des bâtiments",
+     "docs": [
+      "ingenierie-genie-civil-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3848.55,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_26",
+     "q": "devenir architecte",
+     "docs": [
+      "architecture-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3291.01,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_27",
+     "q": "industrie chimique et procédés",
+     "docs": [
+      "ingenierie-genie-procedes-iit",
+      "criteres-admission-ingenierie-iit-pdf"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5707.97,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_28",
+     "q": "conception mécanique et calcul de structures",
+     "docs": [
+      "ingenierie-genie-mecanique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4603.71,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_29",
+     "q": "optimiser la production en usine lean",
+     "docs": [
+      "licence-logistique-production-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4591.42,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_30",
+     "q": "école d'ingénieur en informatique",
+     "docs": [
+      "ingenierie-genie-informatique-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4563.94,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_31",
+     "q": "classes préparatoires maths physique",
+     "docs": [
+      "cycle-preparatoire-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4051.18,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_32",
+     "q": "aide financière pour payer mes études",
+     "docs": [
+      "mastere-finance-entreprise-isb",
+      "licence-finance-isb"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3433.4,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_33",
+     "q": "comment s'inscrire à l'ISB",
+     "docs": [
+      "admission-et-preinscription-isb",
+      "mastere-audit-interne-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3435.38,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_34",
+     "q": "dossier d'admission en cycle ingénieur",
+     "docs": [
+      "criteres-admission-ingenierie-iit-pdf",
+      "procedure-admission-ingenierie-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4271.35,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_35",
+     "q": "frais d'inscription à l'IIT",
+     "docs": [
+      "frais-et-conditions-generales-iit",
+      "licence-informatique-presentation-generale-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3564.45,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_36",
+     "q": "MBA pour cadres",
+     "docs": [
+      "master-mba-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 4306.47,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_37",
+     "q": "audit interne et contrôle de gestion",
+     "docs": [
+      "mastere-audit-interne-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5879.51,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_38",
+     "q": "agroalimentaire et marketing des produits",
+     "docs": [
+      "mastere-management-marketing-agroalimentaire-isb",
+      "licence-marketing-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5885.47,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_39",
+     "q": "grande distribution et relation client",
+     "docs": [
+      "mastere-marketing-distribution-relation-client-isb",
+      "mastere-marketing-digital-fr-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3159.13,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_40",
+     "q": "droit des affaires et conformité compliance",
+     "docs": [
+      "licence-droit-des-affaires-isb"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5834.34,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_41",
+     "q": "شنوة نقرا باش نولي محامي",
+     "docs": [
+      "mastere-droit-affaires-co-construit-isb"
+     ],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3411.6,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_42",
+     "q": "nheb na9ra informatique w réseaux",
+     "docs": [
+      "licence-informatique-presentation-generale-iit"
+     ],
+     "rank": 1,
+     "hit1": true,
+     "hit3": true,
+     "rr": 1.0,
+     "bad1": false,
+     "clarify_ok": true,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 5032.83,
+     "route": "retrieve"
+    },
+    {
+     "id": "embed_43",
+     "q": "khidma fil banque",
+     "docs": [],
+     "rank": null,
+     "hit1": false,
+     "hit3": false,
+     "rr": 0.0,
+     "bad1": false,
+     "clarify_ok": false,
+     "completed_ok": null,
+     "llm_calls": 1,
+     "ms": 3767.61,
+     "route": "clarify"
+    }
+   ]
+  }
+ ]
+}

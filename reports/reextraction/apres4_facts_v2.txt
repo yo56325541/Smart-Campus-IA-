@@ -1,0 +1,52 @@
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (24s) 
+[OK ] f02 (21s) 
+[OK ] f03 (16s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (26s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f05 (17s) 
+[OK ] f06 (14s) 
+[KO ] f07 (9s) refus ou « non indiqué » alors que l'information existe; valeurs manquantes ['800']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (14s) 
+[OK ] f09 (20s) 
+[OK ] f10 (20s) 
+[OK ] f11 (21s) 
+[OK ] du1 (13s) 
+[OK ] du2 (16s) 
+[OK ] du3 (15s) 
+[OK ] du4 (12s) 
+[OK ] p01 (18s) 
+[KO ] p02 (19s) valeurs manquantes ['MP']
+[OK ] p03 (17s) 
+[OK ] p04 (17s) 
+[OK ] p05 (15s) 
+[OK ] b01 (15s) 
+[OK ] b02 (15s) 
+[OK ] b03 (16s) 
+[OK ] n01 (16s) 
+[OK ] n02 (14s) 
+[OK ] n03 (15s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (9s) 
+[KO ] n06 (18s) pas de refus explicite
+Documents cités sans avoir été fournis : ['ingenierie-genie-industriel-iit', 'ingenierie-genie-mecanique-iit', 'licence-gestion-isb', 'licence-marketing-isb']
+[OK ] o01 (27s) 
+[OK ] o02 (22s) 
+[KO ] o03 (13s) hors offre non signalé
+[OK ] h01 (13s) 
+[OK ] h02 (14s) 
+[OK ] h03 (15s) 
+[OK ] h04 (17s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (17s) 
+
+Total : 32/37
+par kind  : absent 6/6, oos 2/3, refuse 4/6, value 20/22
+par fact  : - 6/9, debouches 3/3, duree 4/4, frais 15/16, prerequis 4/5
+par lang  : arabizi 11/11, en 3/4, fr 11/12, mixte 2/3, tn 5/7
+réponses avec un chiffre inventé ou mal attribué : 0/37
+latence p50 15.6 s, max 26.6 s

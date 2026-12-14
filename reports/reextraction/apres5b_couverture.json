@@ -1,0 +1,633 @@
+{
+ "summary": {
+  "n": 32,
+  "recall@1": 0.938,
+  "recall@3": 0.938,
+  "recall@5": 0.938,
+  "context_recall": 0.933,
+  "context_chars_mean": 1746,
+  "clarifications": 0,
+  "accuracy": "26/32",
+  "accuracy_value": "24/30",
+  "not_stated_rate_value": 0.033,
+  "invented_amounts": 0,
+  "latency_p50_s": 16.2,
+  "latency_max_s": 34.3
+ },
+ "rows": [
+  {
+   "id": "cv01",
+   "lang": "fr",
+   "fact": "modules",
+   "kind": "value",
+   "q": "Quels sont les modules de la licence génie logiciel à l'IIT ?",
+   "docs": [
+    "licence-genie-logiciel-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1551,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 27.0,
+   "resp": "D'après le document officiel `[licence-genie-logiciel-iit]` (IIT) sur **Génie Logiciel & Systèmes Intelligents** :\n\n- Principaux modules (page officielle) : Programmation Orientée Objet, Génie Logiciel, Développement Web, Développement Mobile, Bases de données, Tests logiciels, Services Réseaux, Big Data, Business Intelligence, Virtualisation & Cloud, DevOps, Développement d’applications intelligentes.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-genie-logiciel-iit]` — https://iit.tn/genie-logiciel-systemes-intelligents/"
+  },
+  {
+   "id": "cv02",
+   "lang": "arabizi",
+   "fact": "modules",
+   "kind": "value",
+   "q": "chnouma el modules mta3 licence big data ?",
+   "docs": [
+    "licence-big-data-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1533,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 20.5,
+   "resp": "7asb el document officiel `[licence-big-data-iit]` (IIT) 3la **Big Data et Analyse de données**, hedhom el ma3loumet elli mawjoudin :\n\n- Algorithmique & Programmation\n- Python\n- Bases de données\n- Data Engineering\n- Data Mining\n- Machine Learning\n- Deep Learning\n- Computer Vision\n- Big Data Technologies\n- Business Intelligence\n- Virtualisation & Cloud\n- MLOps\n- Architectures modernes de l’IA\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-big-data-iit]` — https://iit.tn/big-data-et-analyse-de-donnees/\n\nKen t7eb tafasil akther, ettasel bel administration directement."
+  },
+  {
+   "id": "cv03",
+   "lang": "ar_tn",
+   "fact": "modules",
+   "kind": "value",
+   "q": "شنوة المواد اللي نقراوها في إجازة الشبكات والأمن السيبراني ؟",
+   "docs": [
+    "licence-reseaux-cybersecurite-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1395,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 24.1,
+   "resp": "حسب الوثيقة الرسمية `[licence-reseaux-cybersecurite-iit]` (IIT) على **Réseaux et Cybersécurité**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Réseaux informatiques\n- Administration systèmes\n- Sécurité informatique\n- Audit des réseaux\n- Sécurité des données\n- Cyber Sécurité\n- Sécurité des réseaux\n- Virtualisation & Cloud\n- DevSecOps\n- Sécurité IoT\n- Architectures modernes de l’IA\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-reseaux-cybersecurite-iit]` — https://iit.tn/reseaux-et-cybersecurite/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة."
+  },
+  {
+   "id": "cv04",
+   "lang": "en",
+   "fact": "modules",
+   "kind": "value",
+   "q": "What modules are taught in the embedded systems and IoT licence?",
+   "docs": [
+    "licence-systemes-embarques-iot-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1412,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 20.5,
+   "resp": "From the official document `[licence-systemes-embarques-iot-iit]` (IIT) on **Systèmes Embarqués & Internet des Objets (IoT)**, here are the modules listed:\n\n- Électronique numérique\n- Traitement du signal\n- Réseaux industriels\n- Architecture IoT\n- Systèmes embarqués\n- Systèmes Temps Réel (RTOS)\n- Système sur Puce (SoC)\n- Réseaux sans fil\n- Sécurité IoT\n- Virtualisation & Cloud\n- Big Data\n- Architectures modernes de l’IA\n\n> ℹ️ Note: This list is extracted from the official document and may not be exhaustive. Information may be updated without notice.\n\n**Source:** `[licence-systemes-embarques-iot-iit]` — https://iit.tn/systemes-embarques-internet-des-objets-iot/"
+  },
+  {
+   "id": "cv05",
+   "lang": "fr",
+   "fact": "duree",
+   "kind": "value",
+   "q": "Combien d'années dure la licence business intelligence à l'ISB ?",
+   "docs": [
+    "licence-business-intelligence-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 3484,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 16.4,
+   "resp": "D'après le document officiel `[licence-business-intelligence-isb]` (ISB) sur **Business Intelligence (bilingue)** :\n\n- Durée : 3 ans.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/"
+  },
+  {
+   "id": "cv06",
+   "lang": "arabizi",
+   "fact": "duree",
+   "kind": "value",
+   "q": "9adech mn 3am yodkhel el MBA mta3 ISB ?",
+   "docs": [
+    "master-mba-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1863,
+   "clarify": false,
+   "ok": true,
+   "not_stated": true,
+   "invented": [],
+   "s": 19.0,
+   "resp": "7asb el document officiel `[master-mba-isb]` (ISB) 3la **Master of Business Administration (MBA)**, hedhom el ma3loumet elli mawjoudin :\n\n- Durée : 2 ans.\n- Rentrée : octobre.\n- Date limite d'inscription : 1er octobre.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/\n\nKen t7eb tafasil akther, ettasel bel administration directement.\n\n- **Master of Business Administration (MBA) (ISB)** — frais : ma mawjoudech fel documents officiels.\n\n👉 L'information hedhi mech fel documents officiels. Najem nb3ath so2alek l conseiller mta3 l'établissement, walla tnajem tkalmou direct : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn."
+  },
+  {
+   "id": "cv07",
+   "lang": "fr",
+   "fact": "langue",
+   "kind": "value",
+   "q": "Le Master of Science in Finance de l'ISB est enseigné en quelle langue ?",
+   "docs": [
+    "master-science-finance-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 2622,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 14.5,
+   "resp": "D'après le document officiel `[master-science-finance-isb]` (ISB) sur **Master of Science in Finance (option Finance Digitale)** :\n\n- Langue d'enseignement : anglais.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/"
+  },
+  {
+   "id": "cv08",
+   "lang": "fr",
+   "fact": "credits",
+   "kind": "value",
+   "q": "Combien de crédits compte le mastère professionnel en comptabilité ?",
+   "docs": [
+    "mastere-comptabilite-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 2170,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 15.7,
+   "resp": "D'après le document officiel `[mastere-comptabilite-isb]` (ISB) sur **Mastère Professionnel en Comptabilité** :\n\n- Crédits : 120 crédits.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[mastere-comptabilite-isb]` — https://isb.tn/program-mpc/"
+  },
+  {
+   "id": "cv09",
+   "lang": "fr",
+   "fact": "date",
+   "kind": "value",
+   "q": "Quelle est la date limite d'inscription en licence droit privé à l'ISB ?",
+   "docs": [
+    "licence-droit-prive-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 2468,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 15.4,
+   "resp": "D'après le document officiel `[licence-droit-prive-isb]` (ISB) sur **Droit Privé** :\n\n- Date limite d'inscription : 15 septembre.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-droit-prive-isb]` — https://isb.tn/droit-prive-2/"
+  },
+  {
+   "id": "cv10",
+   "lang": "ar_tn",
+   "fact": "date",
+   "kind": "value",
+   "q": "وقتاش آخر أجل للتسجيل في الماستر MBA ؟",
+   "docs": [
+    "master-mba-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1863,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 20.7,
+   "resp": "حسب الوثيقة الرسمية `[master-mba-isb]` (ISB) على **Master of Business Administration (MBA)**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Date limite d'inscription : 1er octobre.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[master-mba-isb]` — https://isb.tn/program-mba/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة."
+  },
+  {
+   "id": "cv11",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "q": "C'est combien les frais du cycle ingénieur génie civil ?",
+   "docs": [
+    "ingenierie-genie-civil-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1322,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 28.8,
+   "resp": "### Tarifs et frais de scolarité indicatifs :\nD'après les documents officiels fournis :\n\n**Génie Civil (IIT)** — frais : Ingénierie Génie Civil : 556 DT / 9 mois (national), 234 € / 9 mois (international) `[ingenierie-genie-civil-iit]`\n\n**Génie Civil (IIT)** — frais : Frais : 556 DT / 9 mois (national), 234 € / 9 mois (international) + droit d'inscription 800 DT `[ingenierie-genie-civil-iit]`\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Conditions générales IIT :** Droit d'inscription : 800 DT (tunisiens) ou 800 € (internationaux), en supplément des frais de scolarité `[frais-et-conditions-generales-iit]`\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Sources :**\n- `[ingenierie-genie-civil-iit]` — https://iit.tn/filieres-ingenieur/genie-civil/\n- `[frais-et-conditions-generales-iit]` — https://iit.tn/\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[frais-et-conditions-generales-iit]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle."
+  },
+  {
+   "id": "cv12",
+   "lang": "arabizi",
+   "fact": "frais",
+   "kind": "value",
+   "q": "9adech el frais mta3 genie mecanique fel IIT ?",
+   "docs": [
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1369,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 26.1,
+   "resp": "7asb el document officiel `[ingenierie-genie-mecanique-iit]` (IIT) 3la **Génie Mécanique**, hedhom el ma3loumet elli mawjoudin :\n\n- Frais : 611 DT / 9 mois (national), 234 € / 9 mois (international) + droit d'inscription 800 DT.\n\n> ⚠️ Les frais affichés valent pour la première année (nouveaux étudiants) ; majoration de 5 % par an à partir de la deuxième année.\n\n> ℹ️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.\n> ℹ️ Conditions générales : Droit d'inscription : 800 DT (tunisiens) ou 800 € (internationaux), en supplément des frais de scolarité.\n\n**Source :** `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/\n\nKen t7eb tafasil akther, ettasel bel administration directement."
+  },
+  {
+   "id": "cv13",
+   "lang": "en",
+   "fact": "frais",
+   "kind": "value",
+   "q": "How much do international students pay for the big data licence?",
+   "docs": [
+    "licence-big-data-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1533,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 14.8,
+   "resp": "Here are the official figures for the **Big Data et Analyse de données** (IIT) programme:\n\n- **Frais international :** 189 € / 9 mois ; droit d'inscription 800 € pour les internationaux `[licence-informatique-presentation-generale-iit]`\n\n> ℹ️ Note : Les frais affichés valent pour la première année (nouveaux étudiants) ; majoration de 5 % par an à partir de la deuxième année.\n\n**Source :** `[licence-informatique-presentation-generale-iit]`\n\n> ⚠️ **Vérification automatique** : les informations attribuées à `[licence-informatique-presentation-generale-iit]` ne proviennent pas des documents officiels fournis pour cette question ; elles peuvent être inexactes. Reposez la question sur cette formation pour obtenir sa fiche officielle."
+  },
+  {
+   "id": "cv14",
+   "lang": "fr",
+   "fact": "prerequis",
+   "kind": "value",
+   "q": "Avec une licence en informatique de gestion, est-ce que je peux entrer en génie informatique ?",
+   "docs": [
+    "licence-informatique-presentation-generale-iit"
+   ],
+   "rank": null,
+   "context_ok": false,
+   "context_chars": 995,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 17.2,
+   "resp": "D'après le document officiel `[licence-informatique-presentation-generale-iit]` (IIT) sur **Licence en Informatique (4 parcours de spécialisation)** :\n\n- Prérequis : Bac Math, Sciences, Info, Économie & Gestion, Technique\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[licence-informatique-presentation-generale-iit]` — https://iit.tn/licences/"
+  },
+  {
+   "id": "cv15",
+   "lang": "fr",
+   "fact": "prerequis",
+   "kind": "value",
+   "q": "Quelles licences sont acceptées pour le cycle ingénieur génie mécanique ?",
+   "docs": [
+    "ingenierie-genie-mecanique-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1369,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 26.3,
+   "resp": "D'après le document officiel `[ingenierie-genie-mecanique-iit]` (IIT) sur **Génie Mécanique** :\n\n- Licences acceptées selon le document officiel des critères d'admission (PDF DC-SC-17) : avoir un diplôme du cycle préparatoire (MP/PC/PT), ou une licence dans l'une des spécialités suivantes : Maintenance industrielle, Électromécanique, Conception et fabrication mécaniques, Conception et production intégrées, Construction mécanique et fabrication, Industrie des plastiques, Mécatronique, Construction métallique, Sciences et ingénierie des matériaux, Hydroélectromécanique, Structures métalliques et forge, Énergie, Entretien automobile, Mécanique industrielle.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-mecanique-iit]` — https://iit.tn/filieres-ingenieur/genie-mecanique-2/"
+  },
+  {
+   "id": "cv16",
+   "lang": "arabizi",
+   "fact": "prerequis",
+   "kind": "value",
+   "q": "b licence travaux publics najjem nod5el genie civil ?",
+   "docs": [
+    "criteres-admission-ingenierie-iit-pdf",
+    "frais-et-conditions-generales-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1087,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 34.3,
+   "resp": "7asb el document officiel `[criteres-admission-ingenierie-iit-pdf]` (IIT) 3la **Génie Mécanique**, hedhom el ma3loumet elli mawjoudin :\n\n- Ingénierie Génie Mécanique : 611 DT / 9 mois (national), 234 € / 9 mois (international).\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[frais-et-conditions-generales-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/\n\nKen t7eb tafasil akther, ettasel bel administration directement."
+  },
+  {
+   "id": "cv17",
+   "lang": "ar_tn",
+   "fact": "prerequis",
+   "kind": "value",
+   "q": "شنوة الإجازات المقبولة باش ندخل هندسة الطرائق ؟",
+   "docs": [
+    "ingenierie-genie-procedes-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1220,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 16.7,
+   "resp": "حسب الوثيقة الرسمية `[ingenierie-genie-procedes-iit]` (IIT) على **Génie des Procédés**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Prérequis : Prépa (MP/PC/PT) ou Licence en génie des procédés, chimie, biotechnologie\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-procedes-iit]` — https://iit.tn/genie-des-procedes/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة."
+  },
+  {
+   "id": "cv18",
+   "lang": "en",
+   "fact": "modules",
+   "kind": "value",
+   "q": "What courses are in the first semester of the Business Administration licence?",
+   "docs": [
+    "licence-business-administration-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 3001,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 9.7,
+   "resp": "From the official document `[licence-business-administration-isb]` (ISB) on **Business Administration**:\n\n- Modules du semestre 1 : Principles of Management I, Financial Accounting I, Microeconomics, Mathematics I, Introduction to law, Financial mathematics, Professional French I, Study Skills, Digital Skills I.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement."
+  },
+  {
+   "id": "cv19",
+   "lang": "fr",
+   "fact": "modules",
+   "kind": "value",
+   "q": "Quelles matières étudie-t-on en troisième année de la licence finance à l'ISB ?",
+   "docs": [
+    "licence-finance-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 2361,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 15.9,
+   "resp": "D'après le document officiel `[licence-finance-isb]` (ISB) sur **Finance** :\n\n- Modules du semestre 5 : Gestion Financière Internationale, Gestion des Institutions Financières, Econométrie Appliquée à la Finance, Gestion de Portefeuille, Etude de cas en Finance, Anglais 3, Entreprenariat, Produits dérivés et risques financiers, Analyse quantitative et qualitative.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-finance-isb]` — https://isb.tn/finance/"
+  },
+  {
+   "id": "cv20",
+   "lang": "fr",
+   "fact": "modules",
+   "kind": "value",
+   "q": "Quels cours au troisième semestre du mastère audit interne ?",
+   "docs": [
+    "mastere-audit-interne-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1904,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 18.9,
+   "resp": "D'après le document officiel `[mastere-audit-interne-isb]` (ISB) sur **Mastère Audit Interne** :\n\n- Modules du semestre 3 : Audit informatique (ISA, ITIL, ISO), Normes et processus d’audit des SI, Cas de synthèse en audit des SI, Cas de synthèse en audit interne, Cas de synthèse en conseil, Progiciels métiers, Droit des entreprises en difficultés, Compétences de base en relations interpersonnelles, Séminaires professionnels.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[mastere-audit-interne-isb]` — https://isb.tn/audit-interne/"
+  },
+  {
+   "id": "cv21",
+   "lang": "fr",
+   "fact": "bourse",
+   "kind": "value",
+   "q": "La bourse de l'IIT est valable pour combien de temps ?",
+   "docs": [
+    "bourses-iit",
+    "frais-et-conditions-generales-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1062,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 12.7,
+   "resp": "D'après le document officiel `[bourses-iit]` (IIT) sur **les bourses iit** :\n\n- La bourse n'est valable que pour l'année universitaire en cours.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[bourses-iit]` — https://iit.tn/test/bourse/"
+  },
+  {
+   "id": "cv22",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "value",
+   "q": "Si j'abandonne en cours d'année à l'IIT, est-ce que je dois payer les frais ?",
+   "docs": [
+    "frais-et-conditions-generales-iit",
+    "licence-informatique-presentation-generale-iit",
+    "bourses-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1028,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 14.7,
+   "resp": "### Tarifs et frais de scolarité indicatifs :\nD'après le document officiel `[frais-et-conditions-generales-iit]` (IIT) sur **Conditions générales : Droit d'inscription** :\n\n- Frais de scolarité : 800 DT (tunisiens) ou 800 € (internationaux), en supplément des frais de scolarité.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[frais-et-conditions-generales-iit]` — https://iit.tn/test/procedure-et-frais-dinscription/"
+  },
+  {
+   "id": "cv23",
+   "lang": "arabizi",
+   "fact": "duree",
+   "kind": "value",
+   "q": "el architecture fel IIT fiha 9adech mn cycle ?",
+   "docs": [
+    "architecture-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1014,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 18.6,
+   "resp": "7asb el document officiel `[architecture-iit]` (IIT) 3la **Architecture (International School of Architecture - ISA)**, hedhom el ma3loumet elli mawjoudin :\n\n- Frais : 776 DT / 9 mois (national), 278 € / 9 mois (international)\n- Droit d'inscription : 800 DT (tunisiens) ou 800 € (internationaux)\n\n> ⚠️ Tarifs et frais de scolarité indicatifs : ces montants doivent être obligatoirement revalidés auprès de l'administration avant tout engagement financier.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[architecture-iit]` — https://iit.tn/architecture-2/\n\nKen t7eb tafasil akther, ettasel bel administration directement."
+  },
+  {
+   "id": "cv24",
+   "lang": "fr",
+   "fact": "parcours",
+   "kind": "value",
+   "q": "Quelles spécialisations propose la licence nationale en gestion de l'ISB ?",
+   "docs": [
+    "licence-gestion-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 728,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 13.3,
+   "resp": "D'après le document officiel `[licence-gestion-isb]` (ISB) sur **Licence Nationale en Gestion** :\n\n- Parcours : Comptabilité dès la deuxième année, ou tronc commun puis spécialisation en troisième année en Finance, Marketing, Management ou Gestion des Ressources Humaines (GRH).\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-gestion-isb]` — https://isb.tn/lng/"
+  },
+  {
+   "id": "cv25",
+   "lang": "fr",
+   "fact": "offre",
+   "kind": "value",
+   "q": "Est-ce que l'IIT propose un mastère ?",
+   "docs": [
+    "catalogue-formations-iit"
+   ],
+   "rank": null,
+   "context_ok": true,
+   "context_chars": 1077,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 10.0,
+   "resp": "D'après le document officiel `[catalogue-formations-iit]` (IIT) :\n\n- **Mastère Industrie 4.0** — Mastère de 2 ans, en alternance, avec l'entreprise.\n\n> ℹ️ Statut du document : index_du_corpus — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[catalogue-formations-iit]` — https://iit.tn/"
+  },
+  {
+   "id": "cv26",
+   "lang": "fr",
+   "fact": "contact",
+   "kind": "value",
+   "q": "Quelle est l'adresse e-mail de l'IIT ?",
+   "docs": [
+    "contact-et-inscription-iit",
+    "frais-et-conditions-generales-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 960,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 11.5,
+   "resp": "D'après le document officiel `[contact-et-inscription-iit]` (IIT) :\n\n- Contact IIT : e-mail info@iit.tn ; téléphones (+216) 74 46 50 20 (page contact) et (+216) 70 28 26 00 (pied de page du site).\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement."
+  },
+  {
+   "id": "cv27",
+   "lang": "ar_tn",
+   "fact": "contact",
+   "kind": "value",
+   "q": "شنوة رقم التليفون متاع ISB ؟",
+   "docs": [
+    "admission-et-preinscription-isb",
+    "licence-gestion-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 1013,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 16.1,
+   "resp": "حسب الوثيقة الرسمية `[admission-et-preinscription-isb]` (ISB) على **Admission et préinscription ISB**، هاذي المعلومات المتوفّرة (بالفرنسية كيما في المصدر) :\n\n- Contact ISB : téléphone 74 248 222 et 70 282 610, e-mail info@isb.ens.tn, campus Technopôle, Route de Tunis Km 10, Cité El Ons, Sfax.\n\n> Toute communication doit être effectuée auprès de l'administration directement : les coordonnées indiquées dans les documents officiels ne sont pas vérifiées et peuvent changer sans préavis.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\n**Source :** `[admission-et-preinscription-isb]` — https://isb.tn/pre-inscription/\n\nإذا تحب تفاصيل أكثر، اتّصل بالإدارة مباشرة."
+  },
+  {
+   "id": "cv28",
+   "lang": "fr",
+   "fact": "langue",
+   "kind": "value",
+   "q": "La formation d'ingénieur en génie informatique est dispensée en quelle langue ?",
+   "docs": [
+    "ingenierie-genie-informatique-iit"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 2673,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 14.4,
+   "resp": "D'après le document officiel `[ingenierie-genie-informatique-iit]` (IIT) sur **Génie Informatique** :\n\n- Langue d'enseignement : français et anglais.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source :** `[ingenierie-genie-informatique-iit]` — https://iit.tn/filieres-ingenieur/genie-informatique-2/"
+  },
+  {
+   "id": "cv29",
+   "lang": "arabizi",
+   "fact": "debouches",
+   "kind": "value",
+   "q": "ba3d licence business intelligence chnowa najjem nekhdem ?",
+   "docs": [
+    "licence-business-intelligence-isb"
+   ],
+   "rank": 1,
+   "context_ok": false,
+   "context_chars": 3020,
+   "clarify": false,
+   "ok": false,
+   "not_stated": false,
+   "invented": [],
+   "s": 15.9,
+   "resp": "7asb el document officiel `[licence-business-intelligence-isb]` (ISB) 3la **Business Intelligence (bilingue)**, hedhom el ma3loumet elli mawjoudin :\n\n- Débouchés : BI Analyst, Data Analyst, BI Consultant, AI & BI Specialist.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[licence-business-intelligence-isb]` — https://isb.tn/business-intelligence/\n\nKen t7eb tafasil akther, ettasel bel administration directement."
+  },
+  {
+   "id": "cv30",
+   "lang": "fr",
+   "fact": "admission",
+   "kind": "value",
+   "q": "Comment se passe l'admission au mastère finance d'entreprise de l'ISB ?",
+   "docs": [
+    "mastere-finance-entreprise-isb"
+   ],
+   "rank": 1,
+   "context_ok": true,
+   "context_chars": 3452,
+   "clarify": false,
+   "ok": true,
+   "not_stated": false,
+   "invented": [],
+   "s": 20.1,
+   "resp": "D'après le document officiel `[mastere-finance-entreprise-isb]` (ISB) sur **Mastère Professionnel en Finance d'Entreprise et Ingénierie Financière** :\n\n- Admission : licence ou maîtrise en gestion, finance ou comptabilité (ou équivalent), examen du dossier par la commission du mastère puis entretien de sélection.\n\n> Toute admission, équivalence ou dispense relève exclusivement de la décision de la commission d'admission de l'établissement.\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nContact : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source :** `[mastere-finance-entreprise-isb]` — https://isb.tn/program-minf/"
+  },
+  {
+   "id": "cv31",
+   "lang": "fr",
+   "fact": "frais",
+   "kind": "absent",
+   "q": "Quels sont les frais de la licence marketing à l'ISB ?",
+   "docs": [
+    "licence-marketing-isb"
+   ],
+   "rank": 1,
+   "context_ok": null,
+   "context_chars": 2353,
+   "clarify": false,
+   "ok": true,
+   "not_stated": true,
+   "invented": [],
+   "s": 13.5,
+   "resp": "### Tarifs et frais de scolarité indicatifs :\nLa fiche officielle `[licence-marketing-isb]` (ISB) sur **Marketing** ne précise pas les frais de scolarité : je ne peux donc pas vous donner cette information sans risque d'erreur.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nPour obtenir cette information, contactez : contact@isb.ens.tn / scolarite@isb.ens.tn / (+216) 74 465 020 / https://isb.tn/\n\n**Source consultée :** `[licence-marketing-isb]` — https://isb.tn/marketing/\n\n👉 Cette information n'est pas dans les documents officiels. Je peux transmettre votre question à un conseiller de l'établissement, ou vous pouvez le contacter directement : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn."
+  },
+  {
+   "id": "cv32",
+   "lang": "fr",
+   "fact": "duree",
+   "kind": "absent",
+   "q": "Quelle est la durée du mastère Industrie 4.0 de l'IIT ?",
+   "docs": [
+    "mastere-industrie-4-0-iit"
+   ],
+   "rank": 1,
+   "context_ok": null,
+   "context_chars": 967,
+   "clarify": false,
+   "ok": true,
+   "not_stated": true,
+   "invented": [],
+   "s": 14.6,
+   "resp": "La fiche officielle `[mastere-industrie-4-0-iit]` (IIT) sur **Mastère Industrie 4.0** ne précise pas la durée des études : je ne peux donc pas vous donner cette information sans risque d'erreur.\n\n> ℹ️ Statut du document : non vérifié — information à confirmer auprès de l'établissement.\n\nPour obtenir cette information, contactez : ameni.trigui@iit.ens.tn / (+216) 74 465 020 / https://iit.tn/\n\n**Source consultée :** `[mastere-industrie-4-0-iit]` — https://iit.tn/mastere/\n\n👉 Cette information n'est pas dans les documents officiels. Je peux transmettre votre question à un conseiller de l'établissement, ou vous pouvez le contacter directement : IIT : ameni.trigui@iit.ens.tn / ISB : contact@isb.ens.tn."
+  }
+ ]
+}

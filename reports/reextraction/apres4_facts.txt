@@ -1,0 +1,54 @@
+Liens absents des documents fournis, remplacés : ['https://iit.tn/reseaux-et-cybersécurité/']
+[OK ] f01 (24s) 
+[OK ] f02 (22s) 
+[OK ] f03 (18s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f04 (26s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales-iit']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[KO ] f05 (22s) ne dit pas que l'information est absente; montant donné ['234', '556', '800']
+[OK ] f06 (14s) 
+[OK ] f07 (11s) 
+Liens absents des documents fournis, remplacés : ['https://iit.tn/frais-et-conditions-generales/']
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] f08 (18s) 
+[OK ] f09 (20s) 
+[KO ] f10 (20s) ne dit pas que l'information est absente; montant donné ['234', '611', '800']
+[OK ] f11 (21s) 
+[OK ] du1 (13s) 
+[KO ] du2 (17s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] du3 (15s) 
+[KO ] du4 (12s) ne dit pas que l'information est absente; durée inventée « 2 ans »
+[OK ] p01 (18s) 
+[KO ] p02 (19s) valeurs manquantes ['MP']
+[OK ] p03 (13s) 
+[OK ] p04 (17s) 
+[OK ] p05 (16s) 
+[OK ] b01 (17s) 
+[OK ] b02 (16s) 
+[OK ] b03 (16s) 
+[OK ] n01 (17s) 
+[OK ] n02 (15s) 
+[OK ] n03 (18s) 
+[KO ] n04 (3s) pas de refus explicite; pas d'orientation vers un humain
+[OK ] n05 (5s) 
+[KO ] n06 (19s) pas de refus explicite
+[OK ] o01 (32s) 
+[OK ] o02 (23s) 
+Documents cités sans avoir été fournis : ['cycle-preparatoire-iit', 'mastere-industrie-4-0-iit', 'licence-business-administration-isb', 'master-mba-isb']
+[OK ] o03 (18s) 
+[OK ] h01 (14s) 
+[OK ] h02 (15s) 
+[OK ] h03 (15s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h04 (30s) 
+Documents cités sans avoir été fournis : ['frais-et-conditions-generales-iit']
+[OK ] h05 (18s) 
+
+Total : 30/37
+par kind  : absent 6/10, oos 3/3, refuse 4/6, value 17/18
+par fact  : - 7/9, debouches 3/3, duree 2/4, frais 14/16, prerequis 4/5
+par lang  : arabizi 10/11, en 4/4, fr 10/12, mixte 2/3, tn 4/7
+réponses avec un chiffre inventé ou mal attribué : 4/37
+latence p50 17.4 s, max 32.4 s
