@@ -6,10 +6,32 @@
 - l'**assistant conversationnel** : LLM local via **Ollama**, RAG sur les documents officiels IIT / ISB, compréhension du **français, de la derja tunisienne (graphie arabe) et de l'Arabizi**, réponses en flux (streaming), **mode visiteur** et **mode étudiant** (entretien d'orientation, entretien de compétences) ;
 - la **gestion des documents officiels** (dépôt, extraction du texte, publication) et une **base vectorielle** synchronisée avec PostgreSQL ;
 - la **préinscription** : pré-analyse des équivalences, créneaux d'entretien réservables, confirmations et rappels ;
+- le **dossier candidat** : lecture des relevés de notes, comparaison matière par matière avec la formation visée, rapport d'équivalence (à examiner / validé / refusé), entretien de compétences adaptatif comparé aux critères de chaque formation ;
+- un **agent LangGraph** qui choisit l'outil de chaque message avec le LLM et peut préparer une préinscription ou une réservation, exécutée seulement après confirmation du candidat ;
 - le **modèle fine-tuné** `smartcampus-derja-qwen3-4b` (Qwen3-4B, QLoRA) et son pipeline d'entraînement Google Colab (`notebooks/colab_training/`) ;
 - le **frontend Next.js** (`frontend/`).
 
-> Le choix de l'outil pour chaque message reste un routage déterministe en Python (`app/agent.py`) : outils sans appel au modèle quand c'est possible, modèle fine-tuné pour les réponses ouvertes. Le pipeline RAG de l'outil de réponse (compréhension, recherche, classement) est orchestré par LangGraph (`app/rag_pipeline.py`).
+> **Orchestration** : chaque message passe par l'agent LangGraph (`app/agent_graph.py`). Un premier appel à Qwen choisit l'outil parmi 7 (`rag`, `orientation`, `competence`, `equivalence`, `preinscription`, `booking`, `human_handoff`), avec une sortie JSON contrainte. Python vérifie ensuite que l'outil est autorisé et que la confiance est suffisante. Pour l'outil `rag`, un second graphe LangGraph (`app/rag_pipeline.py`) fait la compréhension (second appel à Qwen), la recherche pgvector et prépare la génération. Le routage par règles (`app/agent.py`) ne sert plus qu'en secours. Détails : [docs/architecture_agent.md](docs/architecture_agent.md).
+
+## État actuel du projet (14/12/2026)
+
+| Domaine | État | Mesure ou remarque |
+|---|---|---|
+| RAG sur documents officiels | ✅ En service | 44 fiches IIT/ISB collectées le 12/12/2026, recherche dense pgvector ; 36/39 sur l'évaluation finale, aucun chiffre inventé |
+| Compréhension (Qwen) | ✅ | Intention et entités : 58/60 et 55/60 sur le jeu de dev ; hit@3 0,955 |
+| Agent et routage LLM | ✅ | Bon outil choisi pour 52 messages sur 54 du jeu de dev ; outils et sources configurables par API |
+| Préinscription, soumission et réservation par l'agent | ✅ | Récapitulatif, puis confirmation explicite ; actions extraites 9/9 |
+| Relevés de notes, équivalence matière par matière | ✅ partiel | Pas d'OCR pour les scans ; référentiel des matières (`courses`) incomplet |
+| Banque de questions, critères, entretien de compétences | ✅ | Aucun critère de formation n'est saisi par défaut |
+| Tests backend | ✅ | 302 tests réussis |
+| Tests du pipeline de fine-tuning | ⚠️ | 74 réussis, 6 en échec (comparaison des datasets versionnés avec le corpus reconstruit), 2 ignorés |
+
+**Limites connues**
+- **Corpus non vérifié** : les 44 fiches sont au statut `non_verifie`. Elles viennent des sites officiels, mais n'ont pas été relues une à une. Les réponses l'indiquent.
+- **Routage détourné par l'orientation** : à l'ouverture d'une conversation, un candidat dont l'orientation n'est pas finie reçoit la question « Quelle est ta section au bac ? ». Cette question détourne le routeur : « Je veux soumettre mon dossier » part alors vers l'orientation, 3 fois sur 3 en mesure. Non corrigé.
+- **Préinscription en arabizi** : « nheb netsajel fi licence … » n'est pas toujours reconnue comme une préinscription.
+- **Un seul message à la fois** : Ollama traite une requête à la fois. Si deux messages arrivent ensemble, le routeur peut dépasser son délai de 8 s ; le secours par règles prend alors le relais.
+- **Relevés et équivalences** : aucun OCR n'est installé pour les relevés scannés, et les seuils de comparaison n'ont pas été calibrés sur de vrais relevés.
 
 ---
 
@@ -18,20 +40,20 @@
 | Domaine | Technologies |
 |---|---|
 | API | Python 3.12+ (testé sur 3.12 en Docker et 3.14 en local), FastAPI, Pydantic v2 |
-| Base de données | PostgreSQL 16 (port 5433), SQLAlchemy 2.0, Alembic (migrations 001 → 007), Psycopg 3 |
+| Base de données | PostgreSQL 16 avec pgvector (port 5433), SQLAlchemy 2.0, Alembic (migrations 001 → 010), Psycopg 3 |
 | Sécurité | JWT HS256 (rôle relu en base à chaque requête), Argon2id, sessions visiteurs par jeton opaque (SHA-256), limiteur de débit (mémoire ou Redis), en-têtes de sécurité |
 | LLM | Ollama : `smartcampus-derja-qwen3-4b` (fine-tuné) avec repli `gemma3:1b`, puis moteur de règles déterministe ; Server-Sent Events |
 | RAG | **Dense uniquement** : embeddings `qwen3-embedding:0.6b` stockés dans PostgreSQL avec **pgvector** (index HNSW), recherche par similarité cosinus ; aucune recherche lexicale ni fusion |
 | Documents | Extraction PDF / DOCX / HTML / TXT sans dépendance externe, stockage disque contrôlé |
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Vitest |
-| Orchestration RAG | LangGraph (pipeline) |
+| Orchestration | LangGraph : graphe de l'agent (routeur LLM, 17 nœuds) et pipeline RAG |
 | Fine-tuning | Google Colab, Transformers + PEFT (QLoRA NF4), export GGUF via llama.cpp |
 | Conteneurs | Docker Compose : API, frontend, Redis (+ PostgreSQL optionnelle) |
 
 ### Vue d'ensemble
 
 - Le **frontend Next.js** (port 3000) sert les visiteurs, les candidats et le personnel ; il appelle l'API en REST et en flux SSE.
-- L'**API FastAPI** (port 8000) transmet chaque message à l'**orchestrateur** (`app/agent.py`), qui choisit l'outil : entretien d'orientation, entretien de compétences, rendez-vous, équivalences ou RAG.
+- L'**API FastAPI** (port 8000) transmet chaque message à l'**agent LangGraph** (`app/agent_graph.py`). Son routeur LLM choisit l'outil : RAG, orientation, entretien de compétences, équivalence, préinscription, rendez-vous ou transmission à un responsable.
 - Le **RAG** interroge la base vectorielle (table `document_chunks`) et le modèle fine-tuné servi par **Ollama** (port 11434), qui fournit aussi les embeddings.
 - Les données sont dans **PostgreSQL** (port 5433), les fichiers déposés dans `storage/`, et **Redis** sert au rate limiting.
 
@@ -40,11 +62,18 @@
 ```
 app/
   main.py                 Application, en-têtes de sécurité, démarrage (indexation, rappels)
-  agent.py                Orchestrateur : choix de l'outil pour chaque message
+  agent_graph.py          Agent LangGraph : contexte, routeur LLM (ToolDecision), outils, reprises, validation humaine
+  agent_config.py         Catalogue des outils, outils et sources configurables
+  agent_actions.py        Préinscription, soumission, réservation et annulation par l'agent (récapitulatif, confirmation)
+  agent.py                Plan du tour ; routage par règles en secours
   orientation.py          Mode visiteur / mode étudiant, entretien d'orientation, recommandations
-  competence.py           Entretien de compétences et rapport
+  competence.py           Entretien de compétences adaptatif, critères par formation, rapport
+  transcripts.py          Lecture des matières d'un relevé de notes
+  subject_matching.py     Comparaison matière par matière avec la formation visée
+  understanding.py        Compréhension par Qwen : intention, langue, formations, établissement
+  facts.py                Faits sourcés (frais, durées, prérequis) et contrôle des valeurs
   services_llm.py         Client Ollama, prompts, RAG, repli déterministe, streaming, contrôles de sortie
-  llm_nlu.py              Compréhension FR/derja/Arabizi (secours de Qwen), ambiguïté, contrôles
+  llm_nlu.py              Compréhension FR/derja/Arabizi par règles (secours de Qwen), contrôles
   rag_pipeline.py         Pipeline RAG LangGraph : compréhension, validation, recherche vectorielle dense (pgvector)
   text_extraction.py      Extraction PDF / DOCX / HTML / TXT
   embeddings.py           Découpage en extraits et embeddings denses (Ollama ; hachage local pour les tests)
@@ -55,17 +84,20 @@ app/
   scheduling.py           Créneaux et réservation d'entretien
   notifications.py        Confirmations, rappels, historique du dossier
   routers/                Routes : auth, sessions, conversations, programs, applications, llm,
-                          official_documents, candidate_services, admin, dashboard
-alembic/versions/         Migrations 001 à 007
+                          official_documents, candidate_services, admin, dashboard,
+                          agent, transcripts, competence_admin
+alembic/versions/         Migrations 001 à 010
 db/                       setup.sql (base), seed.py (catalogue officiel et comptes de démonstration)
-data/                     Corpus RAG historique (41 documents), questions d'évaluation du LLM, jeu d'évaluation des embeddings
+data/                     corpus_rag_iit_isb.json (44 fiches officielles), sources_officielles/ (pages
+                          récupérées sur iit.tn et isb.tn le 12/12/2026), jeux de dev et d'évaluation
 frontend/                 Application Next.js
 notebooks/colab_training/ Pipeline de fine-tuning (notebooks 01-07, datasets, benchmark)
-scripts/                  llm_quality_check.py, embedding_eval.py, rag_pipeline_benchmark.py,
-                          cleanup_test_data.py
-reports/                  Rapports de qualité (LLM, embeddings)
+scripts/                  Mesures (routing_benchmark.py, understanding_benchmark.py, rag_pipeline_benchmark.py,
+                          embedding_model_compare.py…), build_corpus_officiel.py, cleanup_test_data.py
+reports/                  Rapports de mesure (routage, compréhension, RAG, embeddings, réextraction)
 tests/                    Tests pytest du backend
-docs/ARCHITECTURE.md      Documentation technique détaillée (flux, données, sécurité)
+docs/                     ARCHITECTURE.md (flux, données, sécurité), architecture_agent.md (agent et routage),
+                          dossier_competences.md (tâches 10-18), evaluation.md, verification_corpus_sites.md
 gguf/  storage/           Modèles GGUF et fichiers déposés (non versionnés)
 ```
 
@@ -120,10 +152,10 @@ python notebooks/colab_training/tools/evaluate_ollama.py --help
 
 ### Étape 5 : Base de données
 ```powershell
-python -m alembic upgrade head    # migrations 001 à 007
+python -m alembic upgrade head    # migrations 001 à 010
 python -m db.seed                 # catalogue officiel IIT / ISB, conditions, tarifs, comptes de démonstration
 ```
-Au premier démarrage, l'API importe aussi les 41 documents officiels dans la table `official_documents` et les indexe dans la base vectorielle (quelques secondes).
+Au premier démarrage, l'API importe aussi les 44 documents officiels dans la table `official_documents` et les indexe dans la base vectorielle (quelques secondes).
 
 ### Étape 6 : Lancement
 ```powershell
@@ -138,16 +170,18 @@ cd frontend; copy .env.example .env.local; npm install; npm run dev
 ## 3. Tests
 
 ```powershell
-# Backend (base PostgreSQL smartcampus_test) : 247 tests, 2 ignorés
+# Backend (base PostgreSQL smartcampus_test) : 302 tests, tous réussis (14/12/2026)
 $env:TEST_DATABASE_URL="postgresql+psycopg://smartcampus:smartcampus@127.0.0.1:5433/smartcampus_test"
 python -m pytest -q
 
 # Frontend : 24 tests (Vitest), typage et lint
 cd frontend; npx vitest run; npx tsc --noEmit; npx eslint src
 
-# Pipeline de fine-tuning : 80 tests, sans GPU
+# Pipeline de fine-tuning : 74 réussis, 6 en échec, 2 ignorés, sans GPU
 cd notebooks\colab_training; python -m pytest -q
 ```
+
+Les 6 échecs du pipeline de fine-tuning (`test_committed_v2x_matches_build`) viennent du corpus reconstruit le 12/12/2026 : les datasets versionnés ne correspondent plus à ce que le script de construction produit aujourd'hui. Les datasets versionnés n'ont volontairement pas été modifiés.
 
 Les tests n'appellent jamais le vrai Ollama (réponses simulées) et utilisent un dossier temporaire pour les fichiers déposés. Ils forcent `LLM_MODEL_CHOICE=default` et `EMBEDDING_BACKEND=local`.
 
@@ -160,8 +194,14 @@ Les tests n'appellent jamais le vrai Ollama (réponses simulées) et utilisent u
 | `test_socle_technique.py` | Documents officiels, extraction, embeddings, base vectorielle, synchronisation, créneaux, compétences, agent |
 | `test_security_audit.py` | Accès aux fichiers d'autrui, dépôts limités et contrôlés, fichiers servis sans exécution, permissions |
 | `test_finalisation.py` | Confirmations, rappels, historique, base vectorielle pgvector, script de nettoyage |
+| `test_rag_pipeline.py`, `test_understanding_qwen.py`, `test_facts.py`, `test_reply_sources.py` | Pipeline RAG, compréhension par Qwen, faits sourcés, références des documents |
+| `test_dossier_agent_competences.py` | Relevés, comparaison matière par matière, décision d'équivalence, banque et critères, entretien adaptatif, préinscription et réservation par l'agent |
 
-Contrôles réels (vrai modèle) : `scripts/llm_quality_check.py` (qualité des réponses), `scripts/embedding_eval.py` (recherche sémantique), `scripts/rag_pipeline_benchmark.py` (pipeline RAG avant / après).
+Contrôles réels (vrai modèle) :
+- `scripts/routing_benchmark.py` : choix de l'outil par le routeur ;
+- `scripts/understanding_benchmark.py` : compréhension ;
+- `scripts/rag_pipeline_benchmark.py` : recherche ;
+- `scripts/llm_quality_check.py` : qualité des réponses.
 
 ---
 
@@ -211,7 +251,11 @@ Documentation interactive complète : `/docs`. Principales routes :
 | `GET` | `/users/me/notifications` | Candidat | Confirmations, rappels, annulations, statut |
 | `GET` · `POST` | `/admin/notifications` · `/admin/notifications/dispatch` | Resp. entretien / Admin | Journal d'envoi, envoi des rappels échus |
 | `GET/POST` | `/users/me/academic-profile` · `/users/me/orientation` | Candidat | Profil académique et avancement de l'entretien d'orientation |
-| `POST/GET` | `/users/me/competence-assessment/start` · `/answer` · `/users/me/competence-report` | Candidat | Entretien de compétences et rapport |
+| `POST/GET` | `/users/me/competence-assessment/start` · `/answer` · `GET /users/me/competence-assessment` · `/users/me/competence-report` | Candidat | Entretien de compétences, progression et rapport |
+| `GET/POST/PATCH/DELETE` | `/competence/questions` · `/competence/criteria` · `/competence/labels` | Staff (écriture : admin, resp. entretien, resp. académique) | Banque de questions et critères par formation |
+| `POST/GET` | `/documents/{id}/transcript` · `/transcripts/{id}` · `PUT /transcripts/{id}/subjects` | Propriétaire / Staff | Lecture d'un relevé de notes et correction par le candidat |
+| `POST` | `/equivalences/{id}/subject-analysis` | Propriétaire / Staff | Comparaison matière par matière rattachée à la demande |
+| `GET/PATCH/DELETE` | `/agent/tools` · `/agent/sources` · `/agent/decisions` · `/agent/reviews` | Admin / Staff | Outils et sources de l'agent, journal des décisions, demandes à valider |
 | `GET` | `/official-documents` · `/official-documents/{slug}` | Public (publiés) / Staff | Documents officiels du RAG |
 | `POST/PATCH/DELETE` | `/official-documents` · `/upload` · `/{slug}` · `/{slug}/publish` · `/unpublish` | Admin | Gestion et publication |
 | `GET` | `/official-documents/{slug}/chunks` · `/file` | Admin | Extraits indexés, fichier source |
@@ -227,10 +271,33 @@ Documentation interactive complète : `/docs`. Principales routes :
 
 ### Modes et orchestration
 
-Pour chaque message, l'orchestrateur vérifie d'abord le statut réel de l'utilisateur (JWT candidat et conversation rattachée à son compte) :
+Pour chaque message, l'agent LangGraph (`app/agent_graph.py`) suit ces étapes :
 
-- **Étudiant** : entretien de compétences en cours ou demandé → question suivante ou rapport ; sinon question sur un rendez-vous ou une équivalence → réponse depuis le dossier ; sinon réponse à la question d'orientation → profil enregistré, question suivante ou 2 à 3 licences recommandées ; sinon RAG et modèle fine-tuné.
-- **Visiteur** : question sur un rendez-vous ou une équivalence → procédure et invitation à créer un compte ; sinon description de profil (« bac science, n7eb math ») → 2 à 3 formations adaptées, prépa incluse ; sinon RAG et modèle fine-tuné.
+1. **Contexte** : il vérifie le statut réel de l'utilisateur (JWT candidat et conversation rattachée à son compte), les outils autorisés pour ce mode et l'outil du tour précédent.
+2. **État en cours** : un QCM en cours, ou une action qui attend un choix ou un « oui », reçoit le message sans passer par le routeur.
+3. **Routeur** (premier appel à Qwen) : il renvoie `{tool, confidence, needs_human, reason}` en JSON contraint, avec seulement les outils autorisés.
+4. **Contrôle Python** : si l'outil n'est pas autorisé ou si la confiance est inférieure à 0,5, c'est le RAG qui répond. Si Qwen est injoignable, l'agent fait deux essais, puis passe au routage par règles.
+5. **Exécution de l'outil**, puis journalisation de la décision (`agent_decisions`).
+
+| Outil | Visiteur | Étudiant |
+|---|---|---|
+| `rag` | Réponse sourcée | Réponse sourcée ; l'entretien d'orientation reprend après |
+| `orientation` | 2 à 3 formations selon le profil décrit | Entretien d'orientation, puis licences recommandées |
+| `competence` | — | Entretien adaptatif, puis rapport comparé aux critères |
+| `equivalence` | Procédure | Suivi des demandes et des rapports |
+| `preinscription` | — | Créer, soumettre ou consulter son dossier, après confirmation |
+| `booking` | Procédure | Réserver ou annuler un créneau, après confirmation |
+| `human_handoff` | Transmission à un responsable (`agent_reviews`) | Idem |
+
+Mesure du routeur sur `data/eval_dev_routing.json` (54 messages en français, derja, arabizi et anglais) : bon outil pour 52 messages sur 54, aucune transmission à tort vers un humain, 3,0 s de latence médiane.
+
+Autres ordres essayés puis retirés :
+
+| Architecture | Bon outil choisi |
+|---|---|
+| Routeur, puis compréhension dans le RAG (actuelle) | 46/48 |
+| Compréhension avant le routeur | 43/48 |
+| Routage et compréhension en un seul appel | 28/48 |
 
 - **Visiteur** : aucune question sur son parcours ; une courte invitation à créer un compte suit chaque réponse.
 - **Étudiant** : entretien d'orientation (7 questions, une à la fois, sans répétition, profil enregistré), puis 2 à 3 licences justifiées et sourcées ; « test de compétences » lance l'entretien de compétences (rapport par compétence, indicatif).
@@ -240,6 +307,7 @@ Pour chaque message, l'orchestrateur vérifie d'abord le statut réel de l'utili
 
 Le pipeline (`app/rag_pipeline.py`) est orchestré par **LangGraph** : chaque étape est un nœud, et des routes conditionnelles évitent les étapes inutiles.
 
+0. **Compréhension par Qwen** (`app/understanding.py`, mode actuel `NLU_ENGINE=qwen`) : intention (15 possibles), langue, formations visées, déjà faites ou suivies, établissement, et question reformulée en français, en JSON contraint. Les étapes 1 et 2 ci-dessous ne servent plus qu'en secours (`NLU_ENGINE=rules`) et dans les tests.
 1. **NLU par règles** (`app/llm_nlu.py`, instantané) : langue (FR / derja / Arabizi), intentions, formations citées, établissement, fautes de frappe, suivi de l'historique, et rôle de chaque formation citée :
    - formation **terminée** (« kamalt prepa », « j'ai fini ma licence ») ;
    - formation **actuelle** (« je suis en prépa », « ena fi prepa ») ;
@@ -269,6 +337,17 @@ Benchmark avant / après (`python -X utf8 scripts/rag_pipeline_benchmark.py`) su
 
 Aucune question n'est moins bien classée qu'avant. Rapports : `reports/rag_pipeline_avant.json`, `reports/rag_pipeline_apres.json`.
 
+**Mesures actuelles** (compréhension Qwen et recherche dense pgvector, corpus réextrait ; détails dans [docs/evaluation.md](docs/evaluation.md)) :
+
+| Mesure | Résultat |
+|---|---|
+| Intention / entités, dev (60) | 58 / 55 |
+| hit@1 / hit@3 / MRR, dev (60) | 0,932 / 0,955 / 0,943 |
+| Jeu factuel (37) | 36/37, aucun chiffre inventé |
+| **Évaluation finale (39 questions, jamais utilisées pour régler)** | **36/39**, aucun chiffre inventé |
+
+Chaque réponse renvoie ses `sources` (document, URL, statut de vérification). Sans passage fiable ni fait officiel, l'API répond explicitement que l'information n'est pas disponible, sans appeler le modèle, et propose de transmettre la question à un humain (`next_action = escalate_human`).
+
 ### Configuration
 
 | Variable | Valeur recommandée | Rôle |
@@ -282,6 +361,8 @@ Aucune question n'est moins bien classée qu'avant. Rapports : `reports/rag_pipe
 | `RAG_PIPELINE` | `graph` | Pipeline LangGraph, recherche vectorielle dense (pgvector) |
 | `NLU_LLM_MODE` / `NLU_LLM_TIMEOUT_SECONDS` | `auto` / `8` | Analyse par le LLM seulement si les règles sont incertaines (`off`, `always`) |
 | `RAG_CANDIDATES_K` / `RAG_CONTEXT_CHARS` | `8` / `1100` | Extraits renvoyés par la recherche vectorielle / taille maximale des passages transmis |
+| `NLU_ENGINE` | `qwen` | Compréhension par Qwen (`rules` : règles seules) |
+| `AGENT_ROUTER` / `AGENT_ROUTER_TIMEOUT_SECONDS` / `AGENT_ROUTER_MIN_CONFIDENCE` | `auto` / `8` / `0.5` | Routeur LLM de l'agent (`rules` : routage par règles) |
 
 Qualité réelle (13 questions, modèle fine-tuné) : 13/13 contrôles réussis, premier morceau affiché en 0,3 à 0,7 s. Détails : `reports/AMELIORATIONS_LLM_SANS_REENTRAINEMENT.md`.
 
@@ -326,6 +407,10 @@ Ancienne mesure (`data/eval_embeddings.json`, `scripts/embedding_eval.py`) : hyb
 - **Candidature** : brouillon → soumission → examen → décision ; chaque changement est historisé (`/applications/{id}/history`) et notifié au candidat.
 - **Pièces justificatives** : dépôt réel des fichiers, versions, vérification par les responsables.
 - **Équivalences** : pré-analyse **par règles** (niveau habituel pour le diplôme d'origine, proximité de domaine, pays) jointe à chaque demande, avec avis indicatif (`favorable` / `a_examiner` / `defavorable`) ; la décision revient à la commission.
+- **Relevés de notes** (`app/transcripts.py`) : la lecture d'un relevé déposé (`document_type=releve_notes`) donne la liste des matières (nom, note, crédits, heures, semestre). Des règles font la lecture ; si elles trouvent moins de 2 matières, Qwen relit le texte. Chaque valeur est vérifiée, et une valeur absente reste vide. Le candidat corrige ensuite la liste. Pour un scan sans texte, faute d'OCR, il la saisit lui-même.
+- **Comparaison matière par matière** (`app/subject_matching.py`) : chaque matière exigée est classée `equivalente`, `partielle` ou `manquante`. Le classement tient compte de la similarité des intitulés (embeddings et mots communs), du volume et de la note. Le rapport donne aussi le taux de couverture et les matières manquantes. Il est rattaché à la demande d'équivalence, dont l'état devient `a_examiner`, puis `valide` ou `refuse` par décision humaine ; le candidat en est notifié.
+- **Entretien de compétences** : les questions et les critères par formation sont en base (`competence_questions`, `competence_criteria`). Les compétences évaluées sont celles des formations demandées. La difficulté s'adapte aux réponses. Le rapport compare les scores aux critères et signale les réponses non évaluables de façon fiable.
+- **Actions par l'agent** (`app/agent_actions.py`) : préinscription, soumission, réservation et annulation se font dans le chat. Rien n'est écrit sans un « oui » explicite après le récapitulatif ; chaque action est journalisée (`agent_actions`). Détails : [docs/dossier_competences.md](docs/dossier_competences.md).
 - **Entretiens** : le responsable des entretiens ouvre des créneaux ; le candidat dont le dossier est soumis réserve lui-même (double réservation impossible) et peut annuler jusqu'à 24 h avant.
 - **Confirmations et rappels** : confirmation immédiate, rappel `INTERVIEW_REMINDER_HOURS` (24 h) avant, message d'annulation ; dates affichées en **heure de Tunis** (`DISPLAY_TIMEZONE`). Canal `demo` : messages journalisés et visibles dans l'espace candidat (aucun e-mail réel n'est envoyé : pas de serveur SMTP configuré).
 
